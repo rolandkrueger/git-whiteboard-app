@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-27 12:01 -- Batch started: [git-canvas-maf17]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-maf17 - Add git revert - a new commit that undoes an earlier one
+**Parallel:** no (1 worker)
+
+---
+
 ## 2026-11-27 11:32 -- Modeling / Promoted: git-canvas-maf17 - Add git revert - a new commit that undoes an earlier one
 
 **Type:** Modeling / Promote

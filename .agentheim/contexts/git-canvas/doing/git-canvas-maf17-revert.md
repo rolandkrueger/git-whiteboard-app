@@ -1,7 +1,7 @@
 ---
 id: git-canvas-maf17
 title: Add git revert - a new commit that undoes an earlier one
-status: todo
+status: doing
 type: feature
 context: git-canvas
 created: 2026-11-25
