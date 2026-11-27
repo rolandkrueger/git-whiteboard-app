@@ -10,14 +10,15 @@ research touching this BC, and concept synthesis pages.
 ## Tasks by status
 
 <!-- task-counts:start -->
-- **Backlog:** 4
-- **Todo:** 0
+- **Backlog:** 3
+- **Todo:** 1
 - **Doing:** 0
 - **Done:** 29
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
+- **git-canvas-maf17** — Add git revert - a new commit that undoes an earlier one (feature) — `todo/git-canvas-maf17-revert.md`
 <!-- todo-list:end -->
 
 ### Doing
@@ -62,7 +63,6 @@ research touching this BC, and concept synthesis pages.
 - **git-canvas-snjqw** — Add interactive rebase (rebase -i) - squash/fixup, drop, reorder commits — `backlog/git-canvas-snjqw-interactive-rebase.md`
 - **git-canvas-m7z8d** — Add merge --squash - a single commit without a second parent — `backlog/git-canvas-m7z8d-merge-squash.md`
 - **git-canvas-vbxva** — Add force push, both plain --force and --force-with-lease — `backlog/git-canvas-vbxva-force-push-with-and-without-lease.md`
-- **git-canvas-maf17** — Add git revert - a new commit that undoes an earlier one — `backlog/git-canvas-maf17-revert.md`
 <!-- backlog-list:end -->
 
 ## ADRs scoped to this BC

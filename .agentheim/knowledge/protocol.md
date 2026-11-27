@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-27 11:32 -- Modeling / Promoted: git-canvas-maf17 - Add git revert - a new commit that undoes an earlier one
+
+**Type:** Modeling / Promote
+**BC:** git-canvas
+**From → To:** backlog → todo
+
+---
+
 ## 2026-11-27 11:32 -- Modeling / Refined: git-canvas-maf17 - Add git revert - a new commit that undoes an earlier one
 
 **Type:** Modeling / Refine
