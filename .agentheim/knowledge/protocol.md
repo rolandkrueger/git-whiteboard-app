@@ -5,6 +5,22 @@ Newest entries on top.
 
 ---
 
+## 2026-11-27 12:04 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** 5m (12:01 batch start to session end)
+**Completed:** 1 (first-try PASS: 1, re-dispatched: 0, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Dispatches:** git-canvas-maf17: 1
+**Commits:** 3 (1 batch start, 1 task commit, 1 session end)
+**Vision-conformance:** none — batch aligns with vision (revert vs. reset is core Git training content)
+**Batch mix:** 100% product-facing / 0% harness / 0% bookkeeping (1 task)
+**Carry-over:** .agentheim/.dashboard/: left behind (owner: Agentheim dashboard, runtime state of the running /dashboard server); left behind (user WIP, 1 file)
+
+---
+
 ## 2026-11-27 12:04 -- Task verified and completed: git-canvas-maf17 - Add git revert - a new commit that undoes an earlier one
 
 **Type:** Work / Task completion
