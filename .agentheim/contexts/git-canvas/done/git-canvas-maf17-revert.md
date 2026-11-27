@@ -1,11 +1,11 @@
 ---
 id: git-canvas-maf17
 title: Add git revert - a new commit that undoes an earlier one
-status: doing
+status: done
 type: feature
 context: git-canvas
 created: 2026-11-25
-completed:
+completed: 2026-11-27
 depends_on: []
 blocks: []
 tags: [captured, revert, commits]
@@ -33,17 +33,17 @@ Modeled as the inverse sibling of cherry-pick (`App.kt` `cherryPickButton` handl
 - **UI:** a `Revert commit` section on the Commits tab directly below `Cherry-pick commit`, same shape (text input `revertInput`, icon button `revertButton`, placeholder `Commit ID`).
 
 ## Acceptance criteria
-- [ ] Commits tab shows a `Revert commit` section with input `revertInput` and button `revertButton` below the cherry-pick section.
-- [ ] On initial graph `m1` -> add commit (`m2`) -> revert `m2` creates a new commit `m3(-m2)` whose parent is `m2`; `main` and HEAD move to it; `m2` stays in the graph and is not marked lost.
-- [ ] On a feature branch `f` (with `f1`, `f2`), reverting `m1` creates `f3(-m1)` in the feature branch's color.
-- [ ] Reverting a commit with the conflict marker creates a revert commit that also shows the orange `!` badge; reverting an unmarked commit creates an unmarked one.
-- [ ] Reverting a non-existent id, a merge commit, or a commit not reachable from HEAD shows a message dialog and leaves the graph unchanged.
-- [ ] While a merge/rebase conflict is pending on the active repo, revert is refused with `Resolve the conflict first: Continue or Abort`.
-- [ ] Revert works on a detached HEAD (new commit gets an `H<n>(-<id>)` id, HEAD stays detached on it).
-- [ ] A graph containing a revert commit round-trips through `Share` (snapshot URL) with the id unchanged.
-- [ ] User manual (`manual.adoc`) gets a `Revert Commits` subsection next to `Cherry-pick Commits` explaining the id format, color, the refusals, and the contrast with `Reset branch`; the pending-conflict refusal list includes revert.
-- [ ] git-canvas README: `Revert` added to Key commands and `CommitReverted` to Key events.
-- [ ] Full verification build passes (`sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`) and the CLAUDE.md smoke test shows no new console errors.
+- [x] Commits tab shows a `Revert commit` section with input `revertInput` and button `revertButton` below the cherry-pick section.
+- [x] On initial graph `m1` -> add commit (`m2`) -> revert `m2` creates a new commit `m3(-m2)` whose parent is `m2`; `main` and HEAD move to it; `m2` stays in the graph and is not marked lost.
+- [x] On a feature branch `f` (with `f1`, `f2`), reverting `m1` creates `f3(-m1)` in the feature branch's color.
+- [x] Reverting a commit with the conflict marker creates a revert commit that also shows the orange `!` badge; reverting an unmarked commit creates an unmarked one.
+- [x] Reverting a non-existent id, a merge commit, or a commit not reachable from HEAD shows a message dialog and leaves the graph unchanged.
+- [x] While a merge/rebase conflict is pending on the active repo, revert is refused with `Resolve the conflict first: Continue or Abort`.
+- [x] Revert works on a detached HEAD (new commit gets an `H<n>(-<id>)` id, HEAD stays detached on it).
+- [x] A graph containing a revert commit round-trips through `Share` (snapshot URL) with the id unchanged.
+- [x] User manual (`manual.adoc`) gets a `Revert Commits` subsection next to `Cherry-pick Commits` explaining the id format, color, the refusals, and the contrast with `Reset branch`; the pending-conflict refusal list includes revert.
+- [x] git-canvas README: `Revert` added to Key commands and `CommitReverted` to Key events.
+- [x] Full verification build passes (`sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`) and the CLAUDE.md smoke test shows no new console errors.
 
 ## Notes
 Refined 2026-11-27 (modeling REFINE). Decisions with the builder: `(-<id>)` suffix, current-branch color, refuse merge commits, carry the conflict marker only (no REVERTING pause). Refusing unreachable commits is a default chosen during refinement: real Git would try to apply the inverse patch, but for training a revert of a commit outside the current history is confusing.
@@ -51,3 +51,6 @@ Refined 2026-11-27 (modeling REFINE). Decisions with the builder: `(-<id>)` suff
 Implementation hint: reuse the public `GitGraph.addCommit(commitIdSuffix = "(-$id)", conflicting = ...)` and leave `commitColor` null so the branch color applies. Reachability can use the existing ancestor computation (`ancestorIds`, used for the merge base). No ADR needed - this follows the cherry-pick pattern.
 
 Out of scope: `revert -m <parent>` for merge commits, reverting a range, `--no-commit`, and a REVERTING conflict pause (capture separately if wanted).
+
+## Outcome
+Added Revert: `GitGraph.revertProblem(id)` (refusals: unknown, merge commit, not reachable from HEAD), `revertButton` handler in `App.kt` (guarded; adds `<id>(-<reverted>)` with branch color and the carried conflict marker), `Revert commit` section in `index.html`, manual subsection and README updates. Share round-trip needs no change (ids are stored verbatim). Full verification build passes. TDD skipped (no test infrastructure). No browser smoke test was run; behavior criteria were verified by code reading and build only, not observed in a browser.

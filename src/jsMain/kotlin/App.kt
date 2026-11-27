@@ -719,6 +719,17 @@ fun startApp() {
         }
     }
 
+    doWhenGuardedButtonClicked("revertButton") {
+        val commitId = getUserInput("revertInput")
+        val problem = activeGraph.revertProblem(commitId)
+        if (problem != null) {
+            ConfirmationDialog.showMessageDialog("Unable to revert", problem)
+        } else {
+            activeGraph.addCommit(commitIdSuffix = "(-$commitId)",
+                conflicting = activeGraph.findCommitFor(commitId)?.conflicting ?: false)
+        }
+    }
+
     doWhenGuardedButtonClicked("checkoutCommitButton") {
         activeGraph.checkout(getUserInput("checkoutCommitInput"), isCheckboxChecked("showLostCommitsCheckbox"))
         updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())

@@ -60,6 +60,12 @@ The app has no files, so a conflict is demonstrated with a marker: a commit mark
 
 To cherry-pick a commit, enter the id of the commit to be cherry-picked in the text field on the section `Cherry-pick commit` on the `Commits` tab and click the icon button on the text field. This will add a new commit to the current branch with the same color as the cherry-picked commit. The new commit gets a regular id with the cherry-picked commit's id appended in parentheses. For example, if you cherry-pick commit `f2` onto the `main` branch as the fourth commit, the new commit gets the id `m4(f2)`.
 
+=== Revert Commits
+
+To revert a commit, enter its id in the text field on the section `Revert commit` on the `Commits` tab and click the icon button. This adds a new commit on top of HEAD that undoes the given commit; the reverted commit and everything after it stay in the history untouched. The new commit has the color of the current branch (red on a detached HEAD) and a regular id with the reverted commit's id appended in parentheses, prefixed with a minus sign. For example, if you revert commit `f2` on the `main` branch as the fourth commit, the new commit gets the id `m4(-f2)`. Reverting a revert gives an id like `m5(-m4(-f2))`. If the reverted commit is marked as `Conflicting change`, the revert commit carries the marker too.
+
+Revert is refused with a message if the commit does not exist, is a merge commit, or is not HEAD's commit or one of its ancestors. In contrast to `Reset branch`, revert does not rewrite history and does not lose any commits, which makes it the right tool for commits that have already been pushed.
+
 === Check Out Individual Commits
 
 You can check out individual commits, thereby creating a detached HEAD. To do so, you can either double-click on the commit to be checked out, or enter the target commit id in the text field on the section `Check out` on the `Commits` tab and click the icon button on the text field.
@@ -98,7 +104,7 @@ The commit id for a merge commit consists of the concatenated ids of the merge c
 
 A merge conflicts when, counted from the merge base, both branches contain at least one commit marked as `Conflicting change` (see <<Conflicting Changes>>). A fast-forward merge never conflicts, and neither does a merge where only one side or neither side has a marked commit. To set up a conflict, mark one commit on each branch and merge them. Instead of creating the merge commit, the repo stops: its header shows the red badge `MERGING - CONFLICT`, the marked commits of both sides are circled in red, and the `Merge/Rebase` tab shows a message with the buttons `Continue` and `Abort`. Click `Continue` to create the (unmarked) merge commit as usual, or `Abort` to leave the graph exactly as it was before the merge.
 
-While the conflict is pending, every other operation on that repo (commits, branches, tags, checkout, merge, rebase, reset, cherry-pick, garbage collection, clear, push, fetch, pull, clone) and `Share` are refused with `Resolve the conflict first: Continue or Abort`. Other repos can be activated and used normally; the buttons are shown only while the active repo has a pending conflict.
+While the conflict is pending, every other operation on that repo (commits, branches, tags, checkout, merge, rebase, reset, cherry-pick, revert, garbage collection, clear, push, fetch, pull, clone) and `Share` are refused with `Resolve the conflict first: Continue or Abort`. Other repos can be activated and used normally; the buttons are shown only while the active repo has a pending conflict.
 
 === Rebase
 

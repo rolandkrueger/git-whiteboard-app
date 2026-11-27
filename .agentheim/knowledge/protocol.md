@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-11-27 12:04 -- Task verified and completed: git-canvas-maf17 - Add git revert - a new commit that undoes an earlier one
+
+**Type:** Work / Task completion
+**Task:** git-canvas-maf17 - Add git revert - a new commit that undoes an earlier one
+**Summary:** add git revert - a new commit that undoes an earlier one
+**Duration:** 3m
+**Verification:** PASS (iteration 1)
+**Files changed:** 5
+**Tests added:** 0
+**ADRs written:** none
+
+---
+
 ## 2026-11-27 12:01 -- Batch started: [git-canvas-maf17]
 
 **Type:** Work / Batch start

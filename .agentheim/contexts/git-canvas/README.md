@@ -45,6 +45,7 @@ core — this is the unique value the tool provides; everything else is support 
 - Merged
 - Rebased
 - CommitAmended
+- CommitReverted
 - LostCommitsToggled
 - GarbageCollected
 - Cloned
@@ -54,7 +55,7 @@ core — this is the unique value the tool provides; everything else is support 
 - PulledFromRemote
 
 ## Key commands
-- AddCommit, AmendCommit, CherryPick
+- AddCommit, AmendCommit, CherryPick, Revert
 - AddBranch, DeleteBranch, ResetBranch, CheckoutBranch
 - AddTag, DeleteTag, CheckoutTag
 - CheckoutCommit

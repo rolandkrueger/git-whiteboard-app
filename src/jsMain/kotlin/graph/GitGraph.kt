@@ -348,6 +348,14 @@ class GitGraph(
         return ids
     }
 
+    /** Why [id] cannot be reverted (null if it can): unknown, merge commit, or outside HEAD's history. */
+    fun revertProblem(id: String): String? {
+        val commit = findCommitFor(id) ?: return "Unable to revert '$id': commit does not exist."
+        if (commit.mergedCommit != null) return "Unable to revert '$id': merge commits cannot be reverted here (real Git needs -m <parent>)."
+        if (id !in ancestorIds(head.commit)) return "Unable to revert '$id': only commits in the current history (HEAD and its ancestors) can be reverted."
+        return null
+    }
+
     /** What a receiver needs to recreate a commit: identity, colour and parent links (ADR 0004/0005). */
     class CommitDescription(
         val id: String,
