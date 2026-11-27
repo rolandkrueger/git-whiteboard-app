@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-11-27 11:32 -- Modeling / Refined: git-canvas-maf17 - Add git revert - a new commit that undoes an earlier one
+
+**Type:** Modeling / Refine
+**BC:** git-canvas
+**Status after:** todo
+**Summary:** Revert modeled as cherry-pick's inverse: new commit `<id>(-<reverted>)` in the current branch color, carries the conflict marker, refuses merge commits and commits HEAD can't reach. Added acceptance criteria, UI placement, a manual update and out-of-scope notes.
+
+---
+
 ## 2026-11-25 16:22 -- Work session ended
 
 **Type:** Work / Session end
