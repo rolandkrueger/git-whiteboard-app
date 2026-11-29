@@ -5,6 +5,16 @@ Newest entries on top.
 
 ---
 
+## 2026-11-29 12:00 -- Modeling / Refined: git-canvas-vbxva - Add force push, both plain --force and --force-with-lease
+
+**Type:** Modeling / Refine
+**BC:** git-canvas
+**Status after:** todo
+**Summary:** Force push modeled as a push mode select (`normal` / `--force` / `--force-with-lease`) on the Remote tab. Lease is checked against local `origin/<name>` like Git (no `--force-if-includes`; the fetch-first pitfall is documented). Overwritten remote commits become lost on the remote; fetch reports `forced update`. Added acceptance criteria, a demo scenario and out-of-scope notes.
+**ADRs written:** 0005 (amendment 2026-11-29)
+
+---
+
 ## 2026-11-27 12:04 -- Work session ended
 
 **Type:** Work / Session end
