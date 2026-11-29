@@ -1,7 +1,7 @@
 ---
 id: git-canvas-vbxva
 title: Add force push, both plain --force and --force-with-lease
-status: backlog
+status: todo
 type: feature
 context: git-canvas
 created: 2026-11-25

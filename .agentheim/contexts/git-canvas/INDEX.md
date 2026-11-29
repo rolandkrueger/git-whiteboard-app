@@ -10,14 +10,15 @@ research touching this BC, and concept synthesis pages.
 ## Tasks by status
 
 <!-- task-counts:start -->
-- **Backlog:** 3
-- **Todo:** 0
+- **Backlog:** 2
+- **Todo:** 1
 - **Doing:** 0
 - **Done:** 30
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
+- **git-canvas-vbxva** — Add force push, both plain --force and --force-with-lease (feature) — `todo/git-canvas-vbxva-force-push-with-and-without-lease.md`
 <!-- todo-list:end -->
 
 ### Doing
@@ -62,7 +63,6 @@ research touching this BC, and concept synthesis pages.
 <!-- backlog-list:start -->
 - **git-canvas-snjqw** — Add interactive rebase (rebase -i) - squash/fixup, drop, reorder commits — `backlog/git-canvas-snjqw-interactive-rebase.md`
 - **git-canvas-m7z8d** — Add merge --squash - a single commit without a second parent — `backlog/git-canvas-m7z8d-merge-squash.md`
-- **git-canvas-vbxva** — Add force push, both plain --force and --force-with-lease — `backlog/git-canvas-vbxva-force-push-with-and-without-lease.md`
 <!-- backlog-list:end -->
 
 ## ADRs scoped to this BC

@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-29 09:27 -- Modeling / Promoted: git-canvas-vbxva - Add force push, both plain --force and --force-with-lease
+
+**Type:** Modeling / Promote
+**BC:** git-canvas
+**From → To:** backlog → todo
+
+---
+
 ## 2026-11-29 12:00 -- Modeling / Refined: git-canvas-vbxva - Add force push, both plain --force and --force-with-lease
 
 **Type:** Modeling / Refine
