@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-11-30 08:24 -- Batch started: [git-canvas-vbxva, git-canvas-w4tnh]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-vbxva - Add force push, both plain --force and --force-with-lease, git-canvas-w4tnh - Make the control panel narrower (~480px) by tightening its margins and letting the tab bar wrap onto two rows
+**Parallel:** yes (2 workers — both touch index.html and the git-canvas README; merge sequentially)
+
+---
+
 ## 2026-11-30 10:00 -- Modeling / Captured: git-canvas-w4tnh - Make the control panel narrower (~480px) by tightening its margins and letting the tab bar wrap onto two rows
 
 **Type:** Modeling / Capture

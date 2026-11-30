@@ -1,7 +1,7 @@
 ---
 id: git-canvas-w4tnh
 title: Make the control panel narrower (~480px) by tightening its margins and letting the tab bar wrap onto two rows
-status: todo
+status: doing
 type: feature
 context: git-canvas
 created: 2026-11-30
