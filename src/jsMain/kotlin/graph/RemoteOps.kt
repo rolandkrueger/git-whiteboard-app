@@ -11,8 +11,15 @@ object RemoteOps {
     /** Single availability check (reused by fetch): a remote is unavailable when missing or cleared. */
     fun isAvailable(remote: GitGraph?): Boolean = remote != null && !remote.wasCleared
 
-    /** Pushes [local]'s current branch to its upstream (or `origin/<same name>`) in [remote]; no force push. */
-    fun push(local: GitGraph, remote: GitGraph?): Result {
+    /** How a push treats a non-fast-forward update (ADR 0005, amended). The lease is checked only against the local tracking label. */
+    enum class PushMode { NORMAL, FORCE, FORCE_WITH_LEASE }
+
+    /**
+     * Pushes [local]'s current branch to its upstream (or `origin/<same name>`) in [remote].
+     * Non-fast-forward updates are rejected in NORMAL mode, overwrite the remote branch in FORCE mode,
+     * and overwrite it in FORCE_WITH_LEASE mode only if the remote tip still equals the local `origin/<name>` label.
+     */
+    fun push(local: GitGraph, remote: GitGraph?, mode: PushMode = PushMode.NORMAL): Result {
         if (local.pending != null || remote?.pending != null) return Result(Kind.ERROR, RESOLVE_FIRST)
         if (remote == null || !isAvailable(remote)) return Result(Kind.ERROR, "remote not available")
         val status = local.upstreamStatus()
@@ -22,9 +29,19 @@ object RemoteOps {
         val localTip = local.branchTip(branchName) ?: return Result(Kind.ERROR, "Cannot push: no branch checked out")
         val remoteTip = remote.branchTip(targetName)
 
-        if (remoteTip != null && remoteTip.id != localTip.id && remoteTip.id !in local.ancestorIds(localTip)) {
-            remote.flashAlert()
-            return Result(Kind.ERROR, "rejected: non-fast-forward - fetch first")
+        val forced = remoteTip != null && remoteTip.id != localTip.id && remoteTip.id !in local.ancestorIds(localTip)
+        if (forced) {
+            val leaseTip = local.getRemoteBranches().find { it.name == targetName }?.commit?.id
+            when {
+                mode == PushMode.NORMAL -> {
+                    remote.flashAlert()
+                    return Result(Kind.ERROR, "rejected: non-fast-forward - fetch first")
+                }
+                mode == PushMode.FORCE_WITH_LEASE && leaseTip != remoteTip?.id -> {
+                    remote.flashAlert()
+                    return Result(Kind.ERROR, "rejected: stale info - origin/$targetName moved since your last fetch")
+                }
+            }
         }
 
         val upToDate = remoteTip != null && remoteTip.id == localTip.id
@@ -43,6 +60,7 @@ object RemoteOps {
         if (label == null || label.commit.id != localTip.id) local.setRemoteBranch(targetName, localTip)
         if (local.branchUpstream(branchName) == null) local.setBranchUpstream(branchName, "origin/$targetName")
         return if (upToDate) Result(Kind.INFO, "Everything up-to-date")
+        else if (forced) Result(Kind.SUCCESS, "Force-pushed $branchName -> origin/$targetName (forced update)")
         else Result(Kind.SUCCESS, "Pushed $branchName -> origin/$targetName")
     }
 
@@ -59,7 +77,14 @@ object RemoteOps {
             local.receiveCommits(missing, label?.swimlane)
             val tip = local.findCommitFor(rb.commit.id) ?: return Result(Kind.ERROR, "fetch failed")
             local.setRemoteBranch(rb.id, tip)
-            changes.add(if (label == null) "new branch origin/${rb.id}" else "updated origin/${rb.id}")
+            val forcedUpdate = label != null && label.commit.id !in remote.ancestorIds(rb.commit)
+            changes.add(
+                when {
+                    label == null -> "new branch origin/${rb.id}"
+                    forcedUpdate -> "forced update origin/${rb.id}"
+                    else -> "updated origin/${rb.id}"
+                }
+            )
         }
         val names = remoteBranches.map { it.id }.toSet()
         for (label in local.getRemoteBranches().toList()) {

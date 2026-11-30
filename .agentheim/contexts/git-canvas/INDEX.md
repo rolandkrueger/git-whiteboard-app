@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 2
 - **Todo:** 0
-- **Doing:** 2
-- **Done:** 30
+- **Doing:** 1
+- **Done:** 31
 <!-- task-counts:end -->
 
 ### Todo
@@ -23,11 +23,11 @@ research touching this BC, and concept synthesis pages.
 ### Doing
 <!-- doing-list:start -->
 - **git-canvas-w4tnh** — Make the control panel narrower (~480px) by tightening its margins and letting the tab bar wrap onto two rows (feature) — `doing/git-canvas-w4tnh-narrower-control-panel.md`
-- **git-canvas-vbxva** — Add force push, both plain --force and --force-with-lease (feature) — `doing/git-canvas-vbxva-force-push-with-and-without-lease.md`
 <!-- doing-list:end -->
 
 ### Done (most recent first)
 <!-- done-list:start -->
+- **git-canvas-vbxva** — Add force push, both plain --force and --force-with-lease (feature) — `done/git-canvas-vbxva-force-push-with-and-without-lease.md`
 - **git-canvas-maf17** — Add git revert - a new commit that undoes an earlier one (feature) — `done/git-canvas-maf17-revert.md`
 - **git-canvas-cdy8k** — Free branch names - replace first-letter uniqueness with Git ref-name rules and per-branch short codes (1-2 chars) for commit IDs that fit the commit circle (feature) — `done/git-canvas-cdy8k-branch-short-codes-and-git-ref-names.md`
 - **git-canvas-pjz9w** — Check out remote-tracking branches like real Git - origin/<name> gives a detached HEAD, <name> without a local branch creates a local tracking branch (DWIM) (feature) — `done/git-canvas-pjz9w-checkout-remote-branches.md`

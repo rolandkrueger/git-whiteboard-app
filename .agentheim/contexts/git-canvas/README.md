@@ -21,8 +21,8 @@ core — this is the unique value the tool provides; everything else is support 
 - **Lost commit** — a commit no longer reachable from any branch or tag (visible in reflog, removable by GC)
 - **Merge commit** — a commit with two parent lines (commit edges are GitKraken-style: straight in a lane, one short Bezier bend where they change lanes; path logic in `components/CommitEdgePath.kt`)
 - **Remote-tracking branch** — a label representing the last known state of a branch on a remote repo (e.g. origin/main). Rendered as an unfilled pill with a dashed border and text `origin/<name>`, both in dark red `#B71C1C`; held in its own list, not draggable, ignored by branch-name uniqueness and the delete/merge/rebase pickers; checking it out gives a detached HEAD (ADR 0005, amended 2026-11-25)
-- **Push** — transfers the commits the remote lacks (same IDs, receiver-chosen layout via `GitGraph.receiveCommits`) and moves the remote branch to the local tip; allowed only as fast-forward, otherwise rejected with `rejected: non-fast-forward - fetch first` and a brief red flash of the remote region. A branch without upstream gets `origin/<same name>` as upstream on first push. Orchestrated by `RemoteOps.push` (ADR 0005)
-- **Fetch** — copies the commits missing locally from all branches of the remote (same `receiveCommits` primitive, placed on the lane of the tracking ref) and creates, moves or removes the `origin/<name>` labels to match; local branches and HEAD never move. Reports `Already up to date` when nothing changed. Orchestrated by `RemoteOps.fetch`
+- **Push** — transfers the commits the remote lacks (same IDs, receiver-chosen layout via `GitGraph.receiveCommits`) and moves the remote branch to the local tip; in the default push mode `normal` allowed only as fast-forward, otherwise rejected with `rejected: non-fast-forward - fetch first` and a brief red flash of the remote region. A branch without upstream gets `origin/<same name>` as upstream on first push. **Push mode** (UI select `pushModeSelect`, `RemoteOps.PushMode`): `--force` (force push) skips the fast-forward check, moves the remote branch to the local tip, makes overwritten remote commits lost on the remote and reports `Force-pushed <branch> -> origin/<name> (forced update)`; `--force-with-lease` does the same only if the remote tip equals the local `origin/<name>` label (the lease), else `rejected: stale info - origin/<name> moved since your last fetch` with red flash. Fast-forward, new branch and up-to-date pushes are unchanged in all modes. No `--force-if-includes`. Orchestrated by `RemoteOps.push` (ADR 0005)
+- **Fetch** — copies the commits missing locally from all branches of the remote (same `receiveCommits` primitive, placed on the lane of the tracking ref) and creates, moves or removes the `origin/<name>` labels to match; local branches and HEAD never move. Reports `forced update origin/<name>` when a label moves to a commit not containing its old commit, `Already up to date` when nothing changed. Orchestrated by `RemoteOps.fetch`
 - **Pull** — `fetch`, then either merges the upstream tracking ref (`origin/<name>`) into the current branch via `GitGraph.merge` (messages `Fast-forward`, `Merge made`, `Already up to date`) or, with the rebase checkbox set, rebases the current branch onto `origin/<name>` via `GitGraph.rebase` (messages `Rebased`, `Fast-forward`, `Already up to date`). Both `merge` and `rebase` accept tracking refs as source/onto, though these are never listed in dropdowns. Messages are prefixed by the fetch summary if the fetch changed something; refused on detached HEAD, without upstream, or with an unavailable remote. Orchestrated by `RemoteOps.pull`
 - **Checkout DWIM** — `GitGraph.checkout(<name>)` with no local branch `<name>` but a tracking ref `origin/<name>` creates local branch `<name>` at that commit, sets its upstream to `origin/<name>` and attaches HEAD (like `git checkout <name>`). A local branch of that name always wins. Refused with a message dialog if `isBranchNameValid` fails. `checkout(origin/<name>)` (also via double-click on the label) gives a detached HEAD without creating a branch. The Check out branch dropdown lists local branches, remote-only names (DWIM), then `origin/<name>` refs
 - **Upstream** — the remote-tracking branch a local branch is linked to (snapshot `BranchSnapshot.upstream`); set by clone or by the first push of a branch. Push, pull and the Remote tab status use it
@@ -51,6 +51,8 @@ core — this is the unique value the tool provides; everything else is support 
 - Cloned
 - PushedToRemote
 - PushRejected
+- ForcePushed
+- ForcePushRejected
 - Fetched
 - PulledFromRemote
 
@@ -60,7 +62,7 @@ core — this is the unique value the tool provides; everything else is support 
 - AddTag, DeleteTag, CheckoutTag
 - CheckoutCommit
 - Merge, Rebase
-- Push, Fetch, Pull (optionally with rebase), Clone
+- Push (with push mode normal / --force / --force-with-lease), Fetch, Pull (optionally with rebase), Clone
 - RunGarbageCollection, ToggleLostCommits
 
 ## Relationships with other contexts

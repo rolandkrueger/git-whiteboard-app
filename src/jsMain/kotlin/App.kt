@@ -381,6 +381,9 @@ fun startApp() {
         (document.getElementById("pushButton") as? org.w3c.dom.HTMLButtonElement)?.let {
             val canPush = remote != null && !status.detached && status.branchName != null
             if (it.disabled == canPush) it.disabled = !canPush
+            (document.getElementById("pushModeSelect") as? org.w3c.dom.HTMLSelectElement)?.let { sel ->
+                if (sel.disabled == canPush) sel.disabled = !canPush
+            }
         }
         (document.getElementById("fetchButton") as? org.w3c.dom.HTMLButtonElement)?.let {
             val canFetch = remote != null
@@ -438,7 +441,12 @@ fun startApp() {
 
     document.getElementById("pushButton")?.addEventListener("click", {
         val remote = activeGraph.remoteRepoId?.let { rid -> graphs.find { it.repoId == rid } }
-        showRemoteResult(graph.RemoteOps.push(activeGraph, remote))
+        val mode = when ((document.getElementById("pushModeSelect") as? org.w3c.dom.HTMLSelectElement)?.value) {
+            "force" -> graph.RemoteOps.PushMode.FORCE
+            "lease" -> graph.RemoteOps.PushMode.FORCE_WITH_LEASE
+            else -> graph.RemoteOps.PushMode.NORMAL
+        }
+        showRemoteResult(graph.RemoteOps.push(activeGraph, remote, mode))
     })
 
     document.getElementById("fetchButton")?.addEventListener("click", {

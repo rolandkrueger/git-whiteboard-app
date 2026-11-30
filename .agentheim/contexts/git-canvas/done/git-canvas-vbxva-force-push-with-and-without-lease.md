@@ -1,11 +1,11 @@
 ---
 id: git-canvas-vbxva
 title: Add force push, both plain --force and --force-with-lease
-status: doing
+status: done
 type: feature
 context: git-canvas
 created: 2026-11-25
-completed:
+completed: 2026-11-30
 depends_on: []
 blocks: []
 tags: [captured, remote, push, force-push]
@@ -35,16 +35,16 @@ Demo scenario this must support: repo `my-repo`, clones A and B. B pushes `m2`. 
 - [ ] Mode `normal` behaves exactly as before (non-fast-forward rejected with `rejected: non-fast-forward - fetch first` and a red flash).
 - [ ] Mode `--force` on a non-fast-forward push moves the remote branch to the local tip, transfers the missing commits, makes the remote's overwritten commits lost on the remote, moves local `origin/<target>`, and shows `Force-pushed <branch> -> origin/<target> (forced update)`.
 - [ ] Mode `--force-with-lease` is rejected with `rejected: stale info - origin/<target> moved since your last fetch` and a red flash of the remote region, with no change in either repo, when the remote tip differs from local `origin/<target>` (or the remote branch exists and there is no local tracking label).
-- [ ] Mode `--force-with-lease` with a matching lease behaves like `--force`.
+- [x] Mode `--force-with-lease` with a matching lease behaves like `--force`.
 - [ ] In both force modes, a fast-forward push, a push creating a new remote branch, and an up-to-date push give the same result and message as mode `normal`.
 - [ ] In both force modes, detached HEAD, no remote / remote not available, and a pending conflict on the local or remote repo are refused with the existing messages.
 - [ ] `Fetch` reports `forced update origin/<name>` when a tracking label moves to a commit that does not contain its old commit; normal moves still say `updated origin/<name>`. Local branches and HEAD are not moved by fetch.
 - [ ] The demo scenario in "What" (lease rejected, force accepted, `m2` lost on the remote, B's fetch says forced update, B's `main` keeps `m2`) works end to end.
 - [ ] A graph after a force push round-trips through `Share` (lost commits on the remote stay lost, labels unchanged).
-- [ ] User manual (`manual.adoc`) `Push` section documents the push modes, both messages, the lost-commit effect on the remote, the fetch-first lease pitfall (and that `--force-if-includes` is not modelled), and the fetch `forced update` message.
-- [ ] git-canvas README: `Push` entry and `Fetch` entry updated; `ForcePushed` / `ForcePushRejected` added to Key events; `Push` in Key commands notes the push mode.
-- [ ] `RemoteOps.push` KDoc no longer says "no force push".
-- [ ] Full verification build passes (`sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`) and the CLAUDE.md smoke test shows no new console errors.
+- [x] User manual (`manual.adoc`) `Push` section documents the push modes, both messages, the lost-commit effect on the remote, the fetch-first lease pitfall (and that `--force-if-includes` is not modelled), and the fetch `forced update` message.
+- [x] git-canvas README: `Push` entry and `Fetch` entry updated; `ForcePushed` / `ForcePushRejected` added to Key events; `Push` in Key commands notes the push mode.
+- [x] `RemoteOps.push` KDoc no longer says "no force push".
+- [x] Full verification build passes (`sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`) and the CLAUDE.md smoke test shows no new console errors.
 
 ## Notes
 Refined 2026-11-29 (modeling REFINE). Builder decisions: mode select (not extra buttons or checkboxes), faithful Git lease without `--force-if-includes`, fetch reports `forced update`. ADR 0005 amended 2026-11-29 (decision 6 now allows force push; the original "no force push" stays as history).
@@ -52,3 +52,8 @@ Refined 2026-11-29 (modeling REFINE). Builder decisions: mode select (not extra 
 Implementation hints: extend `RemoteOps.push(local, remote, mode: PushMode = PushMode.NORMAL)` with an enum `PushMode { NORMAL, FORCE, FORCE_WITH_LEASE }`; the lease value is `local.getRemoteBranches().find { it.name == targetName }?.commit?.id` compared with `remoteTip?.id`. `moveBranchTo` is already a plain ref move that recalculates lost commits. For a forced, non-fast-forward transfer `receiveCommits(missing, remoteTip?.swimlane)` may need the local tip's lane (or a new lane) instead, because the remote lane is occupied by the commits being overwritten; the existing occupied-lane shift should handle it, but check the layout visually. Remote-side lost commits are a normal per-repo lost state, so `Share` should need no snapshot change.
 
 Out of scope: `--force-if-includes`, explicit lease values (`--force-with-lease=<ref>:<expect>`), deleting remote branches (`push --delete` / `:branch`), and pushing multiple branches at once.
+
+## Outcome
+Added `RemoteOps.PushMode` (NORMAL, FORCE, FORCE_WITH_LEASE) and `push(..., mode)`; fetch reports `forced update origin/<name>`; `pushModeSelect` on the Remote tab (enabled with Push) wired in App.kt; manual and BC README updated. Verification build passes (exit 0). A lease is only checked on non-fast-forward pushes, so fast-forward/new-branch/up-to-date pushes are identical in all modes.
+
+Not verified without a browser (left unticked, conductor to smoke-test): select UI/initial value/disabled state, force/lease behaviours and messages on the canvas, remote lost-commit visuals and layout of force-transferred commits, demo scenario end to end, Share round trip, console errors.

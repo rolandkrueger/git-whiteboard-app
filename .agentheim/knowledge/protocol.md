@@ -5,6 +5,30 @@ Newest entries on top.
 
 ---
 
+## 2026-11-30 08:28 -- Task verified and completed: git-canvas-vbxva - Add force push, both plain --force and --force-with-lease
+
+**Type:** Work / Task completion
+**Task:** git-canvas-vbxva - Add force push, both plain --force and --force-with-lease
+**Summary:** add force push with --force and --force-with-lease push modes
+**Duration:** 4m
+**Verification:** PASS (iteration 1)
+**Files changed:** 5
+**Tests added:** 0
+**ADRs written:** none
+
+---
+
+## 2026-11-30 08:28 -- Verification failed: git-canvas-w4tnh - Make the control panel narrower (~480px) by tightening its margins and letting the tab bar wrap onto two rows
+
+**Type:** Work / Verification failure
+**Task:** git-canvas-w4tnh - Make the control panel narrower (~480px) by tightening its margins and letting the tab bar wrap onto two rows
+**Iteration:** 1 of 3
+**Reasons:** leftOffset minimum 500 ignores the 60px region margin (region left edge = leftOffset - 60), so the 480px panel covers up to 40px of my-repo on windows up to 1200px wide
+**Iteration hint:** likely-fixable
+**Next:** re-dispatched worker
+
+---
+
 ## 2026-11-30 08:24 -- Batch started: [git-canvas-vbxva, git-canvas-w4tnh]
 
 **Type:** Work / Batch start

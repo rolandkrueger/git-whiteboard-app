@@ -134,9 +134,19 @@ For the active repository the tab shows its remote (`origin: <repository name>`,
 
 `Push` transfers the commits of the checked-out branch that the remote lacks and moves the branch on the remote to the local tip. A branch without an upstream gets `origin/<same name>` as upstream on its first push. If the remote branch has commits that the local branch does not contain, the push is rejected with `rejected: non-fast-forward - fetch first`, and the remote region flashes red briefly. Fetch and integrate the remote changes first. If the remote already has everything, the message is `Everything up-to-date`. If the remote repository is not available, the message is `remote not available`.
 
+The select `Push mode` next to the buttons chooses how a non-fast-forward push is treated; it is enabled together with `Push` and keeps its value between pushes:
+
+* `normal` (default): the push is rejected as described above.
+* `--force`: the remote branch is moved to the local tip regardless. The missing commits are transferred, the commits on the remote that are no longer reachable become lost commits on the remote (shown or hidden by that repo's lost-commit toggle), and `origin/<name>` moves. The message is `Force-pushed <branch> -> origin/<name> (forced update)`. This is how a colleague's commits get lost.
+* `--force-with-lease`: like `--force`, but only if the remote branch is still where your `origin/<name>` label says it is. Otherwise the push is rejected with `rejected: stale info - origin/<name> moved since your last fetch`, the remote region flashes red, and nothing changes.
+
+A fast-forward push, a push that creates a new remote branch, and an up-to-date push behave and report exactly as in `normal` mode in all modes. Detached HEAD, a missing remote and a pending conflict are refused in all modes.
+
+The lease is checked only against the `origin/<name>` label, like in Git. If you `Fetch` first and then push with `--force-with-lease`, the lease passes and the colleague's commits are still overwritten; this pitfall is deliberately kept, and `--force-if-includes` (which would prevent it) is not modelled. The colleague's own local branch keeps its commits.
+
 === Fetch
 
-`Fetch` copies all commits from the remote that are missing locally and creates, moves, or removes the `origin/<name>` labels to match the remote's branches. Local branches and HEAD are never moved. If nothing changed, the message is `Already up to date`.
+`Fetch` copies all commits from the remote that are missing locally and creates, moves, or removes the `origin/<name>` labels to match the remote's branches. Local branches and HEAD are never moved. If a label moves to a commit that does not contain its old commit (the remote was force-pushed), the summary says `forced update origin/<name>` instead of `updated origin/<name>`. If nothing changed, the message is `Already up to date`.
 
 === Pull
 
