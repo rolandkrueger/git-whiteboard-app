@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-11-30 10:00 -- Modeling / Captured: git-canvas-w4tnh - Make the control panel narrower (~480px) by tightening its margins and letting the tab bar wrap onto two rows
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** Shrink the expanded control panel from 660px to ~480px by reducing the container/box paddings and letting the six-tab bar wrap onto two rows; adjust `GitGraphConfiguration.leftOffset` to the new width.
+
+---
+
 ## 2026-11-29 09:27 -- Modeling / Promoted: git-canvas-vbxva - Add force push, both plain --force and --force-with-lease
 
 **Type:** Modeling / Promote

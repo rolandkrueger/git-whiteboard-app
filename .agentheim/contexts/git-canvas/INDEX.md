@@ -11,13 +11,14 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 2
-- **Todo:** 1
+- **Todo:** 2
 - **Doing:** 0
 - **Done:** 30
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
+- **git-canvas-w4tnh** — Make the control panel narrower (~480px) by tightening its margins and letting the tab bar wrap onto two rows (feature) — `todo/git-canvas-w4tnh-narrower-control-panel.md`
 - **git-canvas-vbxva** — Add force push, both plain --force and --force-with-lease (feature) — `todo/git-canvas-vbxva-force-push-with-and-without-lease.md`
 <!-- todo-list:end -->
 
