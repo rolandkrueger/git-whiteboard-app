@@ -10,14 +10,15 @@ research touching this BC, and concept synthesis pages.
 ## Tasks by status
 
 <!-- task-counts:start -->
-- **Backlog:** 2
-- **Todo:** 1
+- **Backlog:** 1
+- **Todo:** 2
 - **Doing:** 0
 - **Done:** 33
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
+- **git-canvas-m7z8d** — Add merge --squash - a single commit without a second parent (feature) — `todo/git-canvas-m7z8d-merge-squash.md`
 - **git-canvas-arwt4** — Give the Push, Fetch and Pull buttons in the Remote tab icons and let them share the full panel width, matching the other control panel buttons (feature) — `todo/git-canvas-arwt4-remote-op-buttons-look-and-feel.md`
 - **git-canvas-h6v3t** — Resize the Konva stage with the browser viewport, so the canvas fills the window after browser zoom or window resize (bug) — `todo/git-canvas-h6v3t-resize-stage-with-viewport.md`
 <!-- todo-list:end -->
@@ -62,7 +63,6 @@ research touching this BC, and concept synthesis pages.
 ### Backlog
 <!-- backlog-list:start -->
 - **git-canvas-snjqw** — Add interactive rebase (rebase -i) - squash/fixup, drop, reorder commits — `backlog/git-canvas-snjqw-interactive-rebase.md`
-- **git-canvas-m7z8d** — Add merge --squash - a single commit without a second parent — `backlog/git-canvas-m7z8d-merge-squash.md`
 <!-- backlog-list:end -->
 
 ## ADRs scoped to this BC
