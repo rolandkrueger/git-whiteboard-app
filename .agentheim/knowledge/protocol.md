@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-01 08:40 -- Modeling / Captured: scenario-tdhv2 - Share button becomes "Save as link"
+
+**Type:** Modeling / Capture
+**BC:** scenario
+**Filed to:** todo
+**Summary:** The Share button in the panel header suggests social-media sharing and looks out of place. Rename it to "Save as link", give it a floppy-disk icon and the standard full-width outlined style, and move it to the General tab directly below Clear graph; update manual and scenario README.
+
+---
+
 ## 2026-12-01 08:22 -- Work session ended
 
 **Type:** Work / Session end
