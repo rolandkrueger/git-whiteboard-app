@@ -5,6 +5,22 @@ Newest entries on top.
 
 ---
 
+## 2026-12-01 09:05 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** ~45m (batch start 08:20 to session end)
+**Completed:** 2 (first-try PASS: 1, re-dispatched: 1, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Dispatches:** git-canvas-h6v3t: 1, git-canvas-arwt4: 2
+**Commits:** 5 (1 INDEX count reconcile, 1 batch start, 2 task commits, 1 session end); note: h6v3t's code + task move landed in a concurrent modeling session's commit 9033a09 (race between squash-merge and commit), 2945552 carries only its protocol entry
+**Vision-conformance:** none — batch aligns with vision (canvas fills a zoomed-out projector window; consistent control panel buttons)
+**Batch mix:** 100% product-facing / 0% harness / 0% bookkeeping (2 tasks)
+**Carry-over:** .agentheim/.dashboard/: left behind (owner: Agentheim dashboard, runtime state of the running /dashboard server); left behind (user WIP, 1 files)
+
+---
+
 ## 2026-12-01 08:38 -- Task verified and completed: git-canvas-arwt4 - Give the Push, Fetch and Pull buttons in the Remote tab icons and let them share the full panel width, matching the other control panel buttons
 
 **Type:** Work / Task completion
