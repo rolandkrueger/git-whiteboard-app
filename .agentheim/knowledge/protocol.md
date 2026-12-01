@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-01 08:12 -- Batch started: [git-canvas-gk980]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-gk980 - Fix "Cannot read properties of undefined (reading 'isDragging')" thrown by Konva when the pointer leaves the canvas
+**Parallel:** no (1 worker)
+
+---
+
 ## 2026-12-01 08:20 -- Modeling / Captured: git-canvas-h6v3t - Resize the Konva stage with the browser viewport
 
 **Type:** Modeling / Capture
