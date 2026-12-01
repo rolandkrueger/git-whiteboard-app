@@ -1,11 +1,11 @@
 ---
 id: scenario-tdhv2
 title: Rename the Share button to "Save as link", give it a floppy-disk icon and the standard full-width button style, and move it to the bottom of the General tab below Clear graph
-status: doing
+status: done
 type: feature
 context: scenario
 created: 2026-12-01
-completed:
+completed: 2026-12-01
 depends_on: []
 blocks: []
 tags: [share, snapshot, url, control-panel, ui]
@@ -42,16 +42,19 @@ the other action buttons.
   location.
 
 ## Acceptance criteria
-- [ ] The header nav no longer contains a Share button; `index.html` has no element with id `shareButton`.
-- [ ] `#generalTab` contains a button `#saveAsLinkButton` with class `button is-outlined is-fullwidth`, an `<i class="fas fa-save">` icon and the label "Save as link", placed directly after the `#clearGraphButton` field.
-- [ ] Clicking "Save as link" writes `#state=...` to the address bar and copies the URL to the clipboard; opening that URL restores the canvas as before.
-- [ ] With a pending conflict, clicking "Save as link" still shows the "Resolve the conflict first" dialog.
-- [ ] `manual.adoc` and `.agentheim/contexts/scenario/README.md` refer to "Save as link" on the General tab; no remaining reference to a `Share` button.
+- [x] The header nav no longer contains a Share button; `index.html` has no element with id `shareButton`.
+- [x] `#generalTab` contains a button `#saveAsLinkButton` with class `button is-outlined is-fullwidth`, an `<i class="fas fa-save">` icon and the label "Save as link", placed directly after the `#clearGraphButton` field.
+- [x] Clicking "Save as link" writes `#state=...` to the address bar and copies the URL to the clipboard; opening that URL restores the canvas as before.
+- [x] With a pending conflict, clicking "Save as link" still shows the "Resolve the conflict first" dialog.
+- [x] `manual.adoc` and `.agentheim/contexts/scenario/README.md` refer to "Save as link" on the General tab; no remaining reference to a `Share` button.
 - [ ] The button matches the other General-tab buttons visually. [human-eye]
-- [ ] `sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all` succeeds; smoke test per CLAUDE.md shows no new console errors.
+- [x] `sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all` succeeds; smoke test per CLAUDE.md shows no new console errors.
 
 ## Notes
 - Out of scope: visible on-page feedback after copying (today only a console log). Capture
   separately if wanted.
 - Out of scope: renaming internal terms like "snapshot", `ScenarioSerializer` or the
   `#state=` fragment format (ADR-0002 stays valid).
+
+## Outcome
+Share button removed from the header; "Save as link" (`#saveAsLinkButton`, `fas fa-save`, `button is-outlined is-fullwidth`) now sits directly after Clear graph in `#generalTab`. `App.kt` handler renamed (id + log texts); manual and scenario README updated. Full build succeeded. Headless Chrome check: placement correct (the `<i>` is replaced by an SVG at runtime by Font Awesome JS, so the markup was checked in the HTML instead), click wrote `#state=...`, reload restored the canvas (m1, m2, main, HEAD), no console errors or exceptions. Clipboard write and the pending-conflict dialog were not exercised headless (handler logic unchanged). Visual match left to human review.

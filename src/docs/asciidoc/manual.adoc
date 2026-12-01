@@ -24,7 +24,7 @@ You can rename the active repository on the `General` tab by editing the `Reposi
 
 To add another repository, click `Add Repository` on the `General` tab and enter a unique name. The app supports up to three repositories on the shared canvas. Click a repository region on the canvas to make that repository active.
 
-To share the current session, click `Share`. The app encodes the complete canvas state, including all repositories and their names, in the URL fragment and copies the URL to the clipboard. Opening such a URL restores the saved repositories and graph state, including the positions of the repository regions on the canvas (and thereby the layout of clones below their origin).
+To save the current session as a link, click `Save as link` at the bottom of the `General` tab. The app encodes the complete canvas state, including all repositories and their names, in the URL fragment and copies the URL to the clipboard. Opening such a URL restores the saved repositories and graph state, including the positions of the repository regions on the canvas (and thereby the layout of clones below their origin).
 
 == Working With Commits
 
@@ -104,7 +104,7 @@ The commit id for a merge commit consists of the concatenated ids of the merge c
 
 A merge conflicts when, counted from the merge base, both branches contain at least one commit marked as `Conflicting change` (see <<Conflicting Changes>>). A fast-forward merge never conflicts, and neither does a merge where only one side or neither side has a marked commit. To set up a conflict, mark one commit on each branch and merge them. Instead of creating the merge commit, the repo stops: its header shows the red badge `MERGING - CONFLICT`, the marked commits of both sides are circled in red, and the `Merge/Rebase` tab shows a message with the buttons `Continue` and `Abort`. Click `Continue` to create the (unmarked) merge commit as usual, or `Abort` to leave the graph exactly as it was before the merge.
 
-While the conflict is pending, every other operation on that repo (commits, branches, tags, checkout, merge, rebase, reset, cherry-pick, revert, garbage collection, clear, push, fetch, pull, clone) and `Share` are refused with `Resolve the conflict first: Continue or Abort`. Other repos can be activated and used normally; the buttons are shown only while the active repo has a pending conflict.
+While the conflict is pending, every other operation on that repo (commits, branches, tags, checkout, merge, rebase, reset, cherry-pick, revert, garbage collection, clear, push, fetch, pull, clone) and `Save as link` are refused with `Resolve the conflict first: Continue or Abort`. Other repos can be activated and used normally; the buttons are shown only while the active repo has a pending conflict.
 
 === Rebase
 
@@ -120,7 +120,7 @@ The `Remote` tab lets you demonstrate working with a remote repository. A remote
 
 Select a repository and click `Clone repository`. A new repository region appears (the canvas holds at most three repositories). It contains copies of all commits and tags (lost commits are not copied) with the same ids, colors and layout, plus one checked-out local branch. For each branch of the source, a _remote-tracking branch_ labeled `origin/<name>` is shown as a dashed, unfilled label in dark red. The checked-out branch tracks its `origin/<name>` as its _upstream_. The source repository becomes the clone's `origin`. The clone is placed directly below its origin; cloning the same origin a second time moves the first clone to the left and puts the new clone to the right, so origin and clones form a triangle. A clone of a clone appears below that clone.
 
-Repository regions grow upward and to the right as you add commits and branches. If a region would come too close to another one, the app automatically moves the lower or right-hand repository further down or to the right so that regions never overlap. Regions never move back, and the new positions are part of the Share URL.
+Repository regions grow upward and to the right as you add commits and branches. If a region would come too close to another one, the app automatically moves the lower or right-hand repository further down or to the right so that regions never overlap. Regions never move back, and the new positions are part of the saved link.
 
 Remote-tracking branches can be checked out like in Git. Double-clicking an `origin/<name>` label (or selecting `origin/<name>` in the `Check out branch` list, or typing it into the `Check out` input) detaches `HEAD` on that commit; no branch is created. Checking out a plain `<name>` that has no local branch but an `origin/<name>` (the `Check out branch` list offers such names) creates the local branch `<name>` at the same commit, with `origin/<name>` as its upstream, and attaches `HEAD` to it. An existing local branch of that name is always preferred. If the new branch name is not allowed (for example because `x/y` is requested while a local branch `x` exists), the checkout is refused with a message that names the reason. The new branch gets a derived short code.
 

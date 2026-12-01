@@ -571,8 +571,8 @@ fun startApp() {
         }
     })
 
-    // ---- Share button: encode current canvas state to URL fragment and clipboard ----
-    doWhenButtonClicked("shareButton") {
+    // ---- Save as link button: encode current canvas state to URL fragment and clipboard ----
+    doWhenButtonClicked("saveAsLinkButton") {
         if (graphs.any { it.pending != null }) {
             ConfirmationDialog.showMessageDialog("Conflict pending", graph.RemoteOps.RESOLVE_FIRST)
             return@doWhenButtonClicked
@@ -590,12 +590,12 @@ fun startApp() {
             window.location.hash = "state=$encoded"
             val fullUrl = window.location.href
             window.navigator.clipboard.writeText(fullUrl).then({ _: dynamic ->
-                console.log("Share URL copied to clipboard.")
+                console.log("Link copied to clipboard.")
             }, { err: dynamic ->
                 console.warn("Could not copy to clipboard: $err")
             })
         }, { err: dynamic ->
-            console.warn("Share: compression failed: $err")
+            console.warn("Save as link: compression failed: $err")
         })
     }
 

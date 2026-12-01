@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 0
 - **Todo:** 0
-- **Doing:** 1
-- **Done:** 2
+- **Doing:** 0
+- **Done:** 3
 <!-- task-counts:end -->
 
 ### Todo
@@ -22,11 +22,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **scenario-tdhv2** — Rename the Share button to "Save as link", give it a floppy-disk icon and the standard full-width button style, and move it to the bottom of the General tab below Clear graph (feature) — `doing/scenario-tdhv2-save-as-link-button.md`
 <!-- doing-list:end -->
 
 ### Done (most recent first)
 <!-- done-list:start -->
+- **scenario-tdhv2** — Rename the Share button to "Save as link", give it a floppy-disk icon and the standard full-width button style, and move it to the bottom of the General tab below Clear graph (feature) — `done/scenario-tdhv2-save-as-link-button.md`
 - **scenario-002** — Share button — encode and restore graph state via URL fragment — `done/scenario-002-share-button-url-encoding.md`
 - **scenario-001** — URL encoding format for graph snapshots (decision) — `done/scenario-001-url-encoding-decision.md`
 <!-- done-list:end -->

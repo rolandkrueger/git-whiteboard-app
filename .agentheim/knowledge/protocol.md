@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-01 08:45 -- Task verified and completed: scenario-tdhv2 - Rename the Share button to "Save as link", give it a floppy-disk icon and the standard full-width button style, and move it to the bottom of the General tab below Clear graph
+
+**Type:** Work / Task completion
+**Task:** scenario-tdhv2 - Rename the Share button to "Save as link", give it a floppy-disk icon and the standard full-width button style, and move it to the bottom of the General tab below Clear graph
+**Summary:** rename Share to Save as link with floppy icon and move it below Clear graph in the General tab
+**Duration:** 6m
+**Verification:** PASS (iteration 1)
+**Files changed:** 4
+**Tests added:** 0
+**ADRs written:** none
+
+---
+
 ## 2026-12-01 08:42 -- Batch started: [git-canvas-r8kx4, scenario-tdhv2]
 
 **Type:** Work / Batch start
