@@ -1,7 +1,7 @@
 ---
 id: git-canvas-r8kx4
 title: Complete the console action log - every graph and repo action writes one Git-command-style line, so the browser console shows the full history of what happened
-status: todo
+status: doing
 type: feature
 context: git-canvas
 created: 2026-12-01

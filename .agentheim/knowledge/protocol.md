@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-01 08:42 -- Batch started: [git-canvas-r8kx4, scenario-tdhv2]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-r8kx4 - Complete the console action log - every graph and repo action writes one Git-command-style line, so the browser console shows the full history of what happened, scenario-tdhv2 - Rename the Share button to "Save as link", give it a floppy-disk icon and the standard full-width button style, and move it to the bottom of the General tab below Clear graph
+**Parallel:** yes (2 workers — git-canvas-m7z8d held to next wave: it changes the same merge code in GitGraph.kt/App.kt as r8kx4 and should log via the new action log, per r8kx4 notes)
+
+---
+
 ## 2026-12-01 09:05 -- Work session ended
 
 **Type:** Work / Session end

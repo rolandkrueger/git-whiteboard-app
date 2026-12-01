@@ -1,7 +1,7 @@
 ---
 id: scenario-tdhv2
 title: Rename the Share button to "Save as link", give it a floppy-disk icon and the standard full-width button style, and move it to the bottom of the General tab below Clear graph
-status: todo
+status: doing
 type: feature
 context: scenario
 created: 2026-12-01
