@@ -5,6 +5,22 @@ Newest entries on top.
 
 ---
 
+## 2026-12-01 08:22 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** ~10m (batch start 08:12 to session end)
+**Completed:** 1 (first-try PASS: 1, re-dispatched: 0, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Dispatches:** git-canvas-gk980: 1
+**Commits:** 4 (1 id fix, 1 batch start, 1 task commit, 1 session end)
+**Vision-conformance:** none — batch aligns with vision (removes a runtime console error during training demos)
+**Batch mix:** 100% product-facing / 0% harness / 0% bookkeeping (1 task)
+**Carry-over:** .agentheim/.dashboard/: left behind (owner: Agentheim dashboard, runtime state of the running /dashboard server)
+
+---
+
 ## 2026-12-01 08:17 -- Task verified and completed: git-canvas-gk980 - Fix "Cannot read properties of undefined (reading 'isDragging')" thrown by Konva when the pointer leaves the canvas
 
 **Type:** Work / Task completion
