@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-11-30 08:34 -- Task verified and completed: git-canvas-w4tnh - Make the control panel narrower (~480px) by tightening its margins and letting the tab bar wrap onto two rows
+
+**Type:** Work / Task completion
+**Task:** git-canvas-w4tnh - Make the control panel narrower (~480px) by tightening its margins and letting the tab bar wrap onto two rows
+**Summary:** narrow the control panel to 480px with tighter margins and a two-row tab bar
+**Duration:** 12m
+**Verification:** PASS (iteration 2)
+**Files changed:** 2
+**Tests added:** 0
+**ADRs written:** none
+
+---
+
 ## 2026-11-30 08:28 -- Task verified and completed: git-canvas-vbxva - Add force push, both plain --force and --force-with-lease
 
 **Type:** Work / Task completion

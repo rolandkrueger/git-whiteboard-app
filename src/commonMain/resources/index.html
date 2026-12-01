@@ -39,10 +39,29 @@
         }
 
         .expandedControlPanel {
-            width: 660px;
+            width: 480px;
             animation-duration: 1s;
             animation-timing-function: linear;
             overflow: auto;
+        }
+
+        /* Tight side padding keeps the panel narrow; the tab bar wraps onto two rows instead of scrolling. */
+        .expandedControlPanel .container.is-fluid {
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+
+        .expandedControlPanel .box {
+            padding: 0.75rem;
+        }
+
+        .expandedControlPanel .tabs {
+            overflow: visible;
+        }
+
+        .expandedControlPanel .tabs ul {
+            flex-wrap: wrap;
+            flex-shrink: 1;
         }
 
         .collapsedControlPanel {
