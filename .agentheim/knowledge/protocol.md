@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-01 08:35 -- Modeling / Refined: git-canvas-m7z8d - Add merge --squash
+
+**Type:** Modeling / Refine
+**BC:** git-canvas
+**Status after:** todo
+**Summary:** Squash merge via a checkbox next to No fast-forward (mutually exclusive), commits immediately, single-parent commit with range id m4(f1..f3) in the current branch's color; conflicts reuse the MERGE pending state; acceptance criteria written.
+
+---
+
 ## 2026-12-01 08:40 -- Modeling / Captured: scenario-tdhv2 - Share button becomes "Save as link"
 
 **Type:** Modeling / Capture
