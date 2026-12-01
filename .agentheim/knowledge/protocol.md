@@ -5,6 +5,22 @@ Newest entries on top.
 
 ---
 
+## 2026-12-01 06:17 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** batch start 2026-11-30 08:24 to session end (work itself ~15m; final integration waited on the builder)
+**Completed:** 2 (first-try PASS: 1, re-dispatched: 1, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Dispatches:** git-canvas-vbxva: 1, git-canvas-w4tnh: 2
+**Commits:** 4 (1 batch start, 2 task commits, 1 session end)
+**Vision-conformance:** none — batch aligns with vision (force push vs. lease is core Git training content; a narrower panel leaves more canvas for the graphs)
+**Batch mix:** 100% product-facing / 0% harness / 0% bookkeeping (2 tasks)
+**Carry-over:** .agentheim/.dashboard/: left behind (owner: Agentheim dashboard, runtime state of the running /dashboard server)
+
+---
+
 ## 2026-11-30 08:34 -- Task verified and completed: git-canvas-w4tnh - Make the control panel narrower (~480px) by tightening its margins and letting the tab bar wrap onto two rows
 
 **Type:** Work / Task completion
