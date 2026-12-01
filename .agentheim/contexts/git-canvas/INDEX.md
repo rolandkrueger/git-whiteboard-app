@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 1
 - **Todo:** 2
-- **Doing:** 1
-- **Done:** 34
+- **Doing:** 0
+- **Done:** 35
 <!-- task-counts:end -->
 
 ### Todo
@@ -24,11 +24,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **git-canvas-arwt4** — Give the Push, Fetch and Pull buttons in the Remote tab icons and let them share the full panel width, matching the other control panel buttons (feature) — `doing/git-canvas-arwt4-remote-op-buttons-look-and-feel.md`
 <!-- doing-list:end -->
 
 ### Done (most recent 30; older entries archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **git-canvas-arwt4** — Give the Push, Fetch and Pull buttons in the Remote tab icons and let them share the full panel width, matching the other control panel buttons (feature) — `done/git-canvas-arwt4-remote-op-buttons-look-and-feel.md`
 - **git-canvas-h6v3t** — Resize the Konva stage with the browser viewport, so the canvas fills the window after browser zoom or window resize (bug) — `done/git-canvas-h6v3t-resize-stage-with-viewport.md`
 - **git-canvas-gk980** — Fix "Cannot read properties of undefined (reading 'isDragging')" thrown by Konva when the pointer leaves the canvas (bug) — `done/git-canvas-gk980-konva-dd-undefined-on-pointerleave.md`
 - **git-canvas-w4tnh** — Make the control panel narrower (~480px) by tightening its margins and letting the tab bar wrap onto two rows (feature) — `done/git-canvas-w4tnh-narrower-control-panel.md`

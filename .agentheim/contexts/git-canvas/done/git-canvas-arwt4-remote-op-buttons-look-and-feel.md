@@ -1,11 +1,11 @@
 ---
 id: git-canvas-arwt4
 title: Give the Push, Fetch and Pull buttons in the Remote tab icons and let them share the full panel width, matching the other control panel buttons
-status: doing
+status: done
 type: feature
 context: git-canvas
 created: 2026-12-01
-completed:
+completed: 2026-12-01
 depends_on: []
 blocks: []
 tags: [control-panel, remote, ui, icons]
@@ -47,3 +47,18 @@ Restyle the button row in `src/commonMain/resources/index.html` (`#remoteTab`):
 - Purely static HTML/CSS change; no Kotlin changes expected.
 - Check the manual (`src/docs/asciidoc/manual.adoc`) for screenshots/descriptions of these
   buttons; update only if they reference the old look.
+
+## Outcome
+Push, Fetch and Pull in `#remoteTab` now use Font Awesome icons (cloud-upload-alt, sync-alt, cloud-download-alt) and sit in `field is-grouped` with `control is-expanded` wrappers and `is-fullwidth` buttons (equal widths, full row). Ids and disabled handling unchanged. Only `src/commonMain/resources/index.html` changed; full build succeeds; manual needs no change. Visual check left to human-eye.
+
+Iteration 2: added `style="flex: 1 1 0;"` to the three `control is-expanded` wrappers so widths are equal. Measured in headless Chrome at the 480px panel (Remote tab visible): Push 135.66px, Fetch 135.67px, Pull 135.67px, row x 24 -> 455 (431px, same as #cloneRepoButton); no console errors.
+
+## Verifier note (iteration 1)
+**REASONS:**
+- Criterion 2 ("each with equal width, together spanning the full width of the Remote tab ... at the 480px panel width") is not met. Headless Chrome with the 480px panel (Bulma 0.9.0, FA 5.12.0): the row spans the full width (x 24->455, 431px, same as #cloneRepoButton), but the buttons are NOT equal width: #pushButton 137.3px, #fetchButton 142.1px, #pullButton 127.6px.
+- Root cause: Bulma's `.field.is-grouped>.control.is-expanded` only sets flex-grow:1; flex-shrink:1 with flex-basis auto, so each button is its content width plus an equal share of leftover space.
+- Criteria 1, 3, 5 met; criterion 4 [human-eye] builder eye-check pending.
+
+**SUGGESTED_FIX:** Make the three controls equal width, e.g. give the `control is-expanded` wrappers a zero flex-basis (`flex: 1 1 0`) via a scoped rule or inline style in index.html, or use an equal-width Bulma layout (e.g. `columns is-mobile is-variable is-1` with three `column` cells). Then measure all three buttons at the 480px panel width and confirm they are equal and still span the same width as "Clone repository".
+
+**ITERATION_HINT:** likely-fixable

@@ -460,9 +460,30 @@
                     <p id="cloneRepoHint" class="help hidden">Maximum of 3 repositories reached.</p>
                 </div>
                 <div class="field is-grouped">
-                    <button id="pushButton" class="button is-outlined mr-2" disabled>Push</button>
-                    <button id="fetchButton" class="button is-outlined mr-2" disabled>Fetch</button>
-                    <button id="pullButton" class="button is-outlined" disabled>Pull</button>
+                    <div class="control is-expanded" style="flex: 1 1 0;">
+                        <button id="pushButton" class="button is-outlined is-fullwidth" disabled>
+                            <span class="icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </span>
+                            <span>Push</span>
+                        </button>
+                    </div>
+                    <div class="control is-expanded" style="flex: 1 1 0;">
+                        <button id="fetchButton" class="button is-outlined is-fullwidth" disabled>
+                            <span class="icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </span>
+                            <span>Fetch</span>
+                        </button>
+                    </div>
+                    <div class="control is-expanded" style="flex: 1 1 0;">
+                        <button id="pullButton" class="button is-outlined is-fullwidth" disabled>
+                            <span class="icon">
+                                <i class="fas fa-cloud-download-alt"></i>
+                            </span>
+                            <span>Pull</span>
+                        </button>
+                    </div>
                 </div>
                 <div class="field">
                     <label for="pushModeSelect" class="label">Push mode</label>
