@@ -22,13 +22,11 @@ abstract class AbstractBranch(val id: String, var swimlane: Int, var counter: In
     fun headRemoved() {
         getLabel().isActive = false
         head = null
-        console.log("HEAD removed from $id")
     }
 
     fun checkedOut(head: Head) {
         getLabel().isActive = true
         this.head = head
-        console.log("HEAD moved to $id")
     }
 
     fun isCheckedOut() = head != null

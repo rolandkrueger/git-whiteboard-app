@@ -1,11 +1,11 @@
 ---
 id: git-canvas-r8kx4
 title: Complete the console action log - every graph and repo action writes one Git-command-style line, so the browser console shows the full history of what happened
-status: doing
+status: done
 type: feature
 context: git-canvas
 created: 2026-12-01
-completed:
+completed: 2026-12-01
 depends_on: []
 blocks: []
 tags: [logging, console]
@@ -63,3 +63,10 @@ Builder request (translated from German): "Some actions in the Git graph are alr
 Existing call sites to replace: `GitGraph.kt` lines ~155, 507, 570, 826, 830, 954; `Branches.kt` lines ~25, 31. Push/fetch/pull results already exist as `RemoteOps.Result(kind, message)` and can feed the log line directly. Double-click checkout goes through `GitGraph.checkoutHandler` / `labelCheckoutHandler`.
 
 The exact Git command spelling per action is left to the worker as long as it reads like the real Git command (e.g. `git branch -d`, `git tag`, `git cherry-pick`, `git revert`, `git gc`, `git rebase --continue`, `git merge --abort`). When git-canvas-m7z8d (squash merge) lands later, it logs `git merge --squash` the same way.
+
+## Outcome
+Added `graph/ActionLog.kt` (`ok`/`refused`/`record`/`recordOrRefuse`/`diff`): one line `[<repo>] <command> -> <result>` per action, the result derived by diffing `GitGraph.logState()` before and after. Call sites are the App.kt handlers (guarded buttons now take a command name for the pending-guard refusal), `GitGraph.checkoutLogged` (buttons and canvas double-click; `checkout` now returns a refusal reason or null), and `RemoteOps.push/fetch/pull` (pull logs once via private `doFetch`/`doPull`). Old ad-hoc console.log calls removed; `console.log` now only in ActionLog and the Share message. Manual section "The Console Action Log" and README term added.
+
+Runtime check (headless Chrome, port 9411): commit, amend, branch, invalid branch, tag, checkout, merge conflict + Abort + Continue, up-to-date merge, cherry-pick, revert, toggle marker, rebase, reset, GC, deletes, rename/add/clone repo, push (normal/force/lease incl. rejected), fetch, pull and pull --rebase with conflicts, pending-guard refusals, canvas double-click, share restore: all one line each, no exceptions; region activation and pull internals produce no extra lines. Konva "destroyed shape" warnings appear in the console during graph operations (not from this change).
+
+- [ ] [human-eye] Skim the console output of a short session and confirm the lines read well.

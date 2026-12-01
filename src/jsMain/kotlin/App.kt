@@ -1,5 +1,6 @@
 import config.GitGraphConfiguration
 import graph.AbstractBranch
+import graph.ActionLog
 import graph.CommitIdAllocator
 import graph.GitGraph
 import graph.RemoteBranch
@@ -158,15 +159,16 @@ fun startApp() {
     lateinit var activeGraph: GitGraph
 
     // A repo waiting on a conflict refuses every other graph operation (ADR 0006).
-    fun refuseWhilePending(g: GitGraph): Boolean {
+    fun refuseWhilePending(g: GitGraph, command: String): Boolean {
         if (g.pending == null) return false
         ConfirmationDialog.showMessageDialog("Conflict pending", graph.RemoteOps.RESOLVE_FIRST)
+        ActionLog.refused(g.repoName, command, graph.RemoteOps.RESOLVE_FIRST)
         return true
     }
     GitGraph.onCheckoutRefused = { ConfirmationDialog.showMessageDialog("Cannot check out", it) }
     GitGraph.onPendingRefused = { ConfirmationDialog.showMessageDialog("Conflict pending", graph.RemoteOps.RESOLVE_FIRST) }
-    fun doWhenGuardedButtonClicked(buttonId: String, handler: () -> Unit) {
-        doWhenButtonClicked(buttonId) { if (!refuseWhilePending(activeGraph)) handler() }
+    fun doWhenGuardedButtonClicked(buttonId: String, command: String, handler: () -> Unit) {
+        doWhenButtonClicked(buttonId) { if (!refuseWhilePending(activeGraph, command)) handler() }
     }
     // Forward reference: resolveRegionOverlaps is defined after refreshRemoteLinks, which schedules it.
     var resolveRegionOverlapsRef: () -> Unit = {}
@@ -362,6 +364,7 @@ fun startApp() {
                 val newGraph = createGraph(name, xOffset)
                 newGraph.initGraph()
                 graphs.add(newGraph)
+                ActionLog.ok(name, "add repo", "created with ${newGraph.logState().headCommit} on main")
                 updateAddRepoButtonState()
                 onNewGraph(newGraph)
                 closeDialog()
@@ -521,6 +524,7 @@ fun startApp() {
             updateAddRepoButtonState()
             refreshRemoteLinks()
             resolveRegionOverlaps()
+            ActionLog.ok(null, "restore from share URL", "${graphs.size} repo${if (graphs.size == 1) "" else "s"}")
         }, { _: dynamic ->
             console.warn("URL state decompression failed; falling back to blank canvas.")
             setupDefaultGraph()
@@ -610,7 +614,7 @@ fun startApp() {
         }
     }
 
-    doWhenGuardedButtonClicked("cloneRepoButton") {
+    doWhenGuardedButtonClicked("cloneRepoButton", "git clone") {
         if (graphs.size >= 3) return@doWhenGuardedButtonClicked
         val source = activeGraph
         var cloneName = "${source.repoName}-clone"
@@ -630,6 +634,7 @@ fun startApp() {
         clone.restoreFromSnapshot(source.buildCloneSnapshot(cloneName, cloneXOffset).copy(yOffset = cloneYOffset))
         clone.remoteRepoId = source.repoId
         graphs.add(clone)
+        ActionLog.ok(cloneName, "git clone ${source.repoName}", "origin -> ${source.repoName}; on ${clone.logState().headBranch ?: "detached HEAD"} at ${clone.logState().headCommit}")
         updateAddRepoButtonState()
         refreshRemoteLinks()
         activeGraph.isActive = false
@@ -654,7 +659,9 @@ fun startApp() {
                 errorLabel.classList.remove("hidden")
             }
             else -> {
+                val oldName = activeGraph.repoName
                 activeGraph.renameRepository(name)
+                if (oldName != name) ActionLog.ok(oldName, "rename repo", name)
                 refreshRemoteLinks()
                 updateActiveRepoLabel(activeGraph)
             }
@@ -690,156 +697,184 @@ fun startApp() {
         activateTab("aboutTab", "generalTab", "commitTab", "mergeTab", "refsTab", "remoteTab")
     }
 
-    doWhenGuardedButtonClicked("runGCButton") {
-        activeGraph.runGarbageCollection()
+    doWhenGuardedButtonClicked("runGCButton", "git gc") {
+        ActionLog.record(activeGraph, "git gc") { activeGraph.runGarbageCollection() }
     }
 
-    doWhenGuardedButtonClicked("clearGraphButton") {
+    doWhenGuardedButtonClicked("clearGraphButton", "clear graph") {
         ConfirmationDialog.showConfirmationDialog(
             "Are you sure?",
             "Do you really want to reset the active repo graph and start over?"
         ) {
-            activeGraph.clearGraph()
+            ActionLog.record(activeGraph, "clear graph") { activeGraph.clearGraph() }
             updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
             updateTagSelects(activeGraph.getTags())
         }
     }
 
-    doWhenGuardedButtonClicked("addCommitButton") {
-        activeGraph.addCommit(conflicting = isCheckboxChecked("conflictingChangeCheckbox"))
+    doWhenGuardedButtonClicked("addCommitButton", "git commit") {
+        ActionLog.record(activeGraph, "git commit") { activeGraph.addCommit(conflicting = isCheckboxChecked("conflictingChangeCheckbox")) }
     }
 
-    doWhenGuardedButtonClicked("amendCommitButton") {
-        activeGraph.amendCommit(conflicting = isCheckboxChecked("conflictingChangeCheckbox"))
+    doWhenGuardedButtonClicked("amendCommitButton", "git commit --amend") {
+        ActionLog.record(activeGraph, "git commit --amend") { activeGraph.amendCommit(conflicting = isCheckboxChecked("conflictingChangeCheckbox")) }
     }
 
-    doWhenGuardedButtonClicked("toggleConflictMarkerButton") {
+    doWhenGuardedButtonClicked("toggleConflictMarkerButton", "toggle conflict marker") {
         val commitId = getUserInput("toggleConflictMarkerInput")
-        if (!activeGraph.toggleConflictMarker(commitId)) {
+        val command = "toggle conflict marker $commitId"
+        if (!activeGraph.doesCommitExist(commitId)) {
+            ActionLog.refused(activeGraph.repoName, command, "commit does not exist")
             ConfirmationDialog.showMessageDialog(
                 "Commit does not exist",
                 "Unable to toggle the conflict marker of '$commitId': commit does not exist."
             )
+        } else {
+            ActionLog.record(activeGraph, command) { activeGraph.toggleConflictMarker(commitId) }
         }
     }
 
-    doWhenGuardedButtonClicked("cherryPickButton") {
+    doWhenGuardedButtonClicked("cherryPickButton", "git cherry-pick") {
         val commitId = getUserInput("cherryPickInput")
+        val command = "git cherry-pick $commitId"
         if (!activeGraph.doesCommitExist(commitId)) {
+            ActionLog.refused(activeGraph.repoName, command, "commit does not exist")
             ConfirmationDialog.showMessageDialog(
                 "Commit does not exist",
                 "Unable to cherry-pick '$commitId': commit does not exist."
             )
         } else {
-            activeGraph.addCommit(commitIdSuffix = "($commitId)", commitColor = activeGraph.findCommitFor(commitId)?.commitColor,
-                conflicting = activeGraph.findCommitFor(commitId)?.conflicting ?: false)
+            ActionLog.record(activeGraph, command) {
+                activeGraph.addCommit(commitIdSuffix = "($commitId)", commitColor = activeGraph.findCommitFor(commitId)?.commitColor,
+                    conflicting = activeGraph.findCommitFor(commitId)?.conflicting ?: false)
+            }
         }
     }
 
-    doWhenGuardedButtonClicked("revertButton") {
+    doWhenGuardedButtonClicked("revertButton", "git revert") {
         val commitId = getUserInput("revertInput")
+        val command = "git revert $commitId"
         val problem = activeGraph.revertProblem(commitId)
         if (problem != null) {
+            ActionLog.refused(activeGraph.repoName, command, problem)
             ConfirmationDialog.showMessageDialog("Unable to revert", problem)
         } else {
-            activeGraph.addCommit(commitIdSuffix = "(-$commitId)",
-                conflicting = activeGraph.findCommitFor(commitId)?.conflicting ?: false)
+            ActionLog.record(activeGraph, command) {
+                activeGraph.addCommit(commitIdSuffix = "(-$commitId)",
+                    conflicting = activeGraph.findCommitFor(commitId)?.conflicting ?: false)
+            }
         }
     }
 
-    doWhenGuardedButtonClicked("checkoutCommitButton") {
-        activeGraph.checkout(getUserInput("checkoutCommitInput"), isCheckboxChecked("showLostCommitsCheckbox"))
+    doWhenGuardedButtonClicked("checkoutCommitButton", "git checkout") {
+        activeGraph.checkoutLogged(getUserInput("checkoutCommitInput"), isCheckboxChecked("showLostCommitsCheckbox"))
         updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
     }
 
-    doWhenGuardedButtonClicked("addBranchButton") {
+    doWhenGuardedButtonClicked("addBranchButton", "git checkout -b") {
         val branchName = getUserInput("addBranchInput")
         val shortCode = getUserInput("addBranchShortCodeInput").lowercase()
         val problem = activeGraph.branchNameProblem(branchName)
             ?: if (shortCode.isNotEmpty()) activeGraph.shortCodeProblem(shortCode) else null
         if (problem != null) {
+            ActionLog.refused(activeGraph.repoName, "git checkout -b $branchName", problem)
             val title = if (activeGraph.branchNameProblem(branchName) != null) "Branch name '$branchName' is invalid"
             else "Short code '$shortCode' is invalid"
             ConfirmationDialog.showMessageDialog(title, problem)
         } else {
-            activeGraph.addBranch(branchName, shortCode)
+            var created: graph.Branch? = null
+            ActionLog.record(activeGraph, "git checkout -b $branchName", { "short code ${created?.shortCode}" }) {
+                created = activeGraph.addBranch(branchName, shortCode)
+            }
             updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
         }
     }
 
-    doWhenGuardedButtonClicked("checkoutBranchButton") {
-        activeGraph.checkout(
+    doWhenGuardedButtonClicked("checkoutBranchButton", "git checkout") {
+        activeGraph.checkoutLogged(
             getSelectedOption("checkoutBranchInput"),
             isCheckboxChecked("showLostCommitsCheckbox")
         )
         updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
     }
 
-    doWhenGuardedButtonClicked("deleteBranchButton") {
+    doWhenGuardedButtonClicked("deleteBranchButton", "git branch -d") {
         val branchName = getSelectedOption("deleteBranchInput")
+        val command = "git branch -d $branchName"
         if (activeGraph.isBranchCheckedOut(branchName)) {
+            ActionLog.refused(activeGraph.repoName, command, "cannot delete the branch which is currently checked out")
             ConfirmationDialog.showMessageDialog(
                 "Cannot delete checked out branch",
                 "Cannot delete branch which is currently checked out."
             )
         } else {
-            activeGraph.deleteBranch(branchName)
+            ActionLog.record(activeGraph, command) { activeGraph.deleteBranch(branchName) }
             updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
         }
     }
 
-    doWhenGuardedButtonClicked("resetBranchButton") {
-        activeGraph.resetBranch(getUserInput("resetBranchInput"))
+    doWhenGuardedButtonClicked("resetBranchButton", "git reset --hard") {
+        val commitId = getUserInput("resetBranchInput")
+        val command = "git reset --hard $commitId"
+        if (!activeGraph.doesCommitExist(commitId)) {
+            ActionLog.refused(activeGraph.repoName, command, "commit does not exist")
+        } else {
+            ActionLog.record(activeGraph, command) { activeGraph.resetBranch(commitId) }
+        }
     }
 
-    doWhenGuardedButtonClicked("addTagButton") {
+    doWhenGuardedButtonClicked("addTagButton", "git tag") {
         val tagName = getUserInput("addTagInput").replace(" ", "_")
         if (activeGraph.doesTagExist(tagName)) {
+            ActionLog.refused(activeGraph.repoName, "git tag $tagName", "tag already exists")
             ConfirmationDialog.showMessageDialog(
                 "Tag already exists",
                 "Cannot create tag $tagName: tag already exists."
             )
         } else {
-            activeGraph.addTag(tagName)
+            ActionLog.record(activeGraph, "git tag $tagName") { activeGraph.addTag(tagName) }
             updateTagSelects(activeGraph.getTags())
         }
     }
 
-    doWhenGuardedButtonClicked("checkoutTagButton") {
-        activeGraph.checkout(
+    doWhenGuardedButtonClicked("checkoutTagButton", "git checkout") {
+        activeGraph.checkoutLogged(
             getSelectedOption("checkoutTagInput"),
             isCheckboxChecked("showLostCommitsCheckbox")
         )
     }
 
-    doWhenGuardedButtonClicked("deleteTagButton") {
-        activeGraph.deleteTag(getSelectedOption("deleteTagInput"))
+    doWhenGuardedButtonClicked("deleteTagButton", "git tag -d") {
+        val tagName = getSelectedOption("deleteTagInput")
+        ActionLog.record(activeGraph, "git tag -d $tagName") { activeGraph.deleteTag(tagName) }
         updateTagSelects(activeGraph.getTags())
     }
 
-    doWhenGuardedButtonClicked("mergeBranchButton") {
-        if (!activeGraph.merge(
-                isCheckboxChecked("noFFCheckbox"),
-                getSelectedOption("mergeBranchInput")
-            )
-        ) {
+    doWhenGuardedButtonClicked("mergeBranchButton", "git merge") {
+        val noFF = isCheckboxChecked("noFFCheckbox")
+        val source = getSelectedOption("mergeBranchInput")
+        val command = "git merge${if (noFF) " --no-ff" else ""} $source"
+        if (!ActionLog.recordOrRefuse(activeGraph, command, "already up to date") { activeGraph.merge(noFF, source) }) {
             ConfirmationDialog.showMessageDialog("Already up-to-date.", "Branch does not need to be merged.")
         }
         updatePendingControls(activeGraph)
     }
 
     doWhenButtonClicked("pendingContinueButton") {
-        activeGraph.continuePending()
+        val kind = activeGraph.pending?.kind
+        ActionLog.record(activeGraph, "git ${kind?.name?.lowercase() ?: "merge"} --continue") { activeGraph.continuePending() }
         updatePendingControls(activeGraph)
     }
 
     doWhenButtonClicked("pendingAbortButton") {
-        activeGraph.abortPending()
+        val kind = activeGraph.pending?.kind
+        ActionLog.record(activeGraph, "git ${kind?.name?.lowercase() ?: "merge"} --abort", { "pending operation dropped" }) { activeGraph.abortPending() }
         updatePendingControls(activeGraph)
     }
 
-    doWhenGuardedButtonClicked("rebaseBranchButton") {
-        if (!activeGraph.rebase(getSelectedOption("rebaseBranchInput"))) {
+    doWhenGuardedButtonClicked("rebaseBranchButton", "git rebase") {
+        val target = getSelectedOption("rebaseBranchInput")
+        if (!ActionLog.recordOrRefuse(activeGraph, "git rebase $target", "already up to date, nothing to rebase") { activeGraph.rebase(target) }) {
             ConfirmationDialog.showMessageDialog("Already up-to-date.", "Branch cannot be rebased.")
         }
     }

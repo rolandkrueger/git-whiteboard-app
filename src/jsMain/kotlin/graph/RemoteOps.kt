@@ -20,6 +20,33 @@ object RemoteOps {
      * and overwrite it in FORCE_WITH_LEASE mode only if the remote tip still equals the local `origin/<name>` label.
      */
     fun push(local: GitGraph, remote: GitGraph?, mode: PushMode = PushMode.NORMAL): Result {
+        val command = "git push" + when (mode) {
+            PushMode.NORMAL -> ""
+            PushMode.FORCE -> " --force"
+            PushMode.FORCE_WITH_LEASE -> " --force-with-lease"
+        }
+        return logged(command, local, remote) { doPush(local, remote, mode) }
+    }
+
+    /** Runs one remote action and writes its single action log line; ERROR results are refusals unless they stopped on a conflict. */
+    private fun logged(command: String, local: GitGraph, remote: GitGraph?, action: () -> Result): Result {
+        val before = local.logState()
+        val remoteBefore = remote?.logState()
+        val result = action()
+        val changes = listOfNotNull(
+            ActionLog.diff(before, local.logState()).ifEmpty { null },
+            if (remote != null && remoteBefore != null) {
+                ActionLog.diff(remoteBefore, remote.logState()).ifEmpty { null }?.let { "${remote.repoName}: $it" }
+            } else null
+        )
+        // A stop on a conflict is already described by the diff's pending entry.
+        val text = (if (local.pending != null) changes else listOf(result.message) + changes).joinToString("; ")
+        if (result.kind == Kind.ERROR && local.pending == null) ActionLog.refused(local.repoName, command, text)
+        else ActionLog.ok(local.repoName, command, text)
+        return result
+    }
+
+    private fun doPush(local: GitGraph, remote: GitGraph?, mode: PushMode): Result {
         if (local.pending != null || remote?.pending != null) return Result(Kind.ERROR, RESOLVE_FIRST)
         if (remote == null || !isAvailable(remote)) return Result(Kind.ERROR, "remote not available")
         val status = local.upstreamStatus()
@@ -65,7 +92,10 @@ object RemoteOps {
     }
 
     /** Updates all tracking labels (origin/...) of [local] from [remote]; local branches and HEAD are untouched. */
-    fun fetch(local: GitGraph, remote: GitGraph?): Result {
+    fun fetch(local: GitGraph, remote: GitGraph?): Result =
+        logged("git fetch", local, remote) { doFetch(local, remote) }
+
+    private fun doFetch(local: GitGraph, remote: GitGraph?): Result {
         if (local.pending != null) return Result(Kind.ERROR, RESOLVE_FIRST)
         if (remote == null || !isAvailable(remote)) return Result(Kind.ERROR, "remote not available")
         val changes = mutableListOf<String>()
@@ -98,7 +128,10 @@ object RemoteOps {
     }
 
     /** Pull = fetch, then merge the upstream tracking ref into the current branch (fast-forward when possible). */
-    fun pull(local: GitGraph, remote: GitGraph?, rebase: Boolean = false): Result {
+    fun pull(local: GitGraph, remote: GitGraph?, rebase: Boolean = false): Result =
+        logged(if (rebase) "git pull --rebase" else "git pull", local, remote) { doPull(local, remote, rebase) }
+
+    private fun doPull(local: GitGraph, remote: GitGraph?, rebase: Boolean): Result {
         if (local.pending != null) return Result(Kind.ERROR, RESOLVE_FIRST)
         if (remote == null || !isAvailable(remote)) return Result(Kind.ERROR, "remote not available")
         val status = local.upstreamStatus()
@@ -107,7 +140,7 @@ object RemoteOps {
         if (local.branchUpstream(branchName) == null) {
             return Result(Kind.ERROR, "Cannot pull: $branchName has no upstream branch")
         }
-        val fetched = fetch(local, remote)
+        val fetched = doFetch(local, remote)
         if (fetched.kind == Kind.ERROR) return fetched
         val upstream = local.upstreamStatus().upstream
             ?: return Result(Kind.ERROR, "Cannot pull: upstream of $branchName no longer exists on the remote")

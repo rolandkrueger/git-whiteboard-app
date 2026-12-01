@@ -155,3 +155,19 @@ The lease is checked only against the `origin/<name>` label, like in Git. If you
 === Pull With Rebase
 
 If the `rebase` checkbox is selected, `Pull` rebases the checked-out branch onto its upstream instead of merging, so no merge commit is created (message `Rebased`, or `Fast-forward` if the branch had no own commits). The rebased commits get the usual asterisk suffix. If the branch and `origin/<name>` both contain a marked commit since their merge base, the pull stops after the fetch with `REBASING n/m - CONFLICT` exactly like a rebase (see <<Rebase>>); use `Continue` or `Abort`.
+
+== The Console Action Log
+
+Every action that changes a repository writes exactly one line to the browser console, so you can retrace what happened during a training session or demo. Open the console with `F12` (or `Ctrl+Shift+J`, on macOS `Cmd+Option+J`) and select the `Console` tab.
+
+Each line has the form `[<repo>] <command> -> <result>`: the repository name, the Git command that matches your action, and what changed in the graph, for example:
+
+----
+[my-repo] git commit -> new commit m2; main at m2
+[my-repo] git merge feature -> CONFLICT, merge pending (Continue / Abort)
+[my-repo-clone] git push -> rejected: non-fast-forward - fetch first
+----
+
+The result names new commits, branches, tags and tracking refs that were created, moved or deleted, where HEAD is now, commits that became lost or were removed by garbage collection, and whether an operation stopped on a conflict. Actions without a Git equivalent, such as adding, renaming or restoring repositories, use a descriptive command like `add repo` in the same format.
+
+Actions the app refuses (for example while a conflict is pending, a rejected push, an invalid branch name or an unknown commit id) are written as console warnings with the reason as result, and the graph stays unchanged. Panning, zooming, moving repository regions and switching tabs are not logged.

@@ -88,13 +88,42 @@ class GitGraph(
 
     init {
         head = Head(Commit("", 0, 0, config = config))
-        checkoutHandler = { commit -> { if (pending != null) GitGraph.onPendingRefused?.invoke() else checkout(commit.id, showLostCommits) } }
+        checkoutHandler = { commit -> { checkoutByClick(commit.id) } }
     }
 
     /** Double-click handler for branch/tag labels; refused while a conflict is pending, like [checkoutHandler]. */
-    private fun labelCheckoutHandler(target: () -> String): () -> Unit = {
-        if (pending != null) GitGraph.onPendingRefused?.invoke() else checkout(target(), showLostCommits)
+    private fun labelCheckoutHandler(target: () -> String): () -> Unit = { checkoutByClick(target()) }
+
+    private fun checkoutByClick(target: String) {
+        if (pending != null) {
+            GitGraph.onPendingRefused?.invoke()
+            ActionLog.refused(repoName, "git checkout $target", RemoteOps.RESOLVE_FIRST)
+        } else {
+            checkoutLogged(target, showLostCommits)
+        }
     }
+
+    /** Checkout as one user action: logs one action log line, a refusal as a warning. */
+    fun checkoutLogged(id: String, doShowLostCommits: Boolean) {
+        val command = "git checkout $id"
+        val before = logState()
+        val refusal = checkout(id, doShowLostCommits)
+        if (refusal != null) ActionLog.refused(repoName, command, refusal)
+        else ActionLog.ok(repoName, command, ActionLog.diff(before, logState()).ifEmpty { "no change" })
+    }
+
+    /** Picture of the graph for the action log. */
+    fun logState(): ActionLog.State = ActionLog.State(
+        commitIds = commits.map { it.id },
+        lostIds = commits.filter { it.isLostInReflog }.map { it.id }.toSet(),
+        conflictingIds = commits.filter { it.conflicting }.map { it.id }.toSet(),
+        branches = localBranches().associate { it.id to it.commit.id },
+        tags = tags.associate { it.id to it.commit.id },
+        remoteBranches = remoteBranches.associate { it.name to it.commit.id },
+        headBranch = head.targetBranch?.id,
+        headCommit = head.commit.id,
+        pendingKind = pending?.kind
+    )
 
     /** Returns true if the given canvas-absolute coordinates fall within this repo's region. */
     fun containsPoint(x: Double, y: Double): Boolean = repoRegion.containsPoint(x, y)
@@ -152,7 +181,6 @@ class GitGraph(
             throw IllegalStateException("Git graph may only be initialized once.")
         }
 
-        console.log("Initialize a new Git graph for repo: $repoName")
         if (!initialized) {
             repoRegion.render(layer)
             initialized = true
@@ -504,7 +532,6 @@ class GitGraph(
     }
 
     private fun addBranch(id: String, counter: Int, commitColor: String, shortCode: String): Branch {
-        console.log("Adding branch $id (short code $shortCode)")
         val branch = Branch(
             id, globalSwimlaneCounter++, commit = head.commit, counter = counter, commitColor = commitColor,
             shortCode = shortCode
@@ -566,8 +593,8 @@ class GitGraph(
         layer.batchDraw()
     }
 
-    fun checkout(id: String, doShowLostCommits: Boolean) {
-        console.log("Checking out $id")
+    /** Returns the refusal reason when nothing was checked out, else null. */
+    fun checkout(id: String, doShowLostCommits: Boolean): String? {
         val oldHeadCommit = head.commit
 
         var targetBranch = findBranch(id)
@@ -582,8 +609,9 @@ class GitGraph(
             if (remote != null) {
                 val problem = branchNameProblem(id)
                 if (problem != null) {
-                    GitGraph.onCheckoutRefused?.invoke("Cannot create branch '$id' to track origin/$id: $problem")
-                    return
+                    val reason = "Cannot create branch '$id' to track origin/$id: $problem"
+                    GitGraph.onCheckoutRefused?.invoke(reason)
+                    return reason
                 }
                 createBranchAt(id, remote.commit, BranchColors.nextColor())
                 setBranchUpstream(id, remote.id)
@@ -606,11 +634,14 @@ class GitGraph(
             head.swimlane = -1 // calculate new swimlane as soon as a new commit is added
             moveBranch(head, head.commit, targetCommit)
             head.attachToCommit(targetCommit, layer)
+        } else {
+            return "unknown branch, tag or commit '$id'"
         }
         oldHeadCommit.repositionBranches(layer)
         calculateLostCommits()
         showLostCommits(doShowLostCommits)
         layer.batchDraw()
+        return null
     }
 
     /** The operation stopped on a conflict (ADR 0006), or null. While set, other graph operations are refused. */
@@ -823,11 +854,9 @@ class GitGraph(
                 return false
             }
             if (commonBaseCommit == currentBranch().commit) {
-                console.log("Rebase ${currentBranch().id} onto ${targetBranch.id}: fast-forward ${currentBranch().id}")
                 moveBranch(currentBranch(), currentBranch().commit, targetBranch.commit)
                 return true
             }
-            console.log("Rebase ${currentBranch().id} onto ${targetBranch.id}")
             val newSwimlaneForRebasedBranch = targetBranch.swimlane
             val upstreamIds = ancestorIds(targetBranch.commit)
             val ownIds = ancestorIds(currentBranch().commit)
@@ -951,7 +980,6 @@ class GitGraph(
                     it.parent.childCommit = null
                 }
                 it.removeFrom(layer)
-                console.log("Remove lost commit $it")
             }
         }
         commits.removeAll { it.commitCircle.isLostInReflog }
