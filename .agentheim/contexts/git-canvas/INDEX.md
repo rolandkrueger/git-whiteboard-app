@@ -18,6 +18,7 @@ research touching this BC, and concept synthesis pages.
 
 ### Todo
 <!-- todo-list:start -->
+- **git-canvas-arwt4** — Give the Push, Fetch and Pull buttons in the Remote tab icons and let them share the full panel width, matching the other control panel buttons (feature) — `todo/git-canvas-arwt4-remote-op-buttons-look-and-feel.md`
 - **git-canvas-h6v3t** — Resize the Konva stage with the browser viewport, so the canvas fills the window after browser zoom or window resize (bug) — `todo/git-canvas-h6v3t-resize-stage-with-viewport.md`
 <!-- todo-list:end -->
 

@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-01 08:25 -- Modeling / Captured: git-canvas-arwt4 - Push/Fetch/Pull buttons: icons and full width
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** The Push, Fetch and Pull buttons in the Remote tab lack icons and sit as small buttons at the left edge. Give each a Font Awesome icon and lay them out as three equal-width buttons spanning the full panel width, like the other control panel buttons.
+
+---
+
 ## 2026-12-01 08:12 -- Batch started: [git-canvas-gk980]
 
 **Type:** Work / Batch start

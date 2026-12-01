@@ -1,0 +1,49 @@
+---
+id: git-canvas-arwt4
+title: Give the Push, Fetch and Pull buttons in the Remote tab icons and let them share the full panel width, matching the other control panel buttons
+status: todo
+type: feature
+context: git-canvas
+created: 2026-12-01
+completed:
+depends_on: []
+blocks: []
+tags: [control-panel, remote, ui, icons]
+related_adrs: []
+related_research: []
+prior_art: [git-canvas-r6szj, git-canvas-w4tnh]
+---
+
+## Why
+In the Remote tab, the Push, Fetch and Pull buttons are the only buttons without an icon and
+they sit as three small buttons at the left edge, leaving the rest of the row empty. Every
+other action button in the control panel (e.g. "Clone repository" right above them) has a
+Font Awesome icon and spans the full panel width. The three buttons look out of place.
+
+## What
+Restyle the button row in `src/commonMain/resources/index.html` (`#remoteTab`):
+
+- Each button gets a Font Awesome 5 (free, solid; the page loads FA 5.12.0) icon in the same
+  markup as the other buttons: `<span class="icon"><i class="fas ..."></i></span><span>Label</span>`.
+  Suggested icons (the worker may pick a closer fit available in FA 5.12 free):
+  - Push: `fa-cloud-upload-alt`
+  - Fetch: `fa-sync-alt`
+  - Pull: `fa-cloud-download-alt`
+- The three buttons together fill the whole horizontal width of the tab, with equal widths and
+  a small gap between them (e.g. Bulma `field is-grouped` with `control is-expanded` wrappers and
+  `is-fullwidth` buttons, or an equivalent Bulma layout).
+- Keep `button is-outlined`, the element ids and the `disabled` handling in `App.kt` unchanged.
+
+## Acceptance criteria
+- [ ] `#pushButton`, `#fetchButton` and `#pullButton` each contain a `<span class="icon">` with a Font Awesome `<i class="fas ...">` icon followed by the label text.
+- [ ] The three buttons are laid out in one row, each with equal width, together spanning the full width of the Remote tab (same total width as the "Clone repository" button) at the 480px panel width.
+- [ ] Button ids are unchanged; enabling/disabling and click handling still work (Push, Fetch, Pull execute after cloning; disabled without a remote).
+- [ ] The row looks consistent with the other control panel buttons (outline style, icon/label alignment). [human-eye]
+- [ ] `sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all` succeeds; smoke test per CLAUDE.md shows no new console errors.
+
+## Notes
+- Captured from a screenshot of the Remote tab showing the three icon-less buttons below the
+  full-width "Clone repository" button.
+- Purely static HTML/CSS change; no Kotlin changes expected.
+- Check the manual (`src/docs/asciidoc/manual.adoc`) for screenshots/descriptions of these
+  buttons; update only if they reference the old look.
