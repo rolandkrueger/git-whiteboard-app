@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-01 08:15 -- Modeling / Captured: git-canvas-7cozl - Fix Konva isDragging TypeError on pointerleave
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** Konva.DD is undefined because the bindings import only individual konva/lib modules, never _CoreInternals; Stage._pointerleave then throws on Konva.isDragging(). Fix by side-effect-importing konva/lib/Core once at startup.
+
+---
+
 ## 2026-12-01 06:17 -- Work session ended
 
 **Type:** Work / Session end
