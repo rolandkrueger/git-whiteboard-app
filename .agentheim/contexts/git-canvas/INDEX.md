@@ -11,13 +11,14 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 1
-- **Todo:** 0
+- **Todo:** 1
 - **Doing:** 2
 - **Done:** 33
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
+- **git-canvas-r8kx4** — Complete the console action log - every graph and repo action writes one Git-command-style line, so the browser console shows the full history of what happened (feature) — `todo/git-canvas-r8kx4-complete-console-action-log.md`
 - **git-canvas-m7z8d** — Add merge --squash - a single commit without a second parent (feature) — `todo/git-canvas-m7z8d-merge-squash.md`
 <!-- todo-list:end -->
 

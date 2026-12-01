@@ -5,6 +5,26 @@ Newest entries on top.
 
 ---
 
+## 2026-12-01 08:55 -- Modeling / Captured: git-canvas-r8kx4 - Complete the console action log
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** Every graph and repo action (not pure UI) writes exactly one Git-command-style console line `[repo] command -> result`; refusals as console.warn; existing ad-hoc log lines are replaced by the uniform action log.
+
+---
+
+## 2026-12-01 08:31 -- Verification failed: git-canvas-arwt4 - Give the Push, Fetch and Pull buttons in the Remote tab icons and let them share the full panel width
+
+**Type:** Work / Verification failure
+**Task:** git-canvas-arwt4 - Give the Push, Fetch and Pull buttons in the Remote tab icons and let them share the full panel width
+**Iteration:** 1 of 3
+**Reasons:** buttons span the full row but are not equal width (137/142/128px) - Bulma is-expanded keeps flex-basis auto
+**Iteration hint:** likely-fixable
+**Next:** re-dispatched worker
+
+---
+
 ## 2026-12-01 08:21 -- Batch started: [git-canvas-arwt4, git-canvas-h6v3t]
 
 **Type:** Work / Batch start
