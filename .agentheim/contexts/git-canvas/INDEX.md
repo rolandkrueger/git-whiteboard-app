@@ -24,7 +24,7 @@ research touching this BC, and concept synthesis pages.
 <!-- doing-list:start -->
 <!-- doing-list:end -->
 
-### Done (most recent first)
+### Done (most recent 30; older entries archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
 - **git-canvas-w4tnh** — Make the control panel narrower (~480px) by tightening its margins and letting the tab bar wrap onto two rows (feature) — `done/git-canvas-w4tnh-narrower-control-panel.md`
 - **git-canvas-vbxva** — Add force push, both plain --force and --force-with-lease (feature) — `done/git-canvas-vbxva-force-push-with-and-without-lease.md`
@@ -54,10 +54,6 @@ research touching this BC, and concept synthesis pages.
 - **git-canvas-wv6va** — Clone repository with origin remote (feature) — `done/git-canvas-wv6va-clone-repository-with-origin-remote.md`
 - **git-canvas-b5f0r** — Remote-tracking label model and rendering (feature) — `done/git-canvas-b5f0r-remote-tracking-label-model-and-rendering.md`
 - **git-canvas-j2m8z** — Shared commit ID allocator across repos (feature) — `done/git-canvas-j2m8z-shared-commit-id-allocator.md`
-- **git-canvas-004** — User-configurable initial repository name — `done/git-canvas-004-user-configurable-initial-repository-name.md`
-- **git-canvas-003** — RepoRegion auto-resize — frame must grow with graph content — `done/git-canvas-003-repo-region-auto-resize.md`
-- **git-canvas-002** — Initial 'main' commit for all new graphs — fix detached HEAD regression — `done/git-canvas-002-initial-main-commit-for-new-graphs.md`
-- **git-canvas-001** — Multi-repo canvas layout strategy (decision) — `done/git-canvas-001-multi-repo-layout-decision.md`
 <!-- done-list:end -->
 
 ### Backlog
