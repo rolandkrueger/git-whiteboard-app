@@ -1,7 +1,7 @@
 ---
 id: git-canvas-m7z8d
 title: Add merge --squash - a single commit without a second parent
-status: todo
+status: doing
 type: feature
 context: git-canvas
 created: 2026-11-25

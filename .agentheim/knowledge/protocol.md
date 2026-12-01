@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-01 09:07 -- Batch started: [git-canvas-m7z8d]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-m7z8d - Add merge --squash - a single commit without a second parent
+**Parallel:** no (1 worker; second wave after git-canvas-r8kx4 so the squash merge logs via the new action log)
+
+---
+
 ## 2026-12-01 09:07 -- Task verified and completed: git-canvas-r8kx4 - Complete the console action log - every graph and repo action writes one Git-command-style line, so the browser console shows the full history of what happened
 
 **Type:** Work / Task completion
