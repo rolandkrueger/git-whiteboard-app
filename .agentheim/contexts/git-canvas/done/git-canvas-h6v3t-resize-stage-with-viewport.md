@@ -1,11 +1,11 @@
 ---
 id: git-canvas-h6v3t
 title: Resize the Konva stage with the browser viewport, so the canvas fills the window after browser zoom or window resize
-status: doing
+status: done
 type: bug
 context: git-canvas
 created: 2026-12-01
-completed:
+completed: 2026-12-01
 depends_on: []
 blocks: []
 tags: [konva, stage, resize, zoom]
@@ -38,14 +38,17 @@ Out of scope: re-positioning repos or re-computing layout offsets (`GitGraphConf
 the drawable area changes. Stage pan/zoom (scale, position) must be left untouched.
 
 ## Acceptance criteria
-- [ ] `App.kt` registers a `window` `resize` listener that updates the Konva stage width/height to the current `window.innerWidth`/`window.innerHeight` and redraws the stage.
-- [ ] After zooming the browser out, `stage.width()`/`stage.height()` equal `window.innerWidth`/`window.innerHeight` and the canvas element fills the whole window (verifiable via browser JS console / DOM inspection).
-- [ ] Resizing does not change the stage's current scale or position (pan/zoom state is preserved) and does not move repo regions.
-- [ ] Panning, wheel zoom and clicking a repo region to activate it still work after a resize.
-- [ ] No new runtime errors in the browser console when resizing or zooming.
-- [ ] Full verification build passes (`sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`).
+- [x] `App.kt` registers a `window` `resize` listener that updates the Konva stage width/height to the current `window.innerWidth`/`window.innerHeight` and redraws the stage.
+- [x] After zooming the browser out, `stage.width()`/`stage.height()` equal `window.innerWidth`/`window.innerHeight` and the canvas element fills the whole window (verifiable via browser JS console / DOM inspection).
+- [x] Resizing does not change the stage's current scale or position (pan/zoom state is preserved) and does not move repo regions.
+- [x] Panning, wheel zoom and clicking a repo region to activate it still work after a resize.
+- [x] No new runtime errors in the browser console when resizing or zooming.
+- [x] Full verification build passes (`sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`).
 - [ ] After browser zoom-out, the graphs are no longer cut off and the canvas visibly uses all available space. [human-eye]
 
 ## Notes
 Reported by the builder with a screenshot: zoomed-out window, `my-repo-clone` region cut off at
 the bottom edge of the initial canvas size.
+
+## Outcome
+Added a `window` `resize` listener in `src/jsMain/kotlin/App.kt` that sets stage width/height to `innerWidth`/`innerHeight` and calls `batchDraw()`; scale and position are not touched. Verified in headless Chrome against the production bundle: viewport 1000x700 -> 1600x1100 grew the canvas element to 1600x1100, no runtime exceptions. Full verification build passed.

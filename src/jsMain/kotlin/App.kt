@@ -51,6 +51,13 @@ fun startApp() {
         }
     )
 
+    // Browser zoom and window resize change the viewport; keep the canvas filling it (scale/position untouched)
+    window.addEventListener("resize", {
+        stage.width(window.innerWidth)
+        stage.height(window.innerHeight)
+        stage.batchDraw()
+    })
+
     val repoSeparation = 800
 
     // Connector layer sits below all repo layers; its shapes never listen, so clicks and panning pass through.
