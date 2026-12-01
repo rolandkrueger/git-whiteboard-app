@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-01 08:24 -- Task verified and completed: git-canvas-h6v3t - Resize the Konva stage with the browser viewport, so the canvas fills the window after browser zoom or window resize
+
+**Type:** Work / Task completion
+**Task:** git-canvas-h6v3t - Resize the Konva stage with the browser viewport, so the canvas fills the window after browser zoom or window resize
+**Summary:** resize the Konva stage with the browser viewport so the canvas fills the window after zoom or resize
+**Duration:** 11m
+**Verification:** PASS (iteration 1)
+**Files changed:** 1
+**Tests added:** 0
+**ADRs written:** none
+
+---
+
 ## 2026-12-01 08:55 -- Modeling / Captured: git-canvas-r8kx4 - Complete the console action log
 
 **Type:** Modeling / Capture
