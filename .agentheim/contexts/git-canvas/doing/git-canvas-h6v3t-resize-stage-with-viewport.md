@@ -1,7 +1,7 @@
 ---
 id: git-canvas-h6v3t
 title: Resize the Konva stage with the browser viewport, so the canvas fills the window after browser zoom or window resize
-status: todo
+status: doing
 type: bug
 context: git-canvas
 created: 2026-12-01

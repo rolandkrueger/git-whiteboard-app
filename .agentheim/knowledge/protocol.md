@@ -5,6 +5,22 @@ Newest entries on top.
 
 ---
 
+## 2026-12-01 08:21 -- Batch started: [git-canvas-arwt4, git-canvas-h6v3t]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-arwt4 - Give the Push, Fetch and Pull buttons in the Remote tab icons and let them share the full panel width, matching the other control panel buttons, git-canvas-h6v3t - Resize the Konva stage with the browser viewport, so the canvas fills the window after browser zoom or window resize
+**Parallel:** yes (2 workers)
+
+---
+
+## 2026-12-01 08:21 -- Modeling / Promoted: git-canvas-m7z8d - Add merge --squash - a single commit without a second parent
+
+**Type:** Modeling / Promote
+**BC:** git-canvas
+**From → To:** backlog → todo
+
+---
+
 ## 2026-12-01 08:35 -- Modeling / Refined: git-canvas-m7z8d - Add merge --squash
 
 **Type:** Modeling / Refine

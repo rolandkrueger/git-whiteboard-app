@@ -1,7 +1,7 @@
 ---
 id: git-canvas-arwt4
 title: Give the Push, Fetch and Pull buttons in the Remote tab icons and let them share the full panel width, matching the other control panel buttons
-status: todo
+status: doing
 type: feature
 context: git-canvas
 created: 2026-12-01
