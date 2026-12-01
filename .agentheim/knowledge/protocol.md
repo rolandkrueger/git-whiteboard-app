@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-01 08:20 -- Modeling / Captured: git-canvas-h6v3t - Resize the Konva stage with the browser viewport
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** The Konva stage is sized once from window.innerWidth/innerHeight at startup and never updated, so after browser zoom-out or window enlargement the canvas stays at its old size and graphs get cut off. Fix with a window resize listener that updates stage width/height.
+
+---
+
 ## 2026-12-01 08:15 -- Modeling / Captured: git-canvas-7cozl - Fix Konva isDragging TypeError on pointerleave
 
 **Type:** Modeling / Capture
