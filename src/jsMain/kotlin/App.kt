@@ -35,6 +35,8 @@ import ui.UiControl.Companion.isCheckboxChecked
 import ui.UiControl.Companion.showElements
 
 fun startApp() {
+    // Reference Konva Core so its side effects (Konva.DD) are bundled before any Stage exists
+    check(konvajs.Konva.DD != null) { "Konva.DD missing" }
     // Create a container div for Konva and append it to the root element
     val containerDiv = document.createElement("div")
     containerDiv.id = "konvaContainer"

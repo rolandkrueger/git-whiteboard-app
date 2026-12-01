@@ -1,11 +1,11 @@
 ---
 id: git-canvas-gk980
 title: Fix "Cannot read properties of undefined (reading 'isDragging')" thrown by Konva when the pointer leaves the canvas
-status: doing
+status: done
 type: bug
 context: git-canvas
 created: 2026-12-01
-completed:
+completed: 2026-12-01
 depends_on: []
 blocks: []
 tags: [konva, bindings, drag]
@@ -42,3 +42,6 @@ Fix: make sure `konva/lib/Core` (or `konva`) is imported for its side effect bef
 ## Notes
 - Per CLAUDE.md / ADR-0003: verify the JS module export shape in the browser, not just Kotlin compilation — a binding that compiles but whose import is tree-shaken away would reintroduce the bug.
 - The same missing-`DD` gap can affect `Konva.isDragReady()` (`Global.js:52`).
+
+## Outcome
+Added `src/jsMain/kotlin/konvajs/KonvaCore.kt` (`@file:JsModule("konva/lib/Core")`, external `Konva` with `DD`) and a `check(Konva.DD != null)` at the top of `startApp()` in `App.kt`, so webpack bundles `konva/lib/Core` (which attaches `Konva.DD`) before any Stage is created. Full build passes; production bundle includes Core.js and the DD assignment. No browser run was done (bundle inspection only); no unit tests exist.

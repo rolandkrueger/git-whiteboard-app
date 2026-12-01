@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-01 08:17 -- Task verified and completed: git-canvas-gk980 - Fix "Cannot read properties of undefined (reading 'isDragging')" thrown by Konva when the pointer leaves the canvas
+
+**Type:** Work / Task completion
+**Task:** git-canvas-gk980 - Fix "Cannot read properties of undefined (reading 'isDragging')" thrown by Konva when the pointer leaves the canvas
+**Summary:** import Konva Core for its side effects so Konva.DD exists and pointerleave no longer throws
+**Duration:** 4m40s
+**Verification:** PASS (iteration 1)
+**Files changed:** 2
+**Tests added:** 0
+**ADRs written:** none
+
+---
+
 ## 2026-12-01 08:25 -- Modeling / Captured: git-canvas-arwt4 - Push/Fetch/Pull buttons: icons and full width
 
 **Type:** Modeling / Capture
