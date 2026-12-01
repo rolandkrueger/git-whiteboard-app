@@ -1,5 +1,5 @@
 ---
-id: git-canvas-7cozl
+id: git-canvas-gk980
 title: Fix "Cannot read properties of undefined (reading 'isDragging')" thrown by Konva when the pointer leaves the canvas
 status: todo
 type: bug

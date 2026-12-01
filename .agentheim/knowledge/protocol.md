@@ -14,7 +14,7 @@ Newest entries on top.
 
 ---
 
-## 2026-12-01 08:15 -- Modeling / Captured: git-canvas-7cozl - Fix Konva isDragging TypeError on pointerleave
+## 2026-12-01 08:15 -- Modeling / Captured: git-canvas-gk980 - Fix Konva isDragging TypeError on pointerleave
 
 **Type:** Modeling / Capture
 **BC:** git-canvas
