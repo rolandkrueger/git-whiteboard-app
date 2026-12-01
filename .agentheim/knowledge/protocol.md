@@ -5,6 +5,22 @@ Newest entries on top.
 
 ---
 
+## 2026-12-01 09:45 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** ~65m (batch start 08:42 to session end)
+**Completed:** 3 (first-try PASS: 3, re-dispatched: 0, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Dispatches:** git-canvas-r8kx4: 1, scenario-tdhv2: 1, git-canvas-m7z8d: 1
+**Commits:** 6 (2 batch start, 3 task commits, 1 session end)
+**Vision-conformance:** none — batch aligns with vision (squash merge is core Git training content; the action log helps retrace demos; "Save as link" clarifies the snapshot feature)
+**Batch mix:** 100% product-facing / 0% harness / 0% bookkeeping (3 tasks)
+**Carry-over:** .agentheim/.dashboard/: left behind (owner: Agentheim dashboard, runtime state of the running /dashboard server); left behind (user WIP, 1 files)
+
+---
+
 ## 2026-12-01 09:24 -- Task verified and completed: git-canvas-m7z8d - Add merge --squash - a single commit without a second parent
 
 **Type:** Work / Task completion
