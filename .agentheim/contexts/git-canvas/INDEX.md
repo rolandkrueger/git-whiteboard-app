@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 1
 - **Todo:** 0
-- **Doing:** 1
-- **Done:** 36
+- **Doing:** 0
+- **Done:** 37
 <!-- task-counts:end -->
 
 ### Todo
@@ -22,11 +22,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **git-canvas-m7z8d** — Add merge --squash - a single commit without a second parent (feature) — `doing/git-canvas-m7z8d-merge-squash.md`
 <!-- doing-list:end -->
 
 ### Done (most recent 30; older entries archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **git-canvas-m7z8d** — Add merge --squash - a single commit without a second parent (feature) — `done/git-canvas-m7z8d-merge-squash.md`
 - **git-canvas-r8kx4** — Complete the console action log - every graph and repo action writes one Git-command-style line, so the browser console shows the full history of what happened (feature) — `done/git-canvas-r8kx4-complete-console-action-log.md`
 - **git-canvas-arwt4** — Give the Push, Fetch and Pull buttons in the Remote tab icons and let them share the full panel width, matching the other control panel buttons (feature) — `done/git-canvas-arwt4-remote-op-buttons-look-and-feel.md`
 - **git-canvas-h6v3t** — Resize the Konva stage with the browser viewport, so the canvas fills the window after browser zoom or window resize (bug) — `done/git-canvas-h6v3t-resize-stage-with-viewport.md`

@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-01 09:24 -- Task verified and completed: git-canvas-m7z8d - Add merge --squash - a single commit without a second parent
+
+**Type:** Work / Task completion
+**Task:** git-canvas-m7z8d - Add merge --squash - a single commit without a second parent
+**Summary:** add squash merge - a single commit without a second parent
+**Duration:** 22m
+**Verification:** PASS (iteration 1)
+**Files changed:** 7
+**Tests added:** 0
+**ADRs written:** none
+
+---
+
 ## 2026-12-01 09:07 -- Batch started: [git-canvas-m7z8d]
 
 **Type:** Work / Batch start

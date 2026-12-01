@@ -67,6 +67,10 @@ class UiControl {
             }
         }
 
+        fun setCheckbox(checkboxId: String, checked: Boolean) {
+            (document.getElementById(checkboxId) as HTMLInputElement).checked = checked
+        }
+
         fun isCheckboxChecked(checkboxId: String): Boolean {
             val checkbox = document.getElementById(checkboxId) as HTMLInputElement
             return checkbox.checked

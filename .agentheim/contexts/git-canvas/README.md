@@ -40,6 +40,7 @@ core — this is the unique value the tool provides; everything else is support 
 
 ## Key events
 - CommitAdded
+- BranchSquashMerged (one single-parent commit with id `m4(f1..f3)`; source branch not marked merged)
 - BranchCreated / BranchDeleted / BranchReset
 - TagCreated / TagDeleted
 - CheckedOut
@@ -58,7 +59,7 @@ core — this is the unique value the tool provides; everything else is support 
 - PulledFromRemote
 
 ## Key commands
-- AddCommit, AmendCommit, CherryPick, Revert
+- AddCommit, AmendCommit, CherryPick, Revert, SquashMerge (merge checkbox `--squash`)
 - AddBranch, DeleteBranch, ResetBranch, CheckoutBranch
 - AddTag, DeleteTag, CheckoutTag
 - CheckoutCommit

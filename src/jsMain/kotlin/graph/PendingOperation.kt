@@ -18,6 +18,8 @@ class PendingOperation(
     val mergeSourceCommitId: String? = null,
     /** MERGE: id of the branch (or detached HEAD) that was checked out when the merge stopped. */
     val mergeOntoBranchId: String? = null,
+    /** MERGE: id suffix `(f1..f3)` when this is a squash merge (Continue then makes a single-parent commit); null = real merge. */
+    val squashSuffix: String? = null,
     /** REBASE: id of the branch being rebased (its label stays on the original tip until the end); null = detached HEAD. */
     val rebaseBranchId: String? = null,
     /** REBASE: id of the commit HEAD was on when the rebase started (Abort returns a detached HEAD there). */

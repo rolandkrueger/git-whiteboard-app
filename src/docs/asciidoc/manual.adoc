@@ -98,6 +98,8 @@ On the `Merge/Rebase` tab you can merge two branches (_octopus merges_ are not s
 
 To merge two branches with each other, you select the target branch to be merged with the drop-down list on section `Merge branch`. If a fast-forward merge is possible, it will automatically be performed, unless you select the checkbox `No fast-forward merge`. If this checkbox is selected, an explicit merge commit is created.
 
+Select the checkbox `Squash merge (--squash)` to squash-merge the selected branch instead (the two checkboxes exclude each other). A squash merge creates one ordinary commit on the current branch that stands for all commits of the source branch that are not yet in the current branch. Its id is the regular id followed by the squashed range, e.g. `m2(f1..f3)` (oldest to newest commit), or `m2(f1)` for a single commit. The new commit has only one parent, so no second parent edge is drawn, and the source branch stays untouched: it is not considered merged, so a later normal merge of it still creates a merge commit. It is created even if a fast-forward would be possible. Conflicts behave like in a normal merge (`Continue` / `Abort`). Note that real Git only stages the changes on `git merge --squash` and needs a separate `git commit`; the app does both in one step.
+
 The commit id for a merge commit consists of the concatenated ids of the merge commit's two parent commits. For example, if the two branches `foo` and `bar` with the respective most recent commit ids `f6` and `b3` are merged, the merge commit's id will become `f6b3`.
 
 ==== Merge Conflicts

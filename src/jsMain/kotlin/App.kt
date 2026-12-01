@@ -33,6 +33,7 @@ import ui.UiControl.Companion.getSelectedOption
 import ui.UiControl.Companion.getUserInput
 import ui.UiControl.Companion.hideElements
 import ui.UiControl.Companion.isCheckboxChecked
+import ui.UiControl.Companion.setCheckbox
 import ui.UiControl.Companion.showElements
 
 fun startApp() {
@@ -850,11 +851,14 @@ fun startApp() {
         updateTagSelects(activeGraph.getTags())
     }
 
+    doWhenCheckboxClicked("noFFCheckbox") { if (it) setCheckbox("squashCheckbox", false) }
+    doWhenCheckboxClicked("squashCheckbox") { if (it) setCheckbox("noFFCheckbox", false) }
     doWhenGuardedButtonClicked("mergeBranchButton", "git merge") {
         val noFF = isCheckboxChecked("noFFCheckbox")
+        val squash = isCheckboxChecked("squashCheckbox")
         val source = getSelectedOption("mergeBranchInput")
-        val command = "git merge${if (noFF) " --no-ff" else ""} $source"
-        if (!ActionLog.recordOrRefuse(activeGraph, command, "already up to date") { activeGraph.merge(noFF, source) }) {
+        val command = "git merge${if (squash) " --squash" else if (noFF) " --no-ff" else ""} $source"
+        if (!ActionLog.recordOrRefuse(activeGraph, command, "already up to date") { activeGraph.merge(noFF, source, squash) }) {
             ConfirmationDialog.showMessageDialog("Already up-to-date.", "Branch does not need to be merged.")
         }
         updatePendingControls(activeGraph)

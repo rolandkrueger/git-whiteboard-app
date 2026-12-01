@@ -654,16 +654,18 @@ class GitGraph(
      * A non-fast-forward merge where both sides carry a marked commit since the merge base does not
      * create the merge commit but leaves a MERGE [pending] operation (check [pending] after the call).
      */
-    fun merge(noFF: Boolean, targetBranchId: String): Boolean {
+    fun merge(noFF: Boolean, targetBranchId: String, squash: Boolean = false): Boolean {
         // Source may also be a tracking ref (origin/<name>), used by pull; those are not listed in dropdowns.
         val targetBranch = findBranch(targetBranchId) ?: remoteBranches.find { it.id == targetBranchId }
             ?: throw IllegalStateException("target branch is null")
         if (targetBranch == currentBranch() || targetBranch.commit.isAncestorOf(currentBranch().commit)) {
             return false
         }
-        return if (noFF || !currentBranch().commit.isAncestorOf(targetBranch.commit)) {
+        return if (squash || noFF || !currentBranch().commit.isAncestorOf(targetBranch.commit)) {
             val ours = ancestorIds(currentBranch().commit)
             val theirs = ancestorIds(targetBranch.commit)
+            val squashed = if (squash) commits.filter { it.id in theirs && it.id !in ours } else emptyList()
+            val squashSuffix = if (squash) squashRangeSuffix(squashed, targetBranch.commit) else null
             val markedOurs = commits.filter { it.conflicting && it.id in ours && it.id !in theirs }
             val markedTheirs = commits.filter { it.conflicting && it.id in theirs && it.id !in ours }
             if (markedOurs.isNotEmpty() && markedTheirs.isNotEmpty()) {
@@ -674,9 +676,12 @@ class GitGraph(
                         "CONFLICT: ${currentBranch().id} and $targetBranchId both changed the same spot. Continue or Abort.",
                         (markedOurs + markedTheirs).map { it.id },
                         targetBranch.commit.id,
-                        currentBranch().id
+                        currentBranch().id,
+                        squashSuffix = squashSuffix
                     )
                 )
+            } else if (squash) {
+                addCommit(commitIdSuffix = squashSuffix ?: "", conflicting = squashed.any { it.conflicting })
             } else {
                 addCommit(targetBranch.commit, "${currentBranch().commit.id}${targetBranch.commit.id}")
             }
@@ -686,6 +691,12 @@ class GitGraph(
             moveBranch(currentBranch(), currentBranch().commit, targetBranch.commit)
             true
         }
+    }
+
+    /** `(oldest..newest)` of the squashed commits, or `(only)` for a single one; the tip is always the newest. */
+    private fun squashRangeSuffix(squashed: List<Commit>, tip: Commit): String {
+        val oldest = squashed.firstOrNull() ?: tip
+        return if (oldest.id == tip.id) "(${tip.id})" else "(${oldest.id}..${tip.id})"
     }
 
     /** Enters the pending state: badge in the region header and a red ring around each highlighted commit. */
@@ -732,7 +743,8 @@ class GitGraph(
                 if (ontoId != null && ontoId != currentBranch().id && findBranch(ontoId) != null) {
                     checkout(ontoId, showLostCommits)
                 }
-                addCommit(source, "${currentBranch().commit.id}${source.id}")
+                if (op.squashSuffix != null) addCommit(commitIdSuffix = op.squashSuffix)
+                else addCommit(source, "${currentBranch().commit.id}${source.id}")
             }
             PendingKind.REBASE -> replayRebase(
                 op.rebaseBranchId, op.rebaseOriginalHeadId ?: return, op.rebaseOriginalIds, op.rebaseNext, op.rebaseLane,
