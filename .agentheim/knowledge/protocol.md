@@ -5,6 +5,22 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 17:01 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** ~12m (batch start 16:49 to session end)
+**Completed:** 1 (first-try PASS: 0, re-dispatched: 1, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Dispatches:** git-canvas-k4v7d: 2
+**Commits:** 3 (1 batch start, 1 task commit incl. the verification-failure log, 1 session end)
+**Vision-conformance:** none — batch aligns with vision (equal histories look equal across repos, keeping training focus on history rather than shape)
+**Batch mix:** 100% product-facing / 0% harness / 0% bookkeeping (1 task)
+**Carry-over:** .agentheim/.dashboard/: left behind (owner: Agentheim dashboard, runtime state of the running /dashboard server)
+
+---
+
 ## 2026-12-02 17:00 -- Task verified and completed: git-canvas-k4v7d - Canonical re-layout - recompute a repo's commit positions from its commit graph after gc, clone, fetch, pull and push, and on a manual button, so equal graphs look equal in every repo
 
 **Type:** Work / Task completion
