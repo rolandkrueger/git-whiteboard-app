@@ -1,7 +1,7 @@
 ---
 id: git-canvas-bswsh
 title: Stop the Konva warning "Looks like your canvas has a destroyed shape in it" while a graph is built step by step - a destroyed shape is still drawn on a hit canvas
-status: todo
+status: doing
 type: bug
 context: git-canvas
 created: 2026-12-02

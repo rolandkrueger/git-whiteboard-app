@@ -1,7 +1,7 @@
 ---
 id: git-canvas-td4wa
 title: Update the git-canvas README "Pending operation" entry for squash merge and the renamed "Save as link" button
-status: todo
+status: doing
 type: chore
 context: git-canvas
 created: 2026-12-02

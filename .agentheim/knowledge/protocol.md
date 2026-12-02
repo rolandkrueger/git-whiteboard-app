@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 08:09 -- Batch started: [git-canvas-bswsh, git-canvas-td4wa]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-bswsh - Stop the Konva warning "Looks like your canvas has a destroyed shape in it" while a graph is built step by step - a destroyed shape is still drawn on a hit canvas, git-canvas-td4wa - Update the git-canvas README "Pending operation" entry for squash merge and the renamed "Save as link" button
+**Parallel:** yes (2 workers; both may touch the git-canvas README - merge sequentially)
+
+---
+
 ## 2026-12-02 08:25 -- Modeling / Refined: git-canvas-bswsh - Konva "destroyed shape" warning while building a graph step by step
 
 **Type:** Modeling / Refine
