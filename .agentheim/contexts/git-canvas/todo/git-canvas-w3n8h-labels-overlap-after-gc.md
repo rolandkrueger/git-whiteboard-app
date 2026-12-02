@@ -46,7 +46,6 @@ offset of several labels on one commit is not recomputed.
 - [ ] Full verification build passes; smoke test per CLAUDE.md shows no new console errors.
 
 ## Notes
-- Repro shape: the HEAD commit carries a local branch plus its `origin/` label, and a lost commit exists
-  whose removal makes `realignCommits` touch the HEAD chain. A Save-as-link URL of the builder's state
-  before the gc is the fastest repro; ask the builder for it if building the state by hand fails.
+- Builder repro URL (state before the gc; open it, make `my-repo-clone` active, run `git gc`):
+  http://localhost:9090/#state=H4sIAAAAAAAAE-2XTY_aMBCG_8v0VhkVEgiQWxdtJaRqu9oeKw4mmQRLjo1sp80K8d8rO6EbCInYD3aRyi1xnJlnJqP3jTfwG5VmUkDoERBYmJnMMmbmMYQTAgrXUkP4a-Ou7miGEEL22LN3QKD4kSQaDYR9Ao-165TLJeVlpLs8W6KCcLxb_vmHZZwKnMlcGPvEIxC5rWUmFtscAyDAmcB7qZlxfH0CunrV3aypQuFARc45gQxVivH9wWoZeSa5VBDCp6_9yeD2GxBg-rvUZi4eMOEyhTChXKPdLhLOIsPEbm1LdkheA2nQilQWcHYkv4HkdSB574BUDBtIfh1psI_kn4p060-D6ehlSKMG0rAdyRVwbqQsaCCNOj7cyV16zSyNPzeYgg6m4IxMCwJLRUW0wrokUCbgAMhQlWJNsqoq2gj0Siozk7FTMfhXukFt4GAiGpHdFLVNQD2wActvaGrZFwRWSGMIN1XEG1fXvFZQjIZGK4yfctk2bq34ZtLgzVMjFpa4KcS9iEuBdTnuDft1RZ4Go-OaPGnV5OFVk_8fTfYvT5P9D9Dk8TtrslH5s11iT5G9y3CJcYe_f7xLHNPybpfI19oopBmEIBVLmfiyC3qiffjPtY9mxl3MWsbibX3lAddyLmIs3GQ3vGYDojKZMtrRHtoWVNsq4GN1bzt9q-fVnWvfuCZei3EF18PE1biuh4mLO0y84sc9eANFvih9DE6Xx8X2L8vH0J6IEQAA
 - The canonical re-layout (git-canvas-k4v7d) will later replace the gc realignment; keep this fix narrow.
