@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 17:25 -- Capture / Updated: git-canvas-1dlhv - Redo added to scope
+
+**Type:** Capture
+**BC:** git-canvas
+**Filed to:** backlog
+**Summary:** Redo is now part of the task (was optional): redo stack, cleared by any new action after Undo.
+
+---
+
 ## 2026-12-02 17:21 -- Capture / Captured: git-canvas-1dlhv - Add Undo (and optional Redo) for user actions
 
 **Type:** Capture

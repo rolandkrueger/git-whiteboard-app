@@ -1,6 +1,6 @@
 ---
 id: git-canvas-1dlhv
-title: Add Undo (and optional Redo) for user actions - an in-memory stack of canvas snapshots restored on Undo
+title: Add Undo and Redo for user actions - in-memory stacks of canvas snapshots restored on Undo/Redo
 status: backlog
 type: feature
 context: git-canvas
@@ -19,9 +19,11 @@ When a trainer runs a command on the wrong repository (or makes any other mistak
 the action back instead of rebuilding the graph by hand.
 
 ## What
-Add an Undo command (button + Ctrl+Z), optionally Redo. Before each user action the full canvas state is
-remembered; after the action it is pushed onto an undo stack if the state actually changed. Undo restores
-the top entry.
+Add an Undo command (button + Ctrl+Z) and a Redo command (button + Ctrl+Shift+Z / Ctrl+Y). Before each
+user action the full canvas state is remembered; after the action it is pushed onto an undo stack if the
+state actually changed. Undo pushes the current state onto a redo stack and restores the top undo entry;
+Redo does the reverse. Any new action after an Undo clears the redo stack. Both buttons are disabled when
+their stack is empty.
 
 The user's initial idea was to save the graph as a share link after every action. A pre-capture analysis
 recommends an **in-memory stack of `MultiRepoSnapshot` objects** instead (bounded, e.g. 50 entries):
@@ -51,6 +53,6 @@ Findings from the pre-capture analysis (to verify during refinement):
   5. Capture points: ~34 button handlers in `App.kt`, canvas double-click checkout inside `GitGraph`,
      and the interactive-rebase dialog. Prefer one central before/after hook; refused or no-op actions
      should not create undo entries.
-  6. Clear the history after restoring from a share URL. Pan/zoom is not undoable.
+  6. Clear both undo and redo history after restoring from a share URL. Pan/zoom is not undoable.
 - Rough effort: 150-250 lines, mostly `App.kt`, plus allocator, `index.html` and a manual paragraph.
   Medium risk because of the closure-heavy state in `App.kt`.
