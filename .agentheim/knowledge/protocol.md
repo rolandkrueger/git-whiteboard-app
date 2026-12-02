@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 08:16 -- Modeling / Promoted: git-canvas-snjqw - Add interactive rebase in place (rebase -i HEAD~n) - a plan dialog with pick/squash/fixup/drop and reordering, replayed onto the base commit
+
+**Type:** Modeling / Promote
+**BC:** git-canvas
+**From → To:** backlog → todo
+
+---
+
 ## 2026-12-02 08:45 -- Modeling / Refined: git-canvas-snjqw - Interactive rebase in place (rebase -i HEAD~n)
 
 **Type:** Modeling / Refine
