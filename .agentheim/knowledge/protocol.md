@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 08:30 -- Modeling / Captured: git-canvas-k4v7d - Canonical re-layout of a repo's commit graph
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** backlog
+**Summary:** Recompute commit positions deterministically from the graph after gc, clone/fetch/pull/push and via a manual button, so a clone looks like its remote once their histories match (builder example: gc of a lost m7 leaves the clone skewed with overlapping labels). Layout rule set still to be designed in refinement.
+
+---
+
 ## 2026-12-02 08:12 -- Task verified and completed: git-canvas-td4wa - Update the git-canvas README "Pending operation" entry for squash merge and the renamed "Save as link" button
 
 **Type:** Work / Task completion
