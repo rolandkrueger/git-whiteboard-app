@@ -107,6 +107,14 @@ class CommitCircle(
         badge?.fill(if (stroke == "#CCC") "#CCC" else "#E8590C")
     }
 
+    /** Detaches the shapes but keeps them reusable, so a hidden lost commit can be shown again. */
+    fun detach() {
+        circle.remove()
+        idLabel.detach()
+        badge?.remove()
+        badgeMark?.remove()
+    }
+
     override fun removeFrom(layer: Layer) {
         circle.destroy()
         idLabel.removeFrom(layer)

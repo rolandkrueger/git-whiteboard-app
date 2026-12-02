@@ -175,6 +175,7 @@ abstract external class Node<Config : NodeConfig>(config: Config = definedExtern
     fun off(evtStr: String = definedExternally): Node<Config>
     fun fire(eventType: String, evt: dynamic = definedExternally, bubble: Boolean = definedExternally): Node<Config>
     fun destroy(): Node<Config>
+    fun remove(): Node<Config>
     fun show(): Node<Config>
     fun hide(): Node<Config>
     fun visible(): Boolean

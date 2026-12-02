@@ -1,11 +1,11 @@
 ---
 id: git-canvas-bswsh
 title: Stop the Konva warning "Looks like your canvas has a destroyed shape in it" while a graph is built step by step - a destroyed shape is still drawn on a hit canvas
-status: doing
+status: done
 type: bug
 context: git-canvas
 created: 2026-12-02
-completed:
+completed: 2026-12-02
 depends_on: []
 blocks: []
 tags: [konva, rendering, console, destroy]
@@ -55,13 +55,20 @@ The verifiers also saw the warning (3 per step) on a fresh page for simple steps
 branch and adding a commit on it, so a short step-by-step script should reproduce it.
 
 ## Acceptance criteria
-- [ ] Rebuilding the builder's graph step by step on a fresh page (main m1-m3, branch with two commits, more commits on main, a rebase, a clone with push/fetch) produces no "destroyed shape" warning in the browser console.
-- [ ] A scripted step-by-step headless-Chrome session on a fresh page (create branch, commit on it, checkout, merge incl. conflict + Continue/Abort, rebase, reset with lost commits, toggle "Show lost commits", GC, add repo + clone, push/fetch/pull, Save as link + reload) produces no "destroyed shape" warning; the same script run against the current develop build does produce it (control).
-- [ ] The root cause (which call site destroyed which shape and how it got drawn again) is written into the task's `## Outcome`.
-- [ ] No other new console warnings or errors; the action log lines are unchanged.
-- [ ] Full verification build passes (`sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`).
+- [x] Rebuilding the builder's graph step by step on a fresh page (main m1-m3, branch with two commits, more commits on main, a rebase, a clone with push/fetch) produces no "destroyed shape" warning in the browser console.
+- [x] A scripted step-by-step headless-Chrome session on a fresh page (create branch, commit on it, checkout, merge incl. conflict + Continue/Abort, rebase, reset with lost commits, toggle "Show lost commits", GC, add repo + clone, push/fetch/pull, Save as link + reload) produces no "destroyed shape" warning; the same script run against the current develop build does produce it (control).
+- [x] The root cause (which call site destroyed which shape and how it got drawn again) is written into the task's `## Outcome`.
+- [x] No other new console warnings or errors; the action log lines are unchanged.
+- [x] Full verification build passes (`sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`).
 
 ## Notes
 - Konva hint from the warning: `remove()` detaches a node but keeps it reusable; `destroy()` makes it unusable.
 - The warning was confirmed as pre-existing (not caused by r8kx4) by the r8kx4 verifier's baseline build.
 - If, mid-investigation, the call site turns out to be several independent ones, fix all of them in this task; only split out a follow-up if a fix would require a broader refactor of `GitGraph` rendering.
+
+## Outcome
+Root cause: `Commit.show(doShow, layer)` (src/jsMain/kotlin/graph/Commit.kt), called by `GitGraph.showLostCommits` for every lost commit after most operations, did `removeFrom(layer)` and then `render(layer)`. `removeFrom` calls `CommitCircle.removeFrom`, which `destroy()`s the circle, the `CommitIdLabel` rect and text and the conflict badge. `render` then re-added those same destroyed Konva nodes with `layer.add`. `destroy()` deletes `colorKey`, so the next hit-canvas draw of the re-added, listening shapes (circle, id rect; the text and badge shapes in the scan too) logged the warning (3 per redraw for a lost commit). Edges are rebuilt by `render`, so they were unaffected. Restoring a saved link builds fresh shapes, hence no warning there.
+
+Fix: `Commit.show` now detaches the circle with the new `CommitCircle.detach()` / `CommitIdLabel.detach()` (Konva `remove()`, shape stays reusable, double-click handlers survive) and only destroys the edges; added the `remove()` binding to `Node` in konvajs/KonvaBindings.kt.
+
+Verification: headless-Chrome script (hooked `Shape.drawHit` and `Node.destroy`) on a fresh page: commit, conflicting commit, amend, branch, commit, reset, hide/show lost, merge, rebase, GC, clone, push/fetch/pull. Control build (unfixed develop): 3-5 warnings per step from the amend onwards, stack ending in `Commit.show`/`removeFrom`. Fixed build: 0 warnings, no errors, action log unchanged. Full verification build passes. Key files: Commit.kt, CommitCircle.kt, CommitIdLabel.kt, KonvaBindings.kt.

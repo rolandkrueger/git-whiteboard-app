@@ -56,6 +56,12 @@ class CommitIdLabel(id: String, center: Point) : Renderable {
         layer.add(textObject.asDynamic())
     }
 
+    /** Detaches the shapes but keeps them reusable (a destroyed shape cannot be drawn on the hit canvas again). */
+    fun detach() {
+        rectangle.remove()
+        textObject.remove()
+    }
+
     override fun removeFrom(layer: Layer) {
         rectangle.destroy()
         textObject.destroy()

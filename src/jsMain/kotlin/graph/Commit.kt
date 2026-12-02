@@ -150,11 +150,12 @@ class Commit(
     }
 
     fun show(doShow: Boolean, layer: Layer) {
+        // The circle must survive hiding (it is re-added on show); only the edges are rebuilt by render().
+        commitCircle.detach()
+        parentLine?.removeFrom(layer)
+        mergedParentLine?.removeFrom(layer)
         if (doShow) {
-            removeFrom(layer)
             render(layer)
-        } else {
-            removeFrom(layer)
         }
     }
 }

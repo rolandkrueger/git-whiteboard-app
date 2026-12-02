@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 08:24 -- Task verified and completed: git-canvas-bswsh - Stop the Konva warning "Looks like your canvas has a destroyed shape in it" while a graph is built step by step - a destroyed shape is still drawn on a hit canvas
+
+**Type:** Work / Task completion
+**Task:** git-canvas-bswsh - Stop the Konva warning "Looks like your canvas has a destroyed shape in it" while a graph is built step by step - a destroyed shape is still drawn on a hit canvas
+**Summary:** detach lost-commit shapes with remove() instead of destroy() so Konva no longer warns about destroyed shapes
+**Duration:** 24m
+**Verification:** PASS (iteration 1)
+**Files changed:** 4
+**Tests added:** 0
+**ADRs written:** none
+
+---
+
 ## 2026-12-02 08:35 -- Modeling / Captured: git-canvas-w3n8h - Overlapping ref labels after git gc
 
 **Type:** Modeling / Capture
