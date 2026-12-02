@@ -1,11 +1,11 @@
 ---
 id: git-canvas-k4v7d
 title: Canonical re-layout - recompute a repo's commit positions from its commit graph after gc, clone, fetch, pull and push, and on a manual button, so equal graphs look equal in every repo
-status: doing
+status: done
 type: feature
 context: git-canvas
 created: 2026-12-02
-completed:
+completed: 2026-12-02
 depends_on: []
 blocks: []
 tags: [layout, swimlane, gc, remote]
@@ -95,3 +95,22 @@ instead look exactly like the remote.
   attached the same way.
 - Clone currently copies layout 1:1 (README "Clone"); with this task the new clone gets the canonical
   layout instead. Update the README entry accordingly.
+
+## Outcome
+Implemented ADR 0009: pure `CanonicalLayout.apply(RepoSnapshot)` in `src/jsMain/kotlin/graph/CanonicalLayout.kt`; `rebuildGraph(canonical = true)`, `canonicalRelayout` and `withRelayout` in `App.kt` (triggers: gc, clone, push/fetch/pull on changed repos, new `Tidy layout` button in `index.html`, refused while pending). README updated.
+Verification: full build passes (exit 0). No browser was available to the worker, so no interactive smoke test was run; the builder-example snapshot comparison and the human-eye criterion still need the builder in a browser.
+
+Iteration 2 fix: `withRelayout` in App.kt now takes a single target repo and compares only its commit-id set before/after (push -> remote, fetch/pull -> local repo), per ADR 0009 Decision 4; ref-only changes no longer trigger re-layout. README wording corrected. Full build exit 0; browser smoke test skipped (port 9090 occupied).
+
+## Verifier note (iteration 1)
+
+**REASONS:**
+- Criterion "successful `clone` (new repo), `push` (remote), `fetch` and `pull` (local repo) re-lay out each repo whose commits changed" is not met as written, and contradicts ADR 0009 Decision 4 ("the remote after push; the local repo after fetch/pull"). `repoSignature` in `src/jsMain/kotlin/App.kt` (~line 311) hashes commit ids AND every branch/remote-tracking ref target, and `withRelayout` re-lays out any involved repo whose signature changed.
+- Consequence: every successful push also re-lays out the pushing local repo, because `RemoteOps.doPush` (`RemoteOps.kt:86-87`) always moves its `origin/<x>` label. The ADR excludes this, and it violates "ordinary operations keep the incremental layout".
+- Same rule re-lays out a repo after a fetch that only moved/deleted a tracking ref without bringing commits.
+- The deviation was not recorded as a decision; the BC README was reworded to "each repo whose commits or refs changed", silently changing a binding ADR's trigger rule (check 6b).
+- Everything else read matched ADR 0009 (rows, lanes, counters, labels, Share URL, Tidy layout refusal/log, builder example traced by hand). Browser smoke test and [human-eye] not exercised.
+
+**SUGGESTED_FIX:** Make the trigger check in `withRelayout` compare the involved repo's commit-id set only, so push re-lays out only the remote and fetch/pull only the local repo when commits were actually added or removed; revert the README bullet to "whose commits changed". If re-layout on ref-only changes is wanted, that needs a new ADR amending ADR 0009 Decision 4, not a README reword.
+
+**ITERATION_HINT:** likely-fixable

@@ -233,10 +233,11 @@ fun startApp() {
     }
 
     // Rebuilds a graph at new offsets (snapshot + restore into a fresh layer); keeps identity, links and view state.
-    fun rebuildGraph(old: GitGraph, xOffset: Int, yOffset: Int): GitGraph {
+    fun rebuildGraph(old: GitGraph, xOffset: Int, yOffset: Int, canonical: Boolean = false): GitGraph {
         val index = graphs.indexOf(old)
         val moved = createGraph(old.repoName, xOffset, yOffset)
-        moved.restoreFromSnapshot(old.getSnapshot().copy(xOffset = xOffset, yOffset = yOffset))
+        val snapshot = old.getSnapshot().copy(xOffset = xOffset, yOffset = yOffset)
+        moved.restoreFromSnapshot(if (canonical) graph.CanonicalLayout.apply(snapshot) else snapshot)
         moved.repoId = old.repoId
         moved.remoteRepoId = old.remoteRepoId
         moved.wasCleared = old.wasCleared
@@ -297,6 +298,28 @@ fun startApp() {
     }
 
     resolveRegionOverlapsRef = { resolveRegionOverlaps() }
+
+    // Canonical re-layout (ADR 0009): silent rebuild with recomputed positions, then the growth re-layout.
+    fun canonicalRelayout(g: GitGraph) {
+        if (g.pending != null) return
+        rebuildGraph(g, g.xOffset, g.yOffset, canonical = true)
+        refreshRemoteLinks()
+        resolveRegionOverlaps()
+    }
+
+    // Commit-id set of a repo: the only thing that triggers a canonical re-layout after a remote operation.
+    fun commitIds(g: GitGraph): Set<String> = g.getSnapshot().commits.map { it.id }.toSet()
+
+    // Runs a remote operation and re-lays out only the repo that receives commits (ADR 0009 Decision 4:
+    // the remote after push, the local repo after fetch/pull), and only if its commit set changed.
+    fun <T> withRelayout(target: GitGraph?, op: () -> T): T {
+        val targetId = target?.repoId
+        val before = target?.let { commitIds(it) }
+        val result = op()
+        val g = targetId?.let { id -> graphs.find { it.repoId == id } }
+        if (g != null && before != commitIds(g)) canonicalRelayout(g)
+        return result
+    }
 
     // ---- "Add Repository" dialog logic ----
     fun showAddRepoDialog(onNewGraph: (GitGraph) -> Unit) {
@@ -459,18 +482,18 @@ fun startApp() {
             "lease" -> graph.RemoteOps.PushMode.FORCE_WITH_LEASE
             else -> graph.RemoteOps.PushMode.NORMAL
         }
-        showRemoteResult(graph.RemoteOps.push(activeGraph, remote, mode))
+        showRemoteResult(withRelayout(remote) { graph.RemoteOps.push(activeGraph, remote, mode) })
     })
 
     document.getElementById("fetchButton")?.addEventListener("click", {
         val remote = activeGraph.remoteRepoId?.let { rid -> graphs.find { it.repoId == rid } }
-        showRemoteResult(graph.RemoteOps.fetch(activeGraph, remote))
+        showRemoteResult(withRelayout(activeGraph) { graph.RemoteOps.fetch(activeGraph, remote) })
     })
 
     document.getElementById("pullButton")?.addEventListener("click", {
         val remote = activeGraph.remoteRepoId?.let { rid -> graphs.find { it.repoId == rid } }
         val rebase = (document.getElementById("pullRebaseCheckbox") as? org.w3c.dom.HTMLInputElement)?.checked == true
-        showRemoteResult(graph.RemoteOps.pull(activeGraph, remote, rebase))
+        showRemoteResult(withRelayout(activeGraph) { graph.RemoteOps.pull(activeGraph, remote, rebase) })
     })
 
     // Populate graphs with default state (called when no URL state is present, or as fallback)
@@ -632,7 +655,7 @@ fun startApp() {
             rebuildGraph(first, source.xOffset - repoSeparation / 2, cloneYOffset)
         }
         val clone = createGraph(cloneName, cloneXOffset, cloneYOffset)
-        clone.restoreFromSnapshot(source.buildCloneSnapshot(cloneName, cloneXOffset).copy(yOffset = cloneYOffset))
+        clone.restoreFromSnapshot(graph.CanonicalLayout.apply(source.buildCloneSnapshot(cloneName, cloneXOffset).copy(yOffset = cloneYOffset)))
         clone.remoteRepoId = source.repoId
         graphs.add(clone)
         ActionLog.ok(cloneName, "git clone ${source.repoName}", "origin -> ${source.repoName}; on ${clone.logState().headBranch ?: "detached HEAD"} at ${clone.logState().headCommit}")
@@ -700,6 +723,13 @@ fun startApp() {
 
     doWhenGuardedButtonClicked("runGCButton", "git gc") {
         ActionLog.record(activeGraph, "git gc") { activeGraph.runGarbageCollection() }
+        canonicalRelayout(activeGraph)
+    }
+
+    doWhenGuardedButtonClicked("tidyLayoutButton", "tidy layout") {
+        val g = activeGraph
+        canonicalRelayout(g)
+        ActionLog.ok(g.repoName, "tidy layout", "positions recomputed from the commit graph")
     }
 
     doWhenGuardedButtonClicked("clearGraphButton", "clear graph") {

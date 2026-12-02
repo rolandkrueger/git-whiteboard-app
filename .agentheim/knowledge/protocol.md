@@ -5,6 +5,30 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 17:00 -- Task verified and completed: git-canvas-k4v7d - Canonical re-layout - recompute a repo's commit positions from its commit graph after gc, clone, fetch, pull and push, and on a manual button, so equal graphs look equal in every repo
+
+**Type:** Work / Task completion
+**Task:** git-canvas-k4v7d - Canonical re-layout - recompute a repo's commit positions from its commit graph after gc, clone, fetch, pull and push, and on a manual button, so equal graphs look equal in every repo
+**Summary:** add canonical re-layout after gc, clone, push, fetch and pull plus a Tidy layout button
+**Duration:** 11m
+**Verification:** PASS (iteration 2)
+**Files changed:** 4
+**Tests added:** 0
+**ADRs written:** none
+
+---
+
+## 2026-12-02 16:57 -- Verification failed: git-canvas-k4v7d - Canonical re-layout
+
+**Type:** Work / Verification failure
+**Task:** git-canvas-k4v7d - Canonical re-layout - recompute a repo's commit positions from its commit graph after gc, clone, fetch, pull and push, and on a manual button, so equal graphs look equal in every repo
+**Iteration:** 1 of 3
+**Reasons:** re-layout trigger compares commits AND refs, so push also re-lays out the pushing local repo and a ref-only fetch re-lays out (contradicts ADR 0009 Decision 4), README reworded to "commits or refs changed" without an ADR
+**Iteration hint:** likely-fixable
+**Next:** re-dispatched worker
+
+---
+
 ## 2026-12-02 16:49 -- Batch started: [git-canvas-k4v7d]
 
 **Type:** Work / Batch start
