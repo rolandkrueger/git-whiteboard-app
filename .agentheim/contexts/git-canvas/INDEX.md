@@ -11,18 +11,18 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 0
-- **Todo:** 1
-- **Doing:** 0
+- **Todo:** 0
+- **Doing:** 1
 - **Done:** 42
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
-- **git-canvas-pr5cw** — Add Undo and Redo for user actions - in-memory stacks of canvas snapshots restored on Undo/Redo (feature) — `todo/git-canvas-pr5cw-undo.md`
 <!-- todo-list:end -->
 
 ### Doing
 <!-- doing-list:start -->
+- **git-canvas-pr5cw** — Add Undo and Redo for user actions - in-memory stacks of canvas snapshots restored on Undo/Redo (feature) — `doing/git-canvas-pr5cw-undo.md`
 <!-- doing-list:end -->
 
 ### Done (most recent 30; older entries archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)

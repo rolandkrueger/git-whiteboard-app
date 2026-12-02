@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 18:37 -- Batch started: [git-canvas-pr5cw]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-pr5cw - Add Undo and Redo for user actions - in-memory stacks of canvas snapshots restored on Undo/Redo
+**Parallel:** no (1 worker)
+
+---
+
 ## 2026-12-02 18:35 -- Modeling / Promoted: git-canvas-pr5cw - Add Undo and Redo for user actions - in-memory stacks of canvas snapshots restored on Undo/Redo
 
 **Type:** Modeling / Promote
