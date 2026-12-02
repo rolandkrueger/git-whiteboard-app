@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 08:00 -- Modeling / Captured: git-canvas-td4wa - Update the git-canvas README "Pending operation" entry for squash merge and "Save as link"
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** Docs-only follow-up from the m7z8d verifier: the README's pending-operation entry should describe the squash Continue path (squashSuffix) and say "Save as link" instead of Share.
+
+---
+
 ## 2026-12-01 09:45 -- Work session ended
 
 **Type:** Work / Session end
