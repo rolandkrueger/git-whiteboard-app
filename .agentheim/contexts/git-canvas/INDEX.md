@@ -10,14 +10,15 @@ research touching this BC, and concept synthesis pages.
 ## Tasks by status
 
 <!-- task-counts:start -->
-- **Backlog:** 1
-- **Todo:** 0
+- **Backlog:** 0
+- **Todo:** 1
 - **Doing:** 0
 - **Done:** 42
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
+- **git-canvas-pr5cw** — Add Undo and Redo for user actions - in-memory stacks of canvas snapshots restored on Undo/Redo (feature) — `todo/git-canvas-pr5cw-undo.md`
 <!-- todo-list:end -->
 
 ### Doing
@@ -40,7 +41,6 @@ research touching this BC, and concept synthesis pages.
 
 ### Backlog
 <!-- backlog-list:start -->
-- **git-canvas-1dlhv** — Add Undo and Redo for user actions - in-memory stacks of canvas snapshots restored on Undo/Redo — `backlog/git-canvas-1dlhv-undo.md`
 <!-- backlog-list:end -->
 
 ## ADRs scoped to this BC

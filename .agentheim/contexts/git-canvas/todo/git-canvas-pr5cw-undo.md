@@ -1,7 +1,7 @@
 ---
-id: git-canvas-1dlhv
+id: git-canvas-pr5cw
 title: Add Undo and Redo for user actions - in-memory stacks of canvas snapshots restored on Undo/Redo
-status: backlog
+status: todo
 type: feature
 context: git-canvas
 created: 2026-12-02

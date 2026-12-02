@@ -5,7 +5,23 @@ Newest entries on top.
 
 ---
 
-## 2026-12-02 17:40 -- Modeling / Refined: git-canvas-1dlhv - Add Undo and Redo for user actions
+## 2026-12-02 18:35 -- Modeling / Promoted: git-canvas-pr5cw - Add Undo and Redo for user actions - in-memory stacks of canvas snapshots restored on Undo/Redo
+
+**Type:** Modeling / Promote
+**BC:** git-canvas
+**From → To:** backlog → todo
+
+---
+
+## 2026-12-02 17:45 -- Modeling / Re-id: git-canvas-1dlhv -> git-canvas-pr5cw
+
+**Type:** Modeling / Refine
+**BC:** git-canvas
+**Summary:** The capture minted an out-of-grammar id (`1dlhv`: leading digit, `l` not in the token alphabet); renamed to `git-canvas-pr5cw` before promotion. Earlier commits carry the old `[git-canvas-1dlhv]` trailer.
+
+---
+
+## 2026-12-02 17:40 -- Modeling / Refined: git-canvas-pr5cw - Add Undo and Redo for user actions
 
 **Type:** Modeling / Refine
 **BC:** git-canvas
@@ -15,7 +31,7 @@ Newest entries on top.
 
 ---
 
-## 2026-12-02 17:25 -- Capture / Updated: git-canvas-1dlhv - Redo added to scope
+## 2026-12-02 17:25 -- Capture / Updated: git-canvas-pr5cw - Redo added to scope
 
 **Type:** Capture
 **BC:** git-canvas
@@ -24,7 +40,7 @@ Newest entries on top.
 
 ---
 
-## 2026-12-02 17:21 -- Capture / Captured: git-canvas-1dlhv - Add Undo (and optional Redo) for user actions
+## 2026-12-02 17:21 -- Capture / Captured: git-canvas-pr5cw - Add Undo (and optional Redo) for user actions
 
 **Type:** Capture
 **BC:** git-canvas

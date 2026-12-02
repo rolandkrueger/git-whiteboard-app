@@ -5,7 +5,7 @@ status: accepted
 date: 2026-12-02
 scope: git-canvas
 amends: ["0004"]
-related_tasks: [git-canvas-1dlhv]
+related_tasks: [git-canvas-pr5cw]
 related_research: []
 ---
 
