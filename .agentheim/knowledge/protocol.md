@@ -5,6 +5,22 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 10:05 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** ~1h40m (batch start 08:26 to session end)
+**Completed:** 2 (first-try PASS: 1, re-dispatched: 1, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Dispatches:** git-canvas-w3n8h: 1, git-canvas-snjqw: 2
+**Commits:** 6 (1 INDEX count reconcile, 1 batch start, 1 verification-failure log, 2 task commits, 1 session end); combined develop build after both merges: exit 0
+**Vision-conformance:** none — batch aligns with vision (interactive rebase is core Git training content; readable labels after gc)
+**Batch mix:** 100% product-facing / 0% harness / 0% bookkeeping (2 tasks)
+**Carry-over:** .agentheim/.dashboard/: left behind (owner: Agentheim dashboard, runtime state of the running /dashboard server)
+
+---
+
 ## 2026-12-02 09:13 -- Task verified and completed: git-canvas-snjqw - Add interactive rebase in place (rebase -i HEAD~n) - a plan dialog with pick/squash/fixup/drop and reordering, replayed onto the base commit
 
 **Type:** Work / Task completion
