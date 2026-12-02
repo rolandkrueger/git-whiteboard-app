@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 17:21 -- Capture / Captured: git-canvas-1dlhv - Add Undo (and optional Redo) for user actions
+
+**Type:** Capture
+**BC:** git-canvas
+**Filed to:** backlog
+**Summary:** Undo/Redo via an in-memory stack of canvas snapshots (not share links), with pre-capture analysis notes.
+
+---
+
 ## 2026-12-02 17:01 -- Work session ended
 
 **Type:** Work / Session end
