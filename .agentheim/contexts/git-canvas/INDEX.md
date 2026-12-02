@@ -37,7 +37,7 @@ research touching this BC, and concept synthesis pages.
 
 ### Backlog
 <!-- backlog-list:start -->
-- **git-canvas-snjqw** — Add interactive rebase (rebase -i) - squash/fixup, drop, reorder commits — `backlog/git-canvas-snjqw-interactive-rebase.md`
+- **git-canvas-snjqw** — Add interactive rebase in place (rebase -i HEAD~n) - a plan dialog with pick/squash/fixup/drop and reordering, replayed onto the base commit (feature) — `backlog/git-canvas-snjqw-interactive-rebase.md`
 - **git-canvas-k4v7d** — Canonical re-layout - recompute a repo's commit positions from its commit graph after gc, clone, fetch, pull and push, and on a manual button, so equal graphs look equal in every repo — `backlog/git-canvas-k4v7d-canonical-relayout.md`
 <!-- backlog-list:end -->
 

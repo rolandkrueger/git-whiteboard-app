@@ -5,6 +5,17 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 08:45 -- Modeling / Refined: git-canvas-snjqw - Interactive rebase in place (rebase -i HEAD~n)
+
+**Type:** Modeling / Refine
+**BC:** git-canvas
+**Status after:** todo
+**Summary:** Scoped to in-place `rebase -i HEAD~n` with a plan dialog (pick/squash/fixup/drop, up/down reorder); unchanged leading picks are kept, squash results get id `<first>*(<range>)`, reordering two marked commits stops via the existing rebasing state. Concrete graph-shaped acceptance criteria added.
+**Split into:** -
+**ADRs written:** none
+
+---
+
 ## 2026-12-02 08:30 -- Modeling / Captured: git-canvas-k4v7d - Canonical re-layout of a repo's commit graph
 
 **Type:** Modeling / Capture
