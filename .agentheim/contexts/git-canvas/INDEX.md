@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 1
 - **Todo:** 0
-- **Doing:** 2
-- **Done:** 37
+- **Doing:** 1
+- **Done:** 38
 <!-- task-counts:end -->
 
 ### Todo
@@ -22,12 +22,12 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **git-canvas-td4wa** — Update the git-canvas README "Pending operation" entry for squash merge and the renamed "Save as link" button (chore) — `doing/git-canvas-td4wa-readme-pending-operation-squash.md`
 - **git-canvas-bswsh** — Stop the Konva warning "Looks like your canvas has a destroyed shape in it" while a graph is built step by step - a destroyed shape is still drawn on a hit canvas (bug) — `doing/git-canvas-bswsh-konva-destroyed-shape-warning.md`
 <!-- doing-list:end -->
 
 ### Done (most recent 30; older entries archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **git-canvas-td4wa** — Update the git-canvas README "Pending operation" entry for squash merge and the renamed "Save as link" button (chore) — `done/git-canvas-td4wa-readme-pending-operation-squash.md`
 - **git-canvas-m7z8d** — Add merge --squash - a single commit without a second parent (feature) — `done/git-canvas-m7z8d-merge-squash.md`
 - **git-canvas-r8kx4** — Complete the console action log - every graph and repo action writes one Git-command-style line, so the browser console shows the full history of what happened (feature) — `done/git-canvas-r8kx4-complete-console-action-log.md`
 - **git-canvas-arwt4** — Give the Push, Fetch and Pull buttons in the Remote tab icons and let them share the full panel width, matching the other control panel buttons (feature) — `done/git-canvas-arwt4-remote-op-buttons-look-and-feel.md`

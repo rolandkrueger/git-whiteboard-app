@@ -1,11 +1,11 @@
 ---
 id: git-canvas-td4wa
 title: Update the git-canvas README "Pending operation" entry for squash merge and the renamed "Save as link" button
-status: doing
+status: done
 type: chore
 context: git-canvas
 created: 2026-12-02
-completed:
+completed: 2026-12-02
 depends_on: []
 blocks: []
 tags: [readme, docs, squash, pending]
@@ -42,3 +42,6 @@ Documentation only; no code changes.
 ## Notes
 Source: verifier non-blocking note on git-canvas-m7z8d (2026-12-01); the stale `Share` reference was
 spotted while capturing this task.
+
+## Outcome
+Updated the "Pending operation / merging state" bullet in the git-canvas README: squash merge shares the conflict rule, `PendingOperation.squashSuffix`, `continuePending` creates the unmarked squash commit vs. the normal merge commit; `Share` replaced by `Save as link`.

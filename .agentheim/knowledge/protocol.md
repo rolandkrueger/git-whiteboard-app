@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 08:12 -- Task verified and completed: git-canvas-td4wa - Update the git-canvas README "Pending operation" entry for squash merge and the renamed "Save as link" button
+
+**Type:** Work / Task completion
+**Task:** git-canvas-td4wa - Update the git-canvas README "Pending operation" entry for squash merge and the renamed "Save as link" button
+**Summary:** describe the squash Continue path and Save as link in the README pending-operation entry
+**Duration:** 6m
+**Verification:** PASS (iteration 1)
+**Files changed:** 1
+**Tests added:** 0
+**ADRs written:** none
+
+---
+
 ## 2026-12-02 08:09 -- Batch started: [git-canvas-bswsh, git-canvas-td4wa]
 
 **Type:** Work / Batch start
