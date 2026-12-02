@@ -5,6 +5,22 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 08:45 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** ~36m (batch start 08:09 to session end)
+**Completed:** 2 (first-try PASS: 2, re-dispatched: 0, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Dispatches:** git-canvas-bswsh: 1, git-canvas-td4wa: 1
+**Commits:** 4 (1 batch start, 2 task commits, 1 session end)
+**Vision-conformance:** none — batch aligns with vision (clean console during demos; README matches squash merge)
+**Batch mix:** 50% product-facing / 0% harness / 50% bookkeeping (2 tasks)
+**Carry-over:** .agentheim/.dashboard/: left behind (owner: Agentheim dashboard, runtime state of the running /dashboard server); left behind (user WIP, 1 files)
+
+---
+
 ## 2026-12-02 08:24 -- Task verified and completed: git-canvas-bswsh - Stop the Konva warning "Looks like your canvas has a destroyed shape in it" while a graph is built step by step - a destroyed shape is still drawn on a hit canvas
 
 **Type:** Work / Task completion
