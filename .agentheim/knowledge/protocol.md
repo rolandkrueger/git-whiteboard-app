@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 08:25 -- Modeling / Refined: git-canvas-bswsh - Konva "destroyed shape" warning while building a graph step by step
+
+**Type:** Modeling / Refine
+**BC:** git-canvas
+**Status after:** todo
+**Summary:** Builder confirmed the saved link does not reproduce the warning; it appears only while building the graph step by step. Repro and acceptance criteria now target the incremental update paths instead of snapshot restore.
+
+---
+
 ## 2026-12-02 08:15 -- Modeling / Captured: git-canvas-bswsh - Stop the Konva "destroyed shape" console warning
 
 **Type:** Modeling / Capture

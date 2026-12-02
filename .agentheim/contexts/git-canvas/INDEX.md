@@ -18,7 +18,7 @@ research touching this BC, and concept synthesis pages.
 
 ### Todo
 <!-- todo-list:start -->
-- **git-canvas-bswsh** — Stop the Konva warning "Looks like your canvas has a destroyed shape in it" - a destroyed shape is still drawn on a layer's hit canvas (bug) — `todo/git-canvas-bswsh-konva-destroyed-shape-warning.md`
+- **git-canvas-bswsh** — Stop the Konva warning "Looks like your canvas has a destroyed shape in it" while a graph is built step by step - a destroyed shape is still drawn on a hit canvas (bug) — `todo/git-canvas-bswsh-konva-destroyed-shape-warning.md`
 - **git-canvas-td4wa** — Update the git-canvas README "Pending operation" entry for squash merge and the renamed "Save as link" button (chore) — `todo/git-canvas-td4wa-readme-pending-operation-squash.md`
 <!-- todo-list:end -->
 
