@@ -1,7 +1,7 @@
 ---
 id: git-canvas-k4v7d
 title: Canonical re-layout - recompute a repo's commit positions from its commit graph after gc, clone, fetch, pull and push, and on a manual button, so equal graphs look equal in every repo
-status: todo
+status: doing
 type: feature
 context: git-canvas
 created: 2026-12-02

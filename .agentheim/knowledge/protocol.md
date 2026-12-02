@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 16:49 -- Batch started: [git-canvas-k4v7d]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-k4v7d - Canonical re-layout - recompute a repo's commit positions from its commit graph after gc, clone, fetch, pull and push, and on a manual button, so equal graphs look equal in every repo
+**Parallel:** no (1 worker)
+
+---
+
 ## 2026-12-02 16:45 -- Modeling / Promoted: git-canvas-k4v7d - Canonical re-layout - recompute a repo's commit positions from its commit graph after gc, clone, fetch, pull and push, and on a manual button, so equal graphs look equal in every repo
 
 **Type:** Modeling / Promote
