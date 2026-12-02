@@ -1006,7 +1006,8 @@ class GitGraph(
                 it.rerender(layer)
             }
         }
-        currentBranch().attachToCommit(currentBranch().commit, layer)
+        // rerender() replaces the circles, so every ref label (branches, origin/*, tags, detached HEAD) must follow.
+        commits.forEach { it.repositionBranches(layer) }
     }
 
     fun doesTagExist(tagName: String) = tags.map { it.id }.contains(tagName)

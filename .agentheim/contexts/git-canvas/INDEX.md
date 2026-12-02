@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 1
 - **Todo:** 0
-- **Doing:** 2
-- **Done:** 39
+- **Doing:** 1
+- **Done:** 40
 <!-- task-counts:end -->
 
 ### Todo
@@ -22,12 +22,12 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **git-canvas-w3n8h** — Fix overlapping branch, remote-tracking and HEAD labels after git gc - the labels of the HEAD commit end up stacked on top of each other next to the wrong commit (bug) — `doing/git-canvas-w3n8h-labels-overlap-after-gc.md`
 - **git-canvas-snjqw** — Add interactive rebase in place (rebase -i HEAD~n) - a plan dialog with pick/squash/fixup/drop and reordering, replayed onto the base commit (feature) — `doing/git-canvas-snjqw-interactive-rebase.md`
 <!-- doing-list:end -->
 
 ### Done (most recent 30; older entries archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **git-canvas-w3n8h** — Fix overlapping branch, remote-tracking and HEAD labels after git gc - the labels of the HEAD commit end up stacked on top of each other next to the wrong commit (bug) — `done/git-canvas-w3n8h-labels-overlap-after-gc.md`
 - **git-canvas-bswsh** — Stop the Konva warning "Looks like your canvas has a destroyed shape in it" while a graph is built step by step - a destroyed shape is still drawn on a hit canvas (bug) — `done/git-canvas-bswsh-konva-destroyed-shape-warning.md`
 - **git-canvas-td4wa** — Update the git-canvas README "Pending operation" entry for squash merge and the renamed "Save as link" button (chore) — `done/git-canvas-td4wa-readme-pending-operation-squash.md`
 - **git-canvas-m7z8d** — Add merge --squash - a single commit without a second parent (feature) — `done/git-canvas-m7z8d-merge-squash.md`

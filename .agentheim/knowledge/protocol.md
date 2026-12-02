@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 08:57 -- Task verified and completed: git-canvas-w3n8h - Fix overlapping branch, remote-tracking and HEAD labels after git gc - the labels of the HEAD commit end up stacked on top of each other next to the wrong commit
+
+**Type:** Work / Task completion
+**Task:** git-canvas-w3n8h - Fix overlapping branch, remote-tracking and HEAD labels after git gc - the labels of the HEAD commit end up stacked on top of each other next to the wrong commit
+**Summary:** re-attach all ref labels after git gc so branch, origin and HEAD labels stay on their commits
+**Duration:** 34m
+**Verification:** PASS (iteration 1)
+**Files changed:** 1
+**Tests added:** 0
+**ADRs written:** none
+
+---
+
 ## 2026-12-02 08:26 -- Batch started: [git-canvas-snjqw, git-canvas-w3n8h]
 
 **Type:** Work / Batch start
