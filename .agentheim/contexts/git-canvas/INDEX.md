@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 1
 - **Todo:** 0
-- **Doing:** 1
-- **Done:** 40
+- **Doing:** 0
+- **Done:** 41
 <!-- task-counts:end -->
 
 ### Todo
@@ -22,11 +22,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **git-canvas-snjqw** — Add interactive rebase in place (rebase -i HEAD~n) - a plan dialog with pick/squash/fixup/drop and reordering, replayed onto the base commit (feature) — `doing/git-canvas-snjqw-interactive-rebase.md`
 <!-- doing-list:end -->
 
 ### Done (most recent 30; older entries archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **git-canvas-snjqw** — Add interactive rebase in place (rebase -i HEAD~n) - a plan dialog with pick/squash/fixup/drop and reordering, replayed onto the base commit (feature) — `done/git-canvas-snjqw-interactive-rebase.md`
 - **git-canvas-w3n8h** — Fix overlapping branch, remote-tracking and HEAD labels after git gc - the labels of the HEAD commit end up stacked on top of each other next to the wrong commit (bug) — `done/git-canvas-w3n8h-labels-overlap-after-gc.md`
 - **git-canvas-bswsh** — Stop the Konva warning "Looks like your canvas has a destroyed shape in it" while a graph is built step by step - a destroyed shape is still drawn on a hit canvas (bug) — `done/git-canvas-bswsh-konva-destroyed-shape-warning.md`
 - **git-canvas-td4wa** — Update the git-canvas README "Pending operation" entry for squash merge and the renamed "Save as link" button (chore) — `done/git-canvas-td4wa-readme-pending-operation-squash.md`
@@ -45,6 +45,7 @@ research touching this BC, and concept synthesis pages.
 ## ADRs scoped to this BC
 
 <!-- adr-local:start -->
+- **0008** — Interactive rebase conflicts when two marked commits are reordered (stop at the later one in plan order); amends ADR 0006 — `knowledge/decisions/0008-interactive-rebase-conflict-on-reordered-marked-commits.md`
 - **0007** — Branch short codes for commit IDs and Git ref-name rules instead of first-letter uniqueness — `knowledge/decisions/0007-branch-short-codes-and-git-ref-name-rules.md`
 - **0006** — Conflict demonstration without file contents: a commit-level conflict marker; merge/pull and rebase stop on a conflict until Continue or Abort — `knowledge/decisions/0006-conflict-demonstration-without-file-contents.md`
 - **0001** — Multi-repo canvas layout strategy — `knowledge/decisions/0001-multi-repo-canvas-layout.md`

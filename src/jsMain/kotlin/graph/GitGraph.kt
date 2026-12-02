@@ -746,7 +746,10 @@ class GitGraph(
                 if (op.squashSuffix != null) addCommit(commitIdSuffix = op.squashSuffix)
                 else addCommit(source, "${currentBranch().commit.id}${source.id}")
             }
-            PendingKind.REBASE -> replayRebase(
+            PendingKind.REBASE -> if (op.rebaseGroups.isNotEmpty()) replayInteractive(
+                op.rebaseBranchId, op.rebaseOriginalHeadId ?: return, op.rebaseGroups, op.rebaseNext, op.rebaseLane,
+                op.rebaseOrder, resuming = true
+            ) else replayRebase(
                 op.rebaseBranchId, op.rebaseOriginalHeadId ?: return, op.rebaseOriginalIds, op.rebaseNext, op.rebaseLane,
                 op.rebaseUpstreamIds, resuming = true
             )
@@ -847,6 +850,112 @@ class GitGraph(
         firstOriginal.rerender(layer)
         calculateLostCommits()
         showLostCommits(showLostCommits)
+    }
+
+    /** Why `rebase -i HEAD~n` cannot start (null if it can): too few commits, or a merge commit in the range. */
+    fun interactiveRebaseProblem(n: Int): String? {
+        if (n < 1) return "Unable to rebase: the number of commits must be at least 1."
+        var c: Commit? = head.commit
+        for (i in 0 until n) {
+            val cur = c ?: return "Unable to rebase: HEAD~$n does not exist (only $i commits in the history)."
+            if (cur.mergedCommit != null) return "Unable to rebase: ${cur.id} is a merge commit; interactive rebase cannot replay merge commits."
+            c = cur.parent
+        }
+        if (c == null) return "Unable to rebase: HEAD~$n does not exist (there is no commit below the oldest of the $n commits)."
+        return null
+    }
+
+    /** HEAD~n..HEAD, oldest first (Git's todo order). */
+    fun interactiveRebaseRange(n: Int): List<Commit> {
+        val range = mutableListOf<Commit>()
+        var c: Commit? = head.commit
+        for (i in 0 until n) {
+            val cur = c ?: break
+            range.add(cur)
+            c = cur.parent
+        }
+        return range.reversed()
+    }
+
+    /**
+     * `rebase -i HEAD~n` for the current branch or detached HEAD; [plan] lists all n commits of HEAD~n..HEAD
+     * in the user's chosen order. Returns false when the plan is invalid or changes nothing. A reordering of two
+     * marked commits leaves a REBASE [pending] operation (check [pending] after the call).
+     */
+    fun interactiveRebase(plan: List<RebasePlanEntry>): Boolean {
+        if (interactiveRebaseProblem(plan.size) != null || RebasePlan.problem(plan) != null) return false
+        val range = interactiveRebaseRange(plan.size)
+        val order = range.map { it.id }
+        if (plan.map { it.commitId }.sorted() != order.sorted()) return false
+        val kept = RebasePlan.keptPrefix(plan, order)
+        if (kept == plan.size) return false
+        val originalTip = head.commit
+        val base = if (kept > 0) range[kept - 1] else range[0].parent ?: return false
+        val groups = RebasePlan.groups(plan, kept)
+        if (groups.isEmpty()) {
+            moveBranch(currentBranch(), originalTip, base)
+            originalTip.repositionBranches(layer)
+            base.repositionBranches(layer)
+            calculateLostCommits()
+            showLostCommits(showLostCommits)
+            layer.batchDraw()
+            return true
+        }
+        // Copies get their own lane right of the original tip, so the originals stay visible next to them.
+        val lane = originalTip.swimlane + 1
+        shiftCommitsToTheRight(lane)
+        val branchId = if (head.isDetached) null else currentBranch().id
+        head.targetBranch?.headRemoved()
+        head.targetBranch = null
+        head.swimlane = -1
+        moveBranch(head, head.commit, base)
+        head.attachToCommit(base, layer)
+        originalTip.repositionBranches(layer)
+        replayInteractive(branchId, originalTip.id, groups, 0, lane, order, resuming = false)
+        layer.batchDraw()
+        return true
+    }
+
+    /** Replays [groups] from [from] on the detached HEAD, stopping at a reordered marked commit unless [resuming] it. */
+    private fun replayInteractive(
+        branchId: String?, originalTipId: String, groups: List<List<String>>, from: Int, lane: Int,
+        order: List<String>, resuming: Boolean
+    ) {
+        val marked = commits.filter { it.conflicting }.map { it.id }.toSet()
+        var i = from
+        while (i < groups.size) {
+            val conflict = if (resuming && i == from) null else RebasePlan.conflictAt(groups, i, order, marked)
+            if (conflict != null) {
+                startPending(
+                    PendingOperation(
+                        PendingKind.REBASE,
+                        "REBASING ${i + 1}/${groups.size} - CONFLICT",
+                        "CONFLICT while replaying ${conflict.first}. Continue or Abort.",
+                        listOf(conflict.first, conflict.second),
+                        rebaseBranchId = branchId,
+                        rebaseOriginalHeadId = originalTipId,
+                        rebaseOriginalIds = groups.flatten(),
+                        rebaseNext = i,
+                        rebaseLane = lane,
+                        rebaseGroups = groups,
+                        rebaseOrder = order
+                    )
+                )
+                return
+            }
+            val members = groups[i].mapNotNull { findCommitFor(it) }
+            head.swimlane = lane
+            addCommit(
+                newCommitId = RebasePlan.copyId(groups[i], order),
+                commitColor = members.first().commitColor,
+                conflicting = members.any { it.conflicting },
+                parentCommit = head.commit,
+                swimlane = lane,
+                linePosition = globalCommitNumber++
+            )
+            i++
+        }
+        finishRebase(branchId, findCommitFor(groups.first().first()) ?: return, lane)
     }
 
     companion object {

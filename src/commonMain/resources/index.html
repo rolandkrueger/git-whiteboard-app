@@ -448,6 +448,20 @@
                         </button>
                     </div>
                 </div>
+                <label for="interactiveRebaseCount" class="label">Interactive rebase (HEAD~n)</label>
+                <div class="field has-addons is-expanded">
+                    <div class="control is-expanded">
+                        <input id="interactiveRebaseCount" class="input" type="number" min="1" value="2"
+                               title="Number of commits back from HEAD">
+                    </div>
+                    <div class="control">
+                        <button id="interactiveRebaseButton" class="button is-success" title="Open the rebase plan">
+                                <span class="icon">
+                                    <i class="fas fa-list-ol"></i>
+                                </span>
+                        </button>
+                    </div>
+                </div>
             </div>
 
             <div id="remoteTab" class="hidden">

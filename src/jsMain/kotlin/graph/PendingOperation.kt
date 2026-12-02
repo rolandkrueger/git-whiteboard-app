@@ -31,5 +31,9 @@ class PendingOperation(
     /** REBASE: swimlane the replayed copies are placed in. */
     val rebaseLane: Int = 0,
     /** REBASE: marked commits on the upstream side since the merge base. */
-    val rebaseUpstreamIds: List<String> = emptyList()
+    val rebaseUpstreamIds: List<String> = emptyList(),
+    /** Interactive REBASE: original ids per resulting commit (plan order); each group is replayed as one commit. */
+    val rebaseGroups: List<List<String>> = emptyList(),
+    /** Interactive REBASE: original ids of HEAD~n..HEAD, oldest first (for reorder detection and the squash range). */
+    val rebaseOrder: List<String> = emptyList()
 )

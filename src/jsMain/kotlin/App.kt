@@ -883,6 +883,24 @@ fun startApp() {
         }
     }
 
+    doWhenGuardedButtonClicked("interactiveRebaseButton", "git rebase -i") {
+        val g = activeGraph
+        val n = getUserInput("interactiveRebaseCount").trim().toIntOrNull() ?: 0
+        val problem = g.interactiveRebaseProblem(n)
+        if (problem != null) {
+            ActionLog.refused(g.repoName, "git rebase -i HEAD~$n", problem)
+            ConfirmationDialog.showMessageDialog("Unable to rebase", problem)
+        } else {
+            ui.RebasePlanDialog.show(n, g.interactiveRebaseRange(n).map { it.id }) { plan ->
+                val command = "git rebase -i HEAD~$n (${plan.joinToString(", ") { "${it.action.label} ${it.commitId}" }})"
+                if (!ActionLog.recordOrRefuse(g, command, "already up to date, nothing to rebase") { g.interactiveRebase(plan) }) {
+                    ConfirmationDialog.showMessageDialog("Already up-to-date.", "The plan does not change the history.")
+                }
+                updatePendingControls(g)
+            }
+        }
+    }
+
     doWhenCheckboxClicked("showLostCommitsCheckbox") { activeGraph.showLostCommits(it) }
 }
 

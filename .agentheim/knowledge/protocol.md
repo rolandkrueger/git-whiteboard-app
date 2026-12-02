@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 09:13 -- Task verified and completed: git-canvas-snjqw - Add interactive rebase in place (rebase -i HEAD~n) - a plan dialog with pick/squash/fixup/drop and reordering, replayed onto the base commit
+
+**Type:** Work / Task completion
+**Task:** git-canvas-snjqw - Add interactive rebase in place (rebase -i HEAD~n) - a plan dialog with pick/squash/fixup/drop and reordering, replayed onto the base commit
+**Summary:** add interactive rebase in place (rebase -i HEAD~n) with a pick/squash/fixup/drop plan dialog
+**Duration:** 1h20m
+**Verification:** PASS (iteration 2)
+**Files changed:** 11
+**Tests added:** 0
+**ADRs written:** 0008
+
+---
+
 ## 2026-12-02 09:40 -- Verification failed: git-canvas-snjqw - Add interactive rebase in place (rebase -i HEAD~n)
 
 **Type:** Work / Verification failure
