@@ -1,7 +1,7 @@
 ---
 id: git-canvas-snjqw
 title: Add interactive rebase in place (rebase -i HEAD~n) - a plan dialog with pick/squash/fixup/drop and reordering, replayed onto the base commit
-status: todo
+status: doing
 type: feature
 context: git-canvas
 created: 2026-11-25

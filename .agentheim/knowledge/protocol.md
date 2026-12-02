@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 08:26 -- Batch started: [git-canvas-snjqw, git-canvas-w3n8h]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-snjqw - Add interactive rebase in place (rebase -i HEAD~n) - a plan dialog with pick/squash/fixup/drop and reordering, replayed onto the base commit, git-canvas-w3n8h - Fix overlapping branch, remote-tracking and HEAD labels after git gc - the labels of the HEAD commit end up stacked on top of each other next to the wrong commit
+**Parallel:** yes (2 workers; both touch GitGraph.kt - merge sequentially, w3n8h first as the smaller fix)
+
+---
+
 ## 2026-12-02 08:45 -- Work session ended
 
 **Type:** Work / Session end

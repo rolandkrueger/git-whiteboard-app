@@ -1,7 +1,7 @@
 ---
 id: git-canvas-w3n8h
 title: Fix overlapping branch, remote-tracking and HEAD labels after git gc - the labels of the HEAD commit end up stacked on top of each other next to the wrong commit
-status: todo
+status: doing
 type: bug
 context: git-canvas
 created: 2026-12-02
