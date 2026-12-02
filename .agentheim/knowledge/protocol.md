@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 16:45 -- Modeling / Promoted: git-canvas-k4v7d - Canonical re-layout - recompute a repo's commit positions from its commit graph after gc, clone, fetch, pull and push, and on a manual button, so equal graphs look equal in every repo
+
+**Type:** Modeling / Promote
+**BC:** git-canvas
+**From → To:** backlog → todo
+
+---
+
 ## 2026-12-02 10:30 -- Modeling / Refined: git-canvas-k4v7d - Canonical re-layout
 
 **Type:** Modeling / Refine
