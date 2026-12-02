@@ -5,6 +5,16 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 17:40 -- Modeling / Refined: git-canvas-1dlhv - Add Undo and Redo for user actions
+
+**Type:** Modeling / Refine
+**BC:** git-canvas
+**Status after:** backlog
+**Summary:** Builder decided: one canvas-wide history, repo management undoable, Tidy layout and lost-commits view not undoable, commit IDs reused after Undo. Acceptance criteria written.
+**ADRs written:** 0010
+
+---
+
 ## 2026-12-02 17:25 -- Capture / Updated: git-canvas-1dlhv - Redo added to scope
 
 **Type:** Capture
