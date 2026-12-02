@@ -5,6 +5,16 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 10:30 -- Modeling / Refined: git-canvas-k4v7d - Canonical re-layout
+
+**Type:** Modeling / Refine
+**BC:** git-canvas
+**Status after:** todo
+**Summary:** Fixed the layout rule set (unique row per commit in topological order with id-number tie-break; lanes main-first, then ref groups by fork row with origin/ stripped, then anonymous chains, then lost commits), restricted re-layout to gc/clone/fetch/pull/push and a `Tidy layout` button refused while pending, and kept Share-URL restores position-faithful. Acceptance criteria made concrete.
+**ADRs written:** 0009
+
+---
+
 ## 2026-12-02 10:05 -- Work session ended
 
 **Type:** Work / Session end

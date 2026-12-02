@@ -9,7 +9,7 @@ completed:
 depends_on: []
 blocks: []
 tags: [layout, swimlane, gc, remote]
-related_adrs: [0001, 0005]
+related_adrs: [0001, 0004, 0005, 0009]
 related_research: []
 prior_art: [git-canvas-wcbec, git-canvas-001]
 ---
@@ -41,36 +41,57 @@ instead look exactly like the remote.
     (push changes the remote, fetch/pull the local repo),
   - manually via a control-panel button (e.g. `Tidy layout`) for the active repo.
 - After the re-layout the growth re-layout (region collision resolution) runs as usual.
+- The rule set is fixed in ADR 0009 (rows: unique row per commit in topological order, tie-break by id
+  number; lanes: `main` first, then ref groups by fork row with `origin/` stripped, then anonymous
+  reachable chains, then lost commits). Implement it as a pure function (no Konva) over the graph state
+  that returns `id -> (swimlane, linePosition)`.
 
 ## Acceptance criteria
-- [ ] The layout rule set is written down (README / ADR): lane assignment for branches and lost commits,
-      vertical ordering, and how ties are broken.
-- [ ] Builder example: after `git gc` in `my-repo-clone`, every commit of the clone has the same
-      `swimlane` and `linePosition` as the same commit in `my-repo` (comparable via the Save-as-link snapshot).
+- [ ] The layout rule set of ADR 0009 is summarized in the git-canvas README (Layout decisions) with a
+      pointer to ADR 0009.
+- [ ] The canonical layout is computed by a pure function over graph state (commits, parents, local and
+      remote-tracking branches, tags, HEAD, lost flags), separate from Konva rendering.
+- [ ] Rows: every commit has its own row, 0..n-1 without gaps, every parent below its children, ties
+      broken by the first integer in the id, then `*` count, then id string (ADR 0009 Decision 2).
+- [ ] Lanes: `main` (else `master`) owns lane 0; other ref groups follow by fork row, `origin/<x>` counts
+      as `<x>`, local before remote-tracking; then anonymous reachable chains, then lost commits; lanes
+      numbered without gaps (ADR 0009 Decision 3).
+- [ ] Builder example: with `my-repo` (`m1-m2-m3-m6-m7*` on `main`, `x4-x5` on `test`) and
+      `my-repo-clone` (same plus lost `m7`), after `git gc` in the clone and a `Tidy layout` in
+      `my-repo`, every commit of the clone has the same `swimlane` and `linePosition` as the same commit
+      in `my-repo` (compared via the Save-as-link snapshot).
 - [ ] Two repos with identical commits and refs produce identical snapshot positions after a canonical
       re-layout, regardless of the operation order that built them.
-- [ ] Clone, fetch, pull and push trigger the re-layout in each repo whose commits changed; a refused
-      operation (pending conflict, rejected push) does not.
-- [ ] A control-panel button re-layouts the active repo; it is refused like other operations while the
-      repo has a pending merge/rebase (or carries the pending state over - decide in refinement).
-- [ ] Branch, remote-tracking, tag and HEAD labels sit next to their target commit after the re-layout -
-      no overlapping labels as in the builder example.
-- [ ] A canonical re-layout writes one Action log line per command, re-layout itself stays silent
-      (consistent with the growth re-layout).
-- [ ] The re-layout is visually stable: no commits jumping around when nothing changed. [human-eye]
+- [ ] `git gc` re-lays out the affected repo; successful `clone` (new repo), `push` (remote), `fetch`
+      and `pull` (local repo) re-lay out each repo whose commits changed. A refused operation (pending
+      conflict, rejected push) and an operation that changed no commits (up-to-date push, empty fetch)
+      do not.
+- [ ] Commit, branch, merge, rebase, amend and the other ordinary operations keep the incremental
+      layout (no canonical re-layout).
+- [ ] A `Tidy layout` button in the control panel re-lays out the active repo; while the repo has a
+      pending merge/rebase it is refused with `Resolve the conflict first: Continue or Abort`.
+- [ ] After a re-layout, `globalCommitNumber` = max row + 1 and `globalSwimlaneCounter` = max lane + 1:
+      a commit added afterwards lands above the canonical picture, not on an occupied position.
+- [ ] Branch, remote-tracking, tag and HEAD labels sit next to their target commit after the re-layout.
+- [ ] Restoring a Share URL does not apply the canonical layout; positions are taken from the link.
+- [ ] Action log: the triggering command writes its one line, the re-layout itself is silent;
+      `Tidy layout` writes one line `[<repo>] tidy layout -> ...`.
+- [ ] Running `Tidy layout` twice in a row leaves every snapshot position unchanged.
+- [ ] Full verification build passes and the CLAUDE.md smoke test passes, with no new console errors.
+- [ ] The re-laid-out picture reads as a clean Git graph (no long detour edges, labels readable). [human-eye]
 
 ## Notes
 - Builder decisions (2026-12-02 capture): canonical = computed from the DAG (not copied from the remote,
   not only gap closing); triggers = gc + clone/fetch/pull/push + manual button; transition = instant redraw.
-- Open for refinement:
-  - The actual layout algorithm: which branch owns the first lane (`main`? the branch the root commit was
-    created on?), lane order for other branches, whether a lane is per branch or per chain, where lost
-    (reflog-only) commits go while still shown, whether `linePosition` is topological depth or a
-    global creation slot (`globalCommitNumber` is the current vertical slot source).
-  - Should every operation re-layout (always canonical), or only the listed triggers? Re-laying out on
-    every commit would change how trainers build graphs step by step.
-  - Interaction with snapshots/Share URLs: snapshots keep storing positions; restoring a link must not
-    silently re-layout older links.
-  - Interaction with the pending state (`restorePending`) and lost-commit visibility toggle.
-  - Likely deserves an ADR (amends ADR-0001's layout model).
-- The overlapping-labels symptom in the example is split out as bug git-canvas-w3n8h.
+- Builder decisions (2026-12-02 refinement), recorded in ADR 0009: unique row per commit (topological
+  order, tie-break by id number, not topological depth); lane order `main` first, then fork row;
+  `origin/` stripped when assigning lanes (otherwise a clone cannot match its remote); `Tidy layout`
+  refused while pending; only the listed triggers re-lay out (not every operation); snapshots keep
+  positions and link restores never re-lay out; lost commits are part of the layout, the visibility
+  toggle does not re-lay out.
+- Reuse the snapshot + restore rebuild of the growth re-layout (git-canvas-wcbec), including
+  `restorePending` (the automatic triggers never fire while pending anyway).
+- Label re-attachment after gc was fixed in git-canvas-w3n8h; the re-layout rebuild must keep labels
+  attached the same way.
+- Clone currently copies layout 1:1 (README "Clone"); with this task the new clone gets the canonical
+  layout instead. Update the README entry accordingly.
