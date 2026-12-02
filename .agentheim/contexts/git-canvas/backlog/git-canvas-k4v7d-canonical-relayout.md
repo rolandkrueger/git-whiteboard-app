@@ -73,5 +73,4 @@ instead look exactly like the remote.
     silently re-layout older links.
   - Interaction with the pending state (`restorePending`) and lost-commit visibility toggle.
   - Likely deserves an ADR (amends ADR-0001's layout model).
-- The overlapping-labels symptom in the example may be a separate label-placement bug after gc; check it
-  during refinement and split it out if it reproduces without any re-layout.
+- The overlapping-labels symptom in the example is split out as bug git-canvas-w3n8h.

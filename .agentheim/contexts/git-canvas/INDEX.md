@@ -19,6 +19,7 @@ research touching this BC, and concept synthesis pages.
 ### Todo
 <!-- todo-list:start -->
 - **git-canvas-snjqw** — Add interactive rebase in place (rebase -i HEAD~n) - a plan dialog with pick/squash/fixup/drop and reordering, replayed onto the base commit (feature) — `todo/git-canvas-snjqw-interactive-rebase.md`
+- **git-canvas-w3n8h** — Fix overlapping branch, remote-tracking and HEAD labels after git gc - the labels of the HEAD commit end up stacked on top of each other next to the wrong commit (bug) — `todo/git-canvas-w3n8h-labels-overlap-after-gc.md`
 <!-- todo-list:end -->
 
 ### Doing

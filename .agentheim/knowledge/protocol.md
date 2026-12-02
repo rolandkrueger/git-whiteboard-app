@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 08:35 -- Modeling / Captured: git-canvas-w3n8h - Overlapping ref labels after git gc
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** After git gc the main/origin/main/HEAD labels of the HEAD commit are drawn stacked and away from their commit; realignCommits re-attaches only the current branch. Split out of git-canvas-k4v7d.
+
+---
+
 ## 2026-12-02 08:16 -- Modeling / Promoted: git-canvas-snjqw - Add interactive rebase in place (rebase -i HEAD~n) - a plan dialog with pick/squash/fixup/drop and reordering, replayed onto the base commit
 
 **Type:** Modeling / Promote
