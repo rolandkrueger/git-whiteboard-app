@@ -5,6 +5,17 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 09:40 -- Verification failed: git-canvas-snjqw - Add interactive rebase in place (rebase -i HEAD~n)
+
+**Type:** Work / Verification failure
+**Task:** git-canvas-snjqw - Add interactive rebase in place (rebase -i HEAD~n) - a plan dialog with pick/squash/fixup/drop and reordering, replayed onto the base commit
+**Iteration:** 1 of 3
+**Reasons:** new in-place conflict rule (reordering two marked commits) extends ADR 0006's "exactly when" rule without an ADR, README attributes it to ADR 0006
+**Iteration hint:** likely-fixable
+**Next:** re-dispatched worker
+
+---
+
 ## 2026-12-02 08:57 -- Task verified and completed: git-canvas-w3n8h - Fix overlapping branch, remote-tracking and HEAD labels after git gc - the labels of the HEAD commit end up stacked on top of each other next to the wrong commit
 
 **Type:** Work / Task completion
