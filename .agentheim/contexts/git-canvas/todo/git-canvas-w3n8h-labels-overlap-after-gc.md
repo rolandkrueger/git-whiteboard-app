@@ -46,8 +46,7 @@ offset of several labels on one commit is not recomputed.
 - [ ] Full verification build passes; smoke test per CLAUDE.md shows no new console errors.
 
 ## Notes
-- If reproducing by hand: clone `my-repo`, commit `m7` on `main` in the remote... the quickest route is
-  any state where the HEAD commit carries a local branch plus its `origin/` label and a lost commit exists
-  whose removal makes `realignCommits` touch the HEAD chain; build it, then save it as link for the
-  verifier.
+- Repro shape: the HEAD commit carries a local branch plus its `origin/` label, and a lost commit exists
+  whose removal makes `realignCommits` touch the HEAD chain. A Save-as-link URL of the builder's state
+  before the gc is the fastest repro; ask the builder for it if building the state by hand fails.
 - The canonical re-layout (git-canvas-k4v7d) will later replace the gc realignment; keep this fix narrow.
