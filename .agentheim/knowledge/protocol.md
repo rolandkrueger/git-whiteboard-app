@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 18:45 -- Task verified and completed: git-canvas-pr5cw - Add Undo and Redo for user actions - in-memory stacks of canvas snapshots restored on Undo/Redo
+
+**Type:** Work / Task completion
+**Task:** git-canvas-pr5cw - Add Undo and Redo for user actions - in-memory stacks of canvas snapshots restored on Undo/Redo
+**Summary:** add canvas-wide Undo and Redo via an in-memory snapshot history
+**Duration:** 8m40s
+**Verification:** PASS (iteration 1)
+**Files changed:** 11
+**Tests added:** 7
+**ADRs written:** none
+
+---
+
 ## 2026-12-02 18:37 -- Batch started: [git-canvas-pr5cw]
 
 **Type:** Work / Batch start

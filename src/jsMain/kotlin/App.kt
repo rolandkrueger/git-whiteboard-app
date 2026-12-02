@@ -3,6 +3,8 @@ import graph.AbstractBranch
 import graph.ActionLog
 import graph.CommitIdAllocator
 import graph.GitGraph
+import graph.PendingOperation
+import history.UndoHistory
 import graph.RemoteBranch
 import konvajs.Layer
 import konvajs.Line
@@ -16,6 +18,7 @@ import kotlinx.browser.document
 import kotlinx.browser.window
 import org.w3c.dom.HTMLButtonElement
 import org.w3c.dom.HTMLInputElement
+import org.w3c.dom.events.KeyboardEvent
 import org.w3c.dom.events.Event
 import org.w3c.dom.events.MouseEvent
 import org.w3c.dom.events.WheelEvent
@@ -35,6 +38,21 @@ import ui.UiControl.Companion.hideElements
 import ui.UiControl.Companion.isCheckboxChecked
 import ui.UiControl.Companion.setCheckbox
 import ui.UiControl.Companion.showElements
+
+/** Whole-canvas state for Undo/Redo (ADR 0010); the active repo is kept but does not count as a change. */
+private class CanvasState(
+    val snapshot: MultiRepoSnapshot,
+    val repoIds: List<Int>,
+    val pendings: List<PendingOperation?>,
+    val cleared: List<Boolean>,
+    val activeIndex: Int
+) {
+    fun sameCanvas(other: CanvasState): Boolean =
+        snapshot == other.snapshot && repoIds == other.repoIds && pendings == other.pendings && cleared == other.cleared
+}
+
+/** [label] names the user action that leads away from [state] (Undo) or back to it (Redo). */
+private class HistoryEntry(val state: CanvasState, val label: String)
 
 fun startApp() {
     // Reference Konva Core so its side effects (Konva.DD) are bundled before any Stage exists
@@ -159,6 +177,44 @@ fun startApp() {
     // Holds the currently active graph
     lateinit var activeGraph: GitGraph
 
+    // ---- Undo / Redo (ADR 0010): one canvas-wide history of whole-canvas states ----
+    val history = UndoHistory<HistoryEntry>()
+    var trackingDepth = 0
+
+    fun refreshUndoButtons() {
+        (document.getElementById("undoButton") as? HTMLButtonElement)?.disabled = !history.canUndo
+        (document.getElementById("redoButton") as? HTMLButtonElement)?.disabled = !history.canRedo
+    }
+
+    fun captureState(): CanvasState {
+        val snapshot = MultiRepoSnapshot(
+            version = 2,
+            nextCommitId = commitIdAllocator.peekLast() + 1,
+            repos = graphs.map { g ->
+                g.getSnapshot().copy(remoteRepoIndex = g.remoteRepoId?.let { id -> graphs.indexOfFirst { it.repoId == id }.takeIf { it >= 0 } })
+            }
+        )
+        return CanvasState(snapshot, graphs.map { it.repoId }, graphs.map { it.pending }, graphs.map { it.wasCleared },
+            graphs.indexOf(activeGraph).coerceAtLeast(0))
+    }
+
+    // Runs a user action and records an undo entry only if the canvas state actually changed (the outermost call wins).
+    fun <T> tracked(label: String, action: () -> T): T {
+        if (trackingDepth > 0) return action()
+        trackingDepth++
+        val before = captureState()
+        try {
+            return action()
+        } finally {
+            trackingDepth--
+            if (!before.sameCanvas(captureState())) {
+                history.push(HistoryEntry(before, label))
+                refreshUndoButtons()
+            }
+        }
+    }
+    GitGraph.undoableAction = { label, action -> tracked(label, action) }
+
     // A repo waiting on a conflict refuses every other graph operation (ADR 0006).
     fun refuseWhilePending(g: GitGraph, command: String): Boolean {
         if (g.pending == null) return false
@@ -168,8 +224,12 @@ fun startApp() {
     }
     GitGraph.onCheckoutRefused = { ConfirmationDialog.showMessageDialog("Cannot check out", it) }
     GitGraph.onPendingRefused = { ConfirmationDialog.showMessageDialog("Conflict pending", graph.RemoteOps.RESOLVE_FIRST) }
-    fun doWhenGuardedButtonClicked(buttonId: String, command: String, handler: () -> Unit) {
-        doWhenButtonClicked(buttonId) { if (!refuseWhilePending(activeGraph, command)) handler() }
+    fun doWhenGuardedButtonClicked(buttonId: String, command: String, undoable: Boolean = true, handler: () -> Unit) {
+        doWhenButtonClicked(buttonId) {
+            if (!refuseWhilePending(activeGraph, command)) {
+                if (undoable) tracked(command, handler) else handler()
+            }
+        }
     }
     // Forward reference: resolveRegionOverlaps is defined after refreshRemoteLinks, which schedules it.
     var resolveRegionOverlapsRef: () -> Unit = {}
@@ -384,13 +444,15 @@ fun startApp() {
         confirmBtn.onclick = {
             if (validateName()) {
                 val name = nameInput.value.trim()
-                val xOffset = graphs.last().xOffset + repoSeparation
-                val newGraph = createGraph(name, xOffset)
-                newGraph.initGraph()
-                graphs.add(newGraph)
-                ActionLog.ok(name, "add repo", "created with ${newGraph.logState().headCommit} on main")
-                updateAddRepoButtonState()
-                onNewGraph(newGraph)
+                tracked("add repo") {
+                    val xOffset = graphs.last().xOffset + repoSeparation
+                    val newGraph = createGraph(name, xOffset)
+                    newGraph.initGraph()
+                    graphs.add(newGraph)
+                    ActionLog.ok(name, "add repo", "created with ${newGraph.logState().headCommit} on main")
+                    updateAddRepoButtonState()
+                    onNewGraph(newGraph)
+                }
                 closeDialog()
             }
         }
@@ -475,6 +537,67 @@ fun startApp() {
         updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
     }
 
+    // Single synchronous "restore whole canvas" used by Undo/Redo and the share-URL restore (ADR 0010):
+    // destroys every current repo layer, rebuilds all repos from the state and re-activates the stored one.
+    fun restoreCanvas(state: CanvasState, exactIds: Boolean) {
+        val lostShown = graphs.associate { it.repoId to it.lostCommitsShown }
+        graphs.toList().forEach { it.destroy() }
+        graphs.clear()
+        if (exactIds) commitIdAllocator.reset(state.snapshot.nextCommitId) else commitIdAllocator.seed(state.snapshot.nextCommitId)
+        for ((index, repoSnapshot) in state.snapshot.repos.withIndex()) {
+            val g = createGraph(repoSnapshot.repoName, repoSnapshot.xOffset, repoSnapshot.yOffset)
+            g.repoId = state.repoIds[index]
+            g.restoreFromSnapshot(repoSnapshot)
+            g.wasCleared = state.cleared[index]
+            g.showLostCommits(lostShown[g.repoId] ?: false)
+            graphs.add(g)
+        }
+        for ((index, repoSnapshot) in state.snapshot.repos.withIndex()) {
+            graphs[index].remoteRepoId = repoSnapshot.remoteRepoIndex?.let { graphs.getOrNull(it)?.repoId }
+            state.pendings[index]?.let { graphs[index].restorePending(it) }
+        }
+        nextRepoId = maxOf(nextRepoId, (graphs.maxOfOrNull { it.repoId } ?: 0) + 1)
+        activeGraph = graphs[state.activeIndex.coerceIn(0, graphs.size - 1)]
+        activeGraph.isActive = true
+        updateActiveRepoLabel(activeGraph)
+        updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
+        updateTagSelects(activeGraph.getTags())
+        updateAddRepoButtonState()
+        refreshRemoteLinks()
+        updateRemoteTab(activeGraph)
+        updatePendingControls(activeGraph)
+    }
+
+    // Undo/Redo swap the whole canvas with the stored state; the current state moves to the opposite stack.
+    fun stepHistory(undo: Boolean) {
+        if (trackingDepth > 0) return
+        val top = (if (undo) history.peekUndo() else history.peekRedo()) ?: return
+        val current = HistoryEntry(captureState(), top.label)
+        val target = (if (undo) history.undo(current) else history.redo(current)) ?: return
+        restoreCanvas(target.state, exactIds = true)
+        refreshUndoButtons()
+        ActionLog.ok(null, if (undo) "undo" else "redo", top.label)
+    }
+
+    doWhenButtonClicked("undoButton") { stepHistory(undo = true) }
+    doWhenButtonClicked("redoButton") { stepHistory(undo = false) }
+
+    // Ctrl/Cmd+Z undo, Ctrl/Cmd+Shift+Z or Ctrl+Y redo; left alone while typing or while a dialog is open.
+    document.addEventListener("keydown", { evt ->
+        val event = evt as KeyboardEvent
+        if (!(event.ctrlKey || event.metaKey) || event.altKey) return@addEventListener
+        val tag = document.activeElement?.tagName?.uppercase()
+        if (tag == "INPUT" || tag == "TEXTAREA" || tag == "SELECT") return@addEventListener
+        if (document.querySelector(".modal.is-active") != null) return@addEventListener
+        val key = event.key.lowercase()
+        val undo = key == "z" && !event.shiftKey
+        val redo = (key == "z" && event.shiftKey) || (key == "y" && event.ctrlKey && !event.shiftKey)
+        if (undo || redo) {
+            event.preventDefault()
+            stepHistory(undo)
+        }
+    })
+
     document.getElementById("pushButton")?.addEventListener("click", {
         val remote = activeGraph.remoteRepoId?.let { rid -> graphs.find { it.repoId == rid } }
         val mode = when ((document.getElementById("pushModeSelect") as? org.w3c.dom.HTMLSelectElement)?.value) {
@@ -482,18 +605,18 @@ fun startApp() {
             "lease" -> graph.RemoteOps.PushMode.FORCE_WITH_LEASE
             else -> graph.RemoteOps.PushMode.NORMAL
         }
-        showRemoteResult(withRelayout(remote) { graph.RemoteOps.push(activeGraph, remote, mode) })
+        showRemoteResult(tracked("git push") { withRelayout(remote) { graph.RemoteOps.push(activeGraph, remote, mode) } })
     })
 
     document.getElementById("fetchButton")?.addEventListener("click", {
         val remote = activeGraph.remoteRepoId?.let { rid -> graphs.find { it.repoId == rid } }
-        showRemoteResult(withRelayout(activeGraph) { graph.RemoteOps.fetch(activeGraph, remote) })
+        showRemoteResult(tracked("git fetch") { withRelayout(activeGraph) { graph.RemoteOps.fetch(activeGraph, remote) } })
     })
 
     document.getElementById("pullButton")?.addEventListener("click", {
         val remote = activeGraph.remoteRepoId?.let { rid -> graphs.find { it.repoId == rid } }
         val rebase = (document.getElementById("pullRebaseCheckbox") as? org.w3c.dom.HTMLInputElement)?.checked == true
-        showRemoteResult(withRelayout(activeGraph) { graph.RemoteOps.pull(activeGraph, remote, rebase) })
+        showRemoteResult(tracked(if (rebase) "git pull --rebase" else "git pull") { withRelayout(activeGraph) { graph.RemoteOps.pull(activeGraph, remote, rebase) } })
     })
 
     // Populate graphs with default state (called when no URL state is present, or as fallback)
@@ -508,6 +631,7 @@ fun startApp() {
         updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
         updateTagSelects(activeGraph.getTags())
         updateAddRepoButtonState()
+        refreshUndoButtons()
     }
 
     // Restores graphs from an encoded URL fragment; falls back to default on error
@@ -520,33 +644,15 @@ fun startApp() {
                 setupDefaultGraph()
                 return@then
             }
-            // Restore however many repos are in the snapshot (1, 2, or 3).
-            // The initial graph layer is reused for the first repo to avoid an orphan layer.
-            graphs.clear()
-            commitIdAllocator.seed(snapshot.nextCommitId)
-            for ((index, repoSnapshot) in snapshot.repos.withIndex()) {
-                val graph = if (index == 0) {
-                    // Reuse the pre-created layer for the first repo
-                    GitGraph(initialLayer, commitIdAllocator, repoName = repoSnapshot.repoName,
-                        config = GitGraphConfiguration(xOffset = repoSnapshot.xOffset, yOffset = repoSnapshot.yOffset))
-                } else {
-                    createGraph(repoSnapshot.repoName, xOffset = repoSnapshot.xOffset, yOffset = repoSnapshot.yOffset)
-                }
-                graph.repoId = index
-                graph.restoreFromSnapshot(repoSnapshot)
-                graphs.add(graph)
-            }
-            for ((index, repoSnapshot) in snapshot.repos.withIndex()) {
-                graphs[index].remoteRepoId = repoSnapshot.remoteRepoIndex?.let { graphs.getOrNull(it)?.repoId }
-            }
-            nextRepoId = graphs.size
-            activeGraph = graphs.first()
-            activeGraph.isActive = true
-            updateActiveRepoLabel(activeGraph)
-            updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
-            updateTagSelects(activeGraph.getTags())
-            updateAddRepoButtonState()
-            refreshRemoteLinks()
+            // Restore however many repos are in the snapshot (1, 2, or 3); the placeholder initial graph is dropped.
+            // The share link seeds the commit ID allocator ("at least"); history starts empty (ADR 0010).
+            initialGraph.destroy()
+            restoreCanvas(
+                CanvasState(snapshot, snapshot.repos.indices.toList(), snapshot.repos.map { null }, snapshot.repos.map { false }, 0),
+                exactIds = false
+            )
+            history.clear()
+            refreshUndoButtons()
             resolveRegionOverlaps()
             ActionLog.ok(null, "restore from share URL", "${graphs.size} repo${if (graphs.size == 1) "" else "s"}")
         }, { _: dynamic ->
@@ -683,11 +789,13 @@ fun startApp() {
                 errorLabel.classList.remove("hidden")
             }
             else -> {
-                val oldName = activeGraph.repoName
-                activeGraph.renameRepository(name)
-                if (oldName != name) ActionLog.ok(oldName, "rename repo", name)
-                refreshRemoteLinks()
-                updateActiveRepoLabel(activeGraph)
+                tracked("rename repo") {
+                    val oldName = activeGraph.repoName
+                    activeGraph.renameRepository(name)
+                    if (oldName != name) ActionLog.ok(oldName, "rename repo", name)
+                    refreshRemoteLinks()
+                    updateActiveRepoLabel(activeGraph)
+                }
             }
         }
     }
@@ -726,7 +834,7 @@ fun startApp() {
         canonicalRelayout(activeGraph)
     }
 
-    doWhenGuardedButtonClicked("tidyLayoutButton", "tidy layout") {
+    doWhenGuardedButtonClicked("tidyLayoutButton", "tidy layout", undoable = false) {
         val g = activeGraph
         canonicalRelayout(g)
         ActionLog.ok(g.repoName, "tidy layout", "positions recomputed from the commit graph")
@@ -737,9 +845,11 @@ fun startApp() {
             "Are you sure?",
             "Do you really want to reset the active repo graph and start over?"
         ) {
-            ActionLog.record(activeGraph, "clear graph") { activeGraph.clearGraph() }
-            updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
-            updateTagSelects(activeGraph.getTags())
+            tracked("clear graph") {
+                ActionLog.record(activeGraph, "clear graph") { activeGraph.clearGraph() }
+                updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
+                updateTagSelects(activeGraph.getTags())
+            }
         }
     }
 
@@ -896,13 +1006,15 @@ fun startApp() {
 
     doWhenButtonClicked("pendingContinueButton") {
         val kind = activeGraph.pending?.kind
-        ActionLog.record(activeGraph, "git ${kind?.name?.lowercase() ?: "merge"} --continue") { activeGraph.continuePending() }
+        val command = "git ${kind?.name?.lowercase() ?: "merge"} --continue"
+        tracked(command) { ActionLog.record(activeGraph, command) { activeGraph.continuePending() } }
         updatePendingControls(activeGraph)
     }
 
     doWhenButtonClicked("pendingAbortButton") {
         val kind = activeGraph.pending?.kind
-        ActionLog.record(activeGraph, "git ${kind?.name?.lowercase() ?: "merge"} --abort", { "pending operation dropped" }) { activeGraph.abortPending() }
+        val command = "git ${kind?.name?.lowercase() ?: "merge"} --abort"
+        tracked(command) { ActionLog.record(activeGraph, command, { "pending operation dropped" }) { activeGraph.abortPending() } }
         updatePendingControls(activeGraph)
     }
 
@@ -923,7 +1035,10 @@ fun startApp() {
         } else {
             ui.RebasePlanDialog.show(n, g.interactiveRebaseRange(n).map { it.id }) { plan ->
                 val command = "git rebase -i HEAD~$n (${plan.joinToString(", ") { "${it.action.label} ${it.commitId}" }})"
-                if (!ActionLog.recordOrRefuse(g, command, "already up to date, nothing to rebase") { g.interactiveRebase(plan) }) {
+                val done = tracked("git rebase -i HEAD~$n") {
+                    ActionLog.recordOrRefuse(g, command, "already up to date, nothing to rebase") { g.interactiveRebase(plan) }
+                }
+                if (!done) {
                     ConfirmationDialog.showMessageDialog("Already up-to-date.", "The plan does not change the history.")
                 }
                 updatePendingControls(g)

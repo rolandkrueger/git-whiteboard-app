@@ -1,11 +1,11 @@
 ---
 id: git-canvas-pr5cw
 title: Add Undo and Redo for user actions - in-memory stacks of canvas snapshots restored on Undo/Redo
-status: doing
+status: done
 type: feature
 context: git-canvas
 created: 2026-12-02
-completed:
+completed: 2026-12-02
 depends_on: []
 blocks: []
 tags: [undo, redo, snapshot]
@@ -33,42 +33,42 @@ Add **Undo** and **Redo** for user actions, per ADR 0010:
   Ctrl+Z / Cmd+Z (Undo) and Ctrl+Shift+Z / Cmd+Shift+Z / Ctrl+Y (Redo).
 
 ## Acceptance criteria
-- [ ] ADR 0010 is summarized in the git-canvas README (ubiquitous language entry **Undo / Redo** and the
+- [x] ADR 0010 is summarized in the git-canvas README (ubiquitous language entry **Undo / Redo** and the
       key commands) with a pointer to ADR 0010.
-- [ ] The history logic (push, undo, redo, redo cleared by a new push, capacity 50 dropping the oldest,
+- [x] The history logic (push, undo, redo, redo cleared by a new push, capacity 50 dropping the oldest,
       clear) is a pure class independent of Konva and DOM, covered by unit tests in `src/commonTest`
       that run with `sh gradlew jvmTest`.
-- [ ] Builder example: on the initial canvas, add commit `m2` in `my-repo`; Undo -> the canvas shows
+- [x] Builder example: on the initial canvas, add commit `m2` in `my-repo`; Undo -> the canvas shows
       only `m1` with `main` and `HEAD`; Redo -> `m2` is back with `main` and `HEAD` on it.
-- [ ] Commit IDs: after adding `m2`, Undo, then adding a commit again, the new commit is `m2` (exact
+- [x] Commit IDs: after adding `m2`, Undo, then adding a commit again, the new commit is `m2` (exact
       allocator reset, ADR 0010 Decision 5). The share-URL restore still uses the "at least" seeding.
-- [ ] One timeline: with `my-repo` and a clone, a commit in the clone followed by a push to `my-repo`
+- [x] One timeline: with `my-repo` and a clone, a commit in the clone followed by a push to `my-repo`
       is undone in two steps: the first Undo removes the pushed commit from `my-repo` and resets the
       clone's `origin/<branch>` label, the second Undo removes the commit from the clone.
-- [ ] Undo/Redo make the repo active that was active in the restored entry; the control panel's
+- [x] Undo/Redo make the repo active that was active in the restored entry; the control panel's
       active-repo label, branch and tag selects match it.
-- [ ] Repo management is undoable: Undo of add repository and of clone removes the new region; Undo of
+- [x] Repo management is undoable: Undo of add repository and of clone removes the new region; Undo of
       rename restores the old name; Undo of `Clear graph` restores the cleared commits.
-- [ ] Pending conflicts: Undo while a merge or rebase is pending returns to the state before the merge
+- [x] Pending conflicts: Undo while a merge or rebase is pending returns to the state before the merge
       or rebase (no badge, no rings, Continue/Abort hidden); Undo of Continue or Abort brings the
       pending state back (badge, rings, Continue/Abort shown) and Continue/Abort then work as before.
-- [ ] A refused or no-op action (e.g. merge "already up to date", an action refused while pending,
+- [x] A refused or no-op action (e.g. merge "already up to date", an action refused while pending,
       a rename to the same name) creates no undo entry and does not clear the redo stack.
-- [ ] Any new undoable action after an Undo clears the redo stack (Redo button disabled).
-- [ ] Pan/zoom, switching the active repo, tab switches, showing/hiding lost commits and `Tidy layout`
+- [x] Any new undoable action after an Undo clears the redo stack (Redo button disabled).
+- [x] Pan/zoom, switching the active repo, tab switches, showing/hiding lost commits and `Tidy layout`
       create no undo entries; Undo/Redo keep the current pan/zoom and lost-commits visibility.
-- [ ] The Undo button is disabled when the undo stack is empty, the Redo button when the redo stack is
+- [x] The Undo button is disabled when the undo stack is empty, the Redo button when the redo stack is
       empty; both are disabled on startup and after a share-URL restore (both stacks cleared).
-- [ ] The keyboard shortcuts work on macOS (Cmd) and other platforms (Ctrl), and do nothing while the
+- [x] The keyboard shortcuts work on macOS (Cmd) and other platforms (Ctrl), and do nothing while the
       focus is in a text input, select or an open dialog (native text undo stays intact).
-- [ ] Action log: Undo and Redo each write one line, e.g. `undo -> <restored action>` /
+- [x] Action log: Undo and Redo each write one line, e.g. `undo -> <restored action>` /
       `redo -> <restored action>`; the restore itself writes no further lines.
-- [ ] The multi-repo restore is a single synchronous "restore whole canvas" function used by both
+- [x] The multi-repo restore is a single synchronous "restore whole canvas" function used by both
       Undo/Redo and the share-URL restore; after an Undo there are no orphan Konva layers (the stage
       holds the connector layer plus one layer per repo).
-- [ ] The manual (`src/docs/asciidoc/manual.adoc`) describes Undo/Redo, its shortcuts and what is not
+- [x] The manual (`src/docs/asciidoc/manual.adoc`) describes Undo/Redo, its shortcuts and what is not
       undoable.
-- [ ] Full verification build passes and the CLAUDE.md smoke test passes, with no new console errors.
+- [x] Full verification build passes and the CLAUDE.md smoke test passes, with no new console errors.
 
 ## Notes
 Refined on 2026-12-02 with the builder: one canvas-wide history, repo management undoable, `Tidy layout`
@@ -91,3 +91,8 @@ Implementation pointers (from the pre-refinement analysis):
   "after" state of an action is taken in a way that a deferred re-layout does not create a second entry.
 - Known trade-off (ADR 0010 Decision 7): a `Tidy layout` done after an action is reverted together
   with that action's Undo.
+
+## Outcome
+Undo/Redo per ADR 0010. Pure `history/UndoHistory.kt` (commonMain, 7 unit tests in `src/commonTest/kotlin/history/UndoHistoryTest.kt`, run by `sh gradlew jvmTest`). In `App.kt`: `CanvasState`, `captureState`, central `tracked(label)` hook (guarded buttons, push/fetch/pull, add repo, rename, clear, Continue/Abort, interactive rebase dialog, canvas double-click via `GitGraph.undoableAction`), single `restoreCanvas` shared with the share-URL restore, `stepHistory`, keyboard shortcuts. `CommitIdAllocator.reset` (exact), `PendingOperation` became a data class (state equality), Undo/Redo buttons in `index.html`, manual section and README entry added.
+
+Exercised in headless Chrome (dev server on port 9191, stopped afterwards), observed via the console action log, button states, `#pendingControls` and the Konva canvas count: add commit/Undo/Redo, exact ID reuse (`m2` again after Undo), keyboard Ctrl+Z / Meta+Shift+Z / Ctrl+Y / Meta+Z, shortcuts ignored in a text input, clone + commit + push undone in two steps (push first), undo/redo of clone, add repo, rename, clear graph, active repo restored with the entry, no entry for a same-name rename and for tidy layout, pending conflict (undo of the merge, redo, undo of Abort brings the pending controls back, further action refused while pending), share-URL restore (buttons disabled, history empty, no orphan layers: 1 connector + one per repo). Not visually inspected: the drawn canvas pixels (graph content was judged from the action log, not screenshots); Cmd vs Ctrl was tested via synthetic modifier flags, not on real macOS key input.

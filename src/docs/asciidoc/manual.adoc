@@ -172,6 +172,16 @@ The lease is checked only against the `origin/<name>` label, like in Git. If you
 
 If the `rebase` checkbox is selected, `Pull` rebases the checked-out branch onto its upstream instead of merging, so no merge commit is created (message `Rebased`, or `Fast-forward` if the branch had no own commits). The rebased commits get the usual asterisk suffix. If the branch and `origin/<name>` both contain a marked commit since their merge base, the pull stops after the fetch with `REBASING n/m - CONFLICT` exactly like a rebase (see <<Rebase>>); use `Continue` or `Abort`.
 
+== Undo and Redo [[undo-redo]]
+
+Made a mistake, for example a command on the wrong repository? Click `Undo` on the `General` tab (or press `Ctrl+Z` / `Cmd+Z`) to take back the last action. `Redo` (`Ctrl+Shift+Z` / `Cmd+Shift+Z` / `Ctrl+Y`) brings it back. The shortcuts are ignored while you type in a text field or select, or while a dialog is open.
+
+There is one history for the whole canvas, not one per repository: undoing a push removes the pushed commit from the remote repository and resets the `origin/<branch>` label of the pushing repository, and a second `Undo` then takes back the commit made before it. Undo and Redo also activate the repository that was active at that point. The last 50 actions are remembered; `Redo` is available until you do something new.
+
+You can undo all Git commands (including `Continue` and `Abort` of a pending conflict, push, fetch and pull), `Run garbage collection`, `Clear graph`, `Add Repository`, `Clone` and renaming a repository. Actions that change nothing, such as an "already up to date" merge, or that are refused are not recorded.
+
+Not undoable: panning and zooming, switching the active repository, changing tabs, showing or hiding lost commits and `Tidy layout`. These are kept as they are when you undo or redo. Commit IDs are handed out again after an `Undo`: undo the commit `m4` and the next commit is `m4` again. Restoring a canvas from a shared link starts with an empty history.
+
 == The Console Action Log
 
 Every action that changes a repository writes exactly one line to the browser console, so you can retrace what happened during a training session or demo. Open the console with `F12` (or `Ctrl+Shift+J`, on macOS `Cmd+Option+J`) and select the `Console` tab.

@@ -16,6 +16,11 @@ class CommitIdAllocator(private var last: Int = 0) {
         last = maxOf(last, nextValue - 1)
     }
 
+    /** Sets the allocator so that the next number is exactly [nextValue] (Undo/Redo, ADR 0010); unlike [seed] it may lower the value. */
+    fun reset(nextValue: Int) {
+        last = nextValue - 1
+    }
+
     companion object {
         /** Highest number found in any digit run of the given commit IDs (0 if none). */
         fun maxNumericSuffix(ids: Iterable<String>): Int =

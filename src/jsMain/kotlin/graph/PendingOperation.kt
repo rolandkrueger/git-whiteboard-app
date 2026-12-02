@@ -6,7 +6,7 @@ enum class PendingKind { MERGE, REBASE }
  * An operation stopped on a conflict until Continue or Abort (ADR 0006); a repo holds at most one.
  * Refers to commits by id so it survives a graph rebuild (snapshot/restore).
  */
-class PendingOperation(
+data class PendingOperation(
     val kind: PendingKind,
     /** Region header badge text, e.g. `MERGING - CONFLICT`. */
     val badge: String,

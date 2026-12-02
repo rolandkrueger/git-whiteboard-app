@@ -99,7 +99,7 @@ class GitGraph(
             GitGraph.onPendingRefused?.invoke()
             ActionLog.refused(repoName, "git checkout $target", RemoteOps.RESOLVE_FIRST)
         } else {
-            checkoutLogged(target, showLostCommits)
+            undoableAction("git checkout $target") { checkoutLogged(target, showLostCommits) }
         }
     }
 
@@ -964,6 +964,9 @@ class GitGraph(
 
         /** Called with a message when a checkout is refused (e.g. DWIM branch name clash). */
         var onCheckoutRefused: ((String) -> Unit)? = null
+
+        /** Wraps a user action that starts inside the graph (canvas double-click) so the app can record it for Undo (ADR 0010). */
+        var undoableAction: (String, () -> Unit) -> Unit = { _, action -> action() }
     }
 
     fun rebase(targetBranchName: String): Boolean {
