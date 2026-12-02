@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-02 08:15 -- Modeling / Captured: git-canvas-bswsh - Stop the Konva "destroyed shape" console warning
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** Konva warns that a destroyed shape is drawn on a hit canvas (Shape.drawHit, missing colorKey); find the destroy() call site whose shape stays in or returns to a layer and fix it. Builder repro state URL included; pre-existing per the r8kx4 baseline check.
+
+---
+
 ## 2026-12-02 08:00 -- Modeling / Captured: git-canvas-td4wa - Update the git-canvas README "Pending operation" entry for squash merge and "Save as link"
 
 **Type:** Modeling / Capture
