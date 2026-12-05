@@ -5,3 +5,6 @@
 /build/classes/kotlin/jvm/main/
 /build/js/packages/vollstapel/kotlin/
 /.idea/
+
+# Agentheim runtime (dashboard state)
+/.agentheim/.dashboard/
