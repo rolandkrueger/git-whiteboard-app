@@ -30,6 +30,6 @@ For BC-scoped artifacts, see each BC's `INDEX.md`.
 
 - Vision: `vision.md`
 - Context map: `context-map.md`
-- Protocol (chronological log): `knowledge/protocol.md` — newest entries on top
+- Protocol (chronological log): `../board/protocol.md` — newest entries on top
 - All ADRs: `knowledge/decisions/`
 - All research: `knowledge/research/`
