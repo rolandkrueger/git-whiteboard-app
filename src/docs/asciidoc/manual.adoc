@@ -16,6 +16,18 @@ The Git graph shown in the main area of the app can be moved and zoomed. To move
 
 When you want to start from scratch with a new Git graph, you can discard your current graph and get a new one by clicking `Clear graph` on the `General` tab.
 
+=== Tidy Layout [[tidy-layout]]
+
+While you build a graph step by step, commits appear where you expect them, but after many operations gaps and shifted chains can remain. Click `Tidy layout` on the `General` tab to recompute the positions of all commits of the active repository from its commit graph. The result depends only on the graph, not on the order in which you created the commits:
+
+* Every commit gets its own row, with parents below their children. Rows follow the commit ids, which come from one counter shared by all repositories, so the order stays close to the order of creation.
+* `main` (or `master` if there is no `main`) gets the first lane. The other branches follow, ordered by where they fork off; a local branch and its `origin/` counterpart share one lane.
+* Chains that are reachable only from tags, a detached `HEAD` or the second parent of a merge come next, and lost commits get the last lanes.
+
+Because of this, two repositories that hold the same commits look the same after a tidy-up. `Tidy layout` is refused with `Resolve the conflict first: Continue or Abort` while a merge or rebase is pending, and it cannot be undone (see <<undo-redo>>).
+
+The same layout is applied automatically after `Run garbage collection`, after `Clone` (in the new clone), and after a successful push, fetch or pull in the repository whose commits changed: the remote repository after a push, the local repository after a fetch or pull. If such an operation changes only labels (for example a branch moves to a commit that is already there) or is refused, nothing is rearranged. All other operations, such as adding commits, branching, merging or rebasing, keep the incremental layout. Opening a saved link keeps the saved positions and does not tidy up.
+
 == Working With Repositories
 
 The app starts with one repository named `my-repo`. The active repository is shown in the control panel and highlighted on the canvas. Commands from the control panel always apply to the active repository.

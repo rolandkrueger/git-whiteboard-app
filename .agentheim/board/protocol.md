@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-07 15:44 -- Task verified and completed: git-canvas-emdke - Document "Tidy layout" and the automatic canonical re-layout (after gc, clone, push, fetch, pull) in the user manual
+
+**Type:** Work / Task completion
+**Task:** git-canvas-emdke - Document "Tidy layout" and the automatic canonical re-layout (after gc, clone, push, fetch, pull) in the user manual
+**Summary:** document Tidy layout and the automatic canonical re-layout in the user manual
+**Duration:** 4m
+**Verification:** PASS (iteration 1)
+**Files changed:** 1
+**Tests added:** 0
+**ADRs written:** none
+
+---
+
 ## 2026-12-07 15:41 -- Batch started: [git-canvas-emdke]
 
 **Type:** Work / Batch start

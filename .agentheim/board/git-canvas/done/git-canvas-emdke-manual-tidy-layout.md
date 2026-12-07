@@ -1,11 +1,11 @@
 ---
 id: git-canvas-emdke
 title: Document "Tidy layout" and the automatic canonical re-layout (after gc, clone, push, fetch, pull) in the user manual
-status: doing
+status: done
 type: chore
 context: git-canvas
 created: 2026-12-07
-completed:
+completed: 2026-12-07
 depends_on: []
 blocks: []
 tags: [docs, manual, layout]
@@ -39,7 +39,12 @@ Source of truth for the behavior: ADR 0009, git-canvas README "Canonical layout"
 git-canvas-k4v7d. Docs only, no code changes.
 
 ## Acceptance criteria
-- [ ] `manual.adoc` describes the `Tidy layout` button: where it is, what it does (lane/row order as above), that it is refused while a conflict is pending and that it is not undoable.
-- [ ] `manual.adoc` states that the layout is recomputed automatically after `Run garbage collection`, clone, push (remote repository), fetch and pull (local repository), and that saved links keep their positions.
-- [ ] The described behavior matches ADR 0009 and `graph/CanonicalLayout.kt` (no invented rules).
-- [ ] `sh gradlew asciidoctor --warning-mode all` succeeds without new warnings; cross-references resolve.
+- [x] `manual.adoc` describes the `Tidy layout` button: where it is, what it does (lane/row order as above), that it is refused while a conflict is pending and that it is not undoable.
+- [x] `manual.adoc` states that the layout is recomputed automatically after `Run garbage collection`, clone, push (remote repository), fetch and pull (local repository), and that saved links keep their positions.
+- [x] The described behavior matches ADR 0009 and `graph/CanonicalLayout.kt` (no invented rules).
+- [x] `sh gradlew asciidoctor --warning-mode all` succeeds without new warnings; cross-references resolve.
+
+## Outcome
+Added subsection "Tidy Layout" (anchor tidy-layout) to manual.adoc under "Working With the Git Graph": button, row/lane rules, refused while pending, not undoable, and automatic re-layout triggers (gc, clone, push->remote, fetch/pull->local, only when commits changed; saved links keep positions). Asciidoctor build succeeded.
+
+Verification: PASS (iteration 1) - every claim checked against ADR 0009, CanonicalLayout.kt and App.kt.
