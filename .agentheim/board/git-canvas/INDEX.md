@@ -24,7 +24,7 @@ research touching this BC, and concept synthesis pages.
 <!-- doing-list:start -->
 <!-- doing-list:end -->
 
-### Done (most recent 30; older entries archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
+### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
 - **git-canvas-emdke** — Document "Tidy layout" and the automatic canonical re-layout (after gc, clone, push, fetch, pull) in the user manual (chore) — `done/git-canvas-emdke-manual-tidy-layout.md`
 - **git-canvas-pr5cw** — Add Undo and Redo for user actions - in-memory stacks of canvas snapshots restored on Undo/Redo (feature) — `done/git-canvas-pr5cw-undo.md`
