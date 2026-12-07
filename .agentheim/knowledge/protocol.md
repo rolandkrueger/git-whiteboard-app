@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-07 09:15 -- Modeling / Captured: git-canvas-emdke - Document Tidy layout and automatic re-layout in the manual
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** A manual coverage check found the `Tidy layout` button and the automatic canonical re-layout after gc, clone, push, fetch and pull undocumented; add a manual section based on ADR 0009.
+
+---
+
 ## 2026-12-07 09:00 -- Modeling / Vision decision: no bundled scenario library
 
 **Type:** Modeling / Decision
