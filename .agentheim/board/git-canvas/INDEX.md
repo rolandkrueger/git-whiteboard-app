@@ -11,13 +11,14 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 0
-- **Todo:** 0
+- **Todo:** 1
 - **Doing:** 0
 - **Done:** 44
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
+- **git-canvas-k5h41** — Fix the manual's Clone section - a clone gets the canonical layout, not the same layout as its source (chore) — `todo/git-canvas-k5h41-manual-clone-layout-wording.md`
 <!-- todo-list:end -->
 
 ### Doing

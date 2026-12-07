@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-07 15:55 -- Modeling / Captured: git-canvas-k5h41 - Manual Clone section: canonical layout instead of "same layout"
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** The manual's Clone section still claims a clone has the same layout as its source; since ADR 0009 a clone gets the canonical layout. Reword it (ids and colors kept) and cross-reference the Tidy Layout subsection.
+
+---
+
 ## 2026-12-07 15:50 -- Work session ended
 
 **Type:** Work / Session end
