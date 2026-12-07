@@ -5,6 +5,13 @@ Newest entries on top.
 
 ---
 
+## 2026-12-07 09:00 -- Modeling / Vision decision: no bundled scenario library
+
+**Type:** Modeling / Decision
+**Summary:** Resolved the open vision question on scenario sources: scenarios stay purely user-generated and shared via URL ("Save as link"); a bundled preset library is out of scope and recorded as a non-goal in vision.md.
+
+---
+
 ## 2026-12-02 18:46 -- Work session ended
 
 **Type:** Work / Session end

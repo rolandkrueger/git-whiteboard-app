@@ -25,6 +25,7 @@ For remote operations (push, pull, clone, conflict resolution), the problem is e
 - No multi-user collaboration — one trainer, one session
 - No realistic commit IDs — simplified IDs (m1, f2, …) are intentional
 - No production Git operations — the tool is a teaching aid, not a Git client
+- No bundled scenario library — scenarios are purely user-generated and shared via URL ("Save as link")
 
 ## Ubiquitous language (seed)
 - **Graph** — a visual representation of one Git repository's commit history
@@ -42,6 +43,7 @@ For remote operations (push, pull, clone, conflict resolution), the problem is e
 - Repos displayable simultaneously: up to 3 (e.g. 1 remote + 2 local clones)
 - Multi-repo layout: single shared infinite canvas with labelled regions (ADR-0001)
 - Scenario URL format: JSON + gzip + base64url in the URL fragment (ADR-0002)
+- Scenario source: purely user-generated via URL; no preset library bundled with the app (decided 2026-12-07)
 
 ## Open questions
-- Should scenarios be bundled with the app (preset library) or purely user-generated via URL?
+- ~~Should scenarios be bundled with the app (preset library) or purely user-generated via URL?~~ Resolved 2026-12-07: purely user-generated via URL, see Non-goals.
