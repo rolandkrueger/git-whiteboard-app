@@ -5,6 +5,22 @@ Newest entries on top.
 
 ---
 
+## 2026-12-07 15:56 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** 5m (batch start 15:51 to session end)
+**Completed:** 1 (first-try PASS: 1, re-dispatched: 0, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Dispatches:** git-canvas-k5h41: 1
+**Commits:** 3 (1 batch start, 1 task commit, 1 session end)
+**Vision-conformance:** none — batch aligns with vision
+**Batch mix:** 0% product-facing / 100% harness / 0% bookkeeping (1 task)
+**Carry-over:** none — working tree clean
+
+---
+
 ## 2026-12-07 15:52 -- Task verified and completed: git-canvas-k5h41 - Fix the manual's Clone section - a clone gets the canonical layout, not the same layout as its source
 
 **Type:** Work / Task completion
