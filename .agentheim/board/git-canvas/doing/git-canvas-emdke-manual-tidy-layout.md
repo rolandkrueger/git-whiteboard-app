@@ -1,7 +1,7 @@
 ---
 id: git-canvas-emdke
 title: Document "Tidy layout" and the automatic canonical re-layout (after gc, clone, push, fetch, pull) in the user manual
-status: todo
+status: doing
 type: chore
 context: git-canvas
 created: 2026-12-07

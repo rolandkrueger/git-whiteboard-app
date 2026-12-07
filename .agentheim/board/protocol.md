@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-07 15:41 -- Batch started: [git-canvas-emdke]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-emdke - Document "Tidy layout" and the automatic canonical re-layout (after gc, clone, push, fetch, pull) in the user manual
+**Parallel:** no (1 worker)
+
+---
+
 ## 2026-12-07 09:15 -- Modeling / Captured: git-canvas-emdke - Document Tidy layout and automatic re-layout in the manual
 
 **Type:** Modeling / Capture
