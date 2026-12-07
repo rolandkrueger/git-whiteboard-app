@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-07 15:52 -- Task verified and completed: git-canvas-k5h41 - Fix the manual's Clone section - a clone gets the canonical layout, not the same layout as its source
+
+**Type:** Work / Task completion
+**Task:** git-canvas-k5h41 - Fix the manual's Clone section - a clone gets the canonical layout, not the same layout as its source
+**Summary:** manual Clone section: clone keeps ids and colors and gets the canonical layout
+**Duration:** 3m
+**Verification:** PASS (iteration 1)
+**Files changed:** 1
+**Tests added:** 0
+**ADRs written:** none
+
+---
+
 ## 2026-12-07 15:51 -- Batch started: [git-canvas-k5h41]
 
 **Type:** Work / Batch start
