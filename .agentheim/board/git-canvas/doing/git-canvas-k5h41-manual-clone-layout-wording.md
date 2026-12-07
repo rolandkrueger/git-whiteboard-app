@@ -1,7 +1,7 @@
 ---
 id: git-canvas-k5h41
 title: Fix the manual's Clone section - a clone gets the canonical layout, not the same layout as its source
-status: todo
+status: doing
 type: chore
 context: git-canvas
 created: 2026-12-07

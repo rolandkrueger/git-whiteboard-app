@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-07 15:51 -- Batch started: [git-canvas-k5h41]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-k5h41 - Fix the manual's Clone section - a clone gets the canonical layout, not the same layout as its source
+**Parallel:** no (1 worker)
+
+---
+
 ## 2026-12-07 15:55 -- Modeling / Captured: git-canvas-k5h41 - Manual Clone section: canonical layout instead of "same layout"
 
 **Type:** Modeling / Capture
