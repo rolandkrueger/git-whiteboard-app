@@ -1,7 +1,7 @@
 ---
 id: git-canvas-b5p4g
 title: Record a HEAD reflog per repo and show it as a list in the control panel, so trainers can show where HEAD pointed over time
-status: todo
+status: doing
 type: feature
 context: git-canvas
 created: 2026-12-08

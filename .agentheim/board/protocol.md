@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-08 17:12 -- Batch started: [git-canvas-b5p4g]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-b5p4g - Record a HEAD reflog per repo and show it as a list in the control panel, so trainers can show where HEAD pointed over time
+**Parallel:** no (1 worker — git-canvas-eakvx and git-canvas-hbw7k depend on git-canvas-b5p4g and follow in the next wave)
+
+---
+
 ## 2026-12-08 17:11 -- Modeling / Captured: git-canvas-b5p4g, git-canvas-eakvx, git-canvas-hbw7k - HEAD reflog with recovery and gc protection
 
 **Type:** Modeling / Capture
