@@ -9,8 +9,8 @@ plugins {
     id("org.asciidoctor.jvm.convert") version "4.0.5"
 }
 
-group = "de.oio"
-version = "1.0"
+group = "info.rolandkrueger"
+version = "2.0"
 
 repositories {
     mavenCentral()
