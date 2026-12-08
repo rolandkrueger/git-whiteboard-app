@@ -35,5 +35,9 @@ data class PendingOperation(
     /** Interactive REBASE: original ids per resulting commit (plan order); each group is replayed as one commit. */
     val rebaseGroups: List<List<String>> = emptyList(),
     /** Interactive REBASE: original ids of HEAD~n..HEAD, oldest first (for reorder detection and the squash range). */
-    val rebaseOrder: List<String> = emptyList()
+    val rebaseOrder: List<String> = emptyList(),
+    /** Reflog wording of the command that stopped: `merge`/`pull` (MERGE), `rebase`/`rebase -i`/`pull --rebase` (REBASE). */
+    val reflogPrefix: String = "merge",
+    /** MERGE: name of the branch merged in, for the reflog message of Continue. */
+    val mergeSourceName: String? = null
 )

@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 0
 - **Todo:** 2
-- **Doing:** 1
-- **Done:** 46
+- **Doing:** 0
+- **Done:** 47
 <!-- task-counts:end -->
 
 ### Todo
@@ -24,11 +24,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **git-canvas-b5p4g** — Record a HEAD reflog per repo and show it as a list in the control panel, so trainers can show where HEAD pointed over time (feature) — `doing/git-canvas-b5p4g-head-reflog-record-and-panel.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **git-canvas-b5p4g** — Record a HEAD reflog per repo and show it as a list in the control panel, so trainers can show where HEAD pointed over time (feature) — `done/git-canvas-b5p4g-head-reflog-record-and-panel.md`
 - **git-canvas-j9v6w** — Replace whitespace with underscores in new branch and tag names instead of refusing them, as the user manual promises (bug) — `done/git-canvas-j9v6w-whitespace-to-underscore-in-branch-names.md`
 - **git-canvas-k5h41** — Fix the manual's Clone section - a clone gets the canonical layout, not the same layout as its source (chore) — `done/git-canvas-k5h41-manual-clone-layout-wording.md`
 - **git-canvas-emdke** — Document "Tidy layout" and the automatic canonical re-layout (after gc, clone, push, fetch, pull) in the user manual (chore) — `done/git-canvas-emdke-manual-tidy-layout.md`

@@ -1,5 +1,7 @@
 package scenario
 
+import reflog.ReflogEntry
+
 /**
  * Top-level snapshot of the full multi-repo canvas state. Version field allows detecting
  * schema changes in stored URLs (breaking on schema change as per ADR-0002).
@@ -24,6 +26,8 @@ data class RepoSnapshot(
     val head: HeadSnapshot,
     /** Remote-tracking labels (ADR 0005); empty for older snapshots. */
     val remoteBranches: List<RemoteBranchSnapshot> = emptyList(),
+    /** HEAD reflog, newest first (ADR 0011); empty for older snapshots. */
+    val reflog: List<ReflogEntry> = emptyList(),
     /** Index in MultiRepoSnapshot.repos of this repo's "origin" remote; null when none (ADR 0005). */
     val remoteRepoIndex: Int? = null
 )

@@ -1,6 +1,7 @@
 ## ADRs scoped to this BC
 
 <!-- adr-local:start -->
+- **0011** — HEAD reflog per repo, stored as an optional field of the repo snapshot (carried by Undo/Redo and share URLs; not written for push into a remote) — `knowledge/decisions/0011-head-reflog-model-and-snapshot-field.md`
 - **0010** — Undo and Redo via an in-memory history of whole-canvas snapshots (one timeline for all repos, exact commit ID reset); amends ADR 0004 — `knowledge/decisions/0010-undo-redo-via-canvas-snapshot-history.md`
 - **0009** — Canonical commit layout computed from the commit graph (unique row per commit in topological order, lanes main-first by fork row); amends ADR 0001 — `knowledge/decisions/0009-canonical-commit-layout.md`
 - **0008** — Interactive rebase conflicts when two marked commits are reordered (stop at the later one in plan order); amends ADR 0006 — `knowledge/decisions/0008-interactive-rebase-conflict-on-reordered-marked-commits.md`

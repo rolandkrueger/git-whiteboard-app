@@ -1,6 +1,7 @@
 package scenario
 
 import kotlinx.browser.window
+import reflog.ReflogEntry
 
 /**
  * Serializes a MultiRepoSnapshot to a JSON string using JSON.stringify via dynamic
@@ -90,6 +91,19 @@ object ScenarioSerializer {
             }
         }
 
+        // Missing in snapshots from before the reflog: default to empty
+        val reflog = mutableListOf<ReflogEntry>()
+        val reflogArr = obj.reflog
+        if (reflogArr != null) {
+            val reflogLen = reflogArr.length as Int
+            for (i in 0 until reflogLen) {
+                val e = reflogArr[i]
+                val commitId = e?.commitId as? String ?: return null
+                val message = e.message as? String ?: return null
+                reflog.add(ReflogEntry(commitId, message))
+            }
+        }
+
         return RepoSnapshot(
             repoName = repoName,
             xOffset = xOffset,
@@ -101,6 +115,7 @@ object ScenarioSerializer {
             tags = tags,
             head = head,
             remoteBranches = remoteBranches,
+            reflog = reflog,
             remoteRepoIndex = (obj.remoteRepoIndex as? Int) ?: jsIntOrNull(obj.remoteRepoIndex)
         )
     }
@@ -167,6 +182,12 @@ object ScenarioSerializer {
             val o: dynamic = js("({})")
             o.name = r.name
             o.targetCommitId = r.targetCommitId
+            o
+        }.toJsArray()
+        obj.reflog = repo.reflog.map { e ->
+            val o: dynamic = js("({})")
+            o.commitId = e.commitId
+            o.message = e.message
             o
         }.toJsArray()
         return obj

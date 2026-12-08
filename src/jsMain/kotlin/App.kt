@@ -517,7 +517,38 @@ fun startApp() {
         if (msg != null && msg.textContent != text) msg.textContent = text
     }
 
-    window.setInterval({ updateRemoteTab(activeGraph); updatePendingControls(activeGraph) }, 300)
+    // Reflog tab: the list is rebuilt only when the active repo or its reflog changed; click selects, hover previews.
+    var reflogShownGraph: GitGraph? = null
+    var reflogShown: List<reflog.ReflogEntry>? = null
+    var reflogSelected: Int? = null
+    fun renderReflog(force: Boolean = false) {
+        val list = document.getElementById("reflogList") ?: return
+        val g = activeGraph
+        val entries = g.getReflog()
+        if (!force && g === reflogShownGraph && entries == reflogShown) return
+        if (g !== reflogShownGraph || entries != reflogShown) {
+            reflogSelected = null
+            graphs.forEach { it.highlightCommit(null) }
+        }
+        reflogShownGraph = g
+        reflogShown = entries
+        list.textContent = ""
+        entries.forEachIndexed { index, entry ->
+            val row = document.createElement("div")
+            row.classList.add("reflogEntry")
+            row.textContent = reflog.Reflog.line(index, entry)
+            row.addEventListener("mouseenter", { g.highlightCommit(entry.commitId) })
+            row.addEventListener("mouseleave", { g.highlightCommit(reflogSelected?.let { entries.getOrNull(it)?.commitId }) })
+            row.addEventListener("click", {
+                reflogSelected = if (reflogSelected == index) null else index
+                for (i in 0 until list.children.length) list.children.item(i)?.classList?.toggle("is-selected", i == reflogSelected)
+                g.highlightCommit(reflogSelected?.let { entries.getOrNull(it)?.commitId })
+            })
+            list.appendChild(row)
+        }
+    }
+
+    window.setInterval({ updateRemoteTab(activeGraph); updatePendingControls(activeGraph); renderReflog() }, 300)
 
     fun showRemoteResult(result: graph.RemoteOps.Result) {
         val msg = document.getElementById("remoteMessage")
@@ -810,23 +841,27 @@ fun startApp() {
     }
 
     doWhenLinkClicked("generalTabControl") {
-        activateTab("generalTab", "commitTab", "refsTab", "mergeTab", "aboutTab", "remoteTab")
+        activateTab("generalTab", "commitTab", "refsTab", "mergeTab", "aboutTab", "remoteTab", "reflogTab")
     }
     doWhenLinkClicked("commitTabControl") {
-        activateTab("commitTab", "generalTab", "refsTab", "mergeTab", "aboutTab", "remoteTab")
+        activateTab("commitTab", "generalTab", "refsTab", "mergeTab", "aboutTab", "remoteTab", "reflogTab")
     }
     doWhenLinkClicked("refsTabControl") {
-        activateTab("refsTab", "generalTab", "commitTab", "mergeTab", "aboutTab", "remoteTab")
+        activateTab("refsTab", "generalTab", "commitTab", "mergeTab", "aboutTab", "remoteTab", "reflogTab")
     }
     doWhenLinkClicked("mergeTabControl") {
-        activateTab("mergeTab", "generalTab", "commitTab", "refsTab", "aboutTab", "remoteTab")
+        activateTab("mergeTab", "generalTab", "commitTab", "refsTab", "aboutTab", "remoteTab", "reflogTab")
     }
     doWhenLinkClicked("remoteTabControl") {
-        activateTab("remoteTab", "generalTab", "commitTab", "mergeTab", "refsTab", "aboutTab")
+        activateTab("remoteTab", "generalTab", "commitTab", "mergeTab", "refsTab", "aboutTab", "reflogTab")
         updateRemoteTab(activeGraph)
     }
+    doWhenLinkClicked("reflogTabControl") {
+        activateTab("reflogTab", "generalTab", "commitTab", "mergeTab", "refsTab", "remoteTab", "aboutTab")
+        renderReflog(true)
+    }
     doWhenLinkClicked("aboutTabControl") {
-        activateTab("aboutTab", "generalTab", "commitTab", "mergeTab", "refsTab", "remoteTab")
+        activateTab("aboutTab", "generalTab", "commitTab", "mergeTab", "refsTab", "remoteTab", "reflogTab")
     }
 
     doWhenGuardedButtonClicked("runGCButton", "git gc") {
@@ -886,7 +921,7 @@ fun startApp() {
             )
         } else {
             ActionLog.record(activeGraph, command) {
-                activeGraph.addCommit(commitIdSuffix = "($commitId)", commitColor = activeGraph.findCommitFor(commitId)?.commitColor,
+                activeGraph.addCommit(commitIdSuffix = "($commitId)", reflogMessage = reflog.ReflogMessages.cherryPick(commitId), commitColor = activeGraph.findCommitFor(commitId)?.commitColor,
                     conflicting = activeGraph.findCommitFor(commitId)?.conflicting ?: false)
             }
         }
@@ -901,7 +936,7 @@ fun startApp() {
             ConfirmationDialog.showMessageDialog("Unable to revert", problem)
         } else {
             ActionLog.record(activeGraph, command) {
-                activeGraph.addCommit(commitIdSuffix = "(-$commitId)",
+                activeGraph.addCommit(commitIdSuffix = "(-$commitId)", reflogMessage = reflog.ReflogMessages.revert(commitId),
                     conflicting = activeGraph.findCommitFor(commitId)?.conflicting ?: false)
             }
         }

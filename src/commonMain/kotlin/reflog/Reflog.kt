@@ -1,0 +1,41 @@
+package reflog
+
+/** One HEAD move: the commit HEAD pointed at afterwards and a short Git-style message. */
+data class ReflogEntry(val commitId: String, val message: String)
+
+/** Pure operations on a HEAD reflog; the list is ordered newest first, so index n is `HEAD@{n}`. */
+object Reflog {
+    fun record(entries: List<ReflogEntry>, commitId: String, message: String): List<ReflogEntry> =
+        listOf(ReflogEntry(commitId, message)) + entries
+
+    fun label(index: Int): String = "HEAD@{$index}"
+
+    fun line(index: Int, entry: ReflogEntry): String = "${label(index)}  ${entry.commitId}  ${entry.message}"
+
+    fun commitIdOf(entries: List<ReflogEntry>, index: Int): String? = entries.getOrNull(index)?.commitId
+
+    /** Commits the reflog still refers to (basis for "reachable from the reflog"). */
+    fun referencedCommitIds(entries: List<ReflogEntry>): Set<String> = entries.map { it.commitId }.toSet()
+}
+
+/** Git-style reflog messages; [prefix] is `rebase`, `rebase -i`, `pull --rebase`, `merge` or `pull`. */
+object ReflogMessages {
+    fun initialCommit(id: String) = "commit (initial): $id"
+    fun commit(id: String) = "commit: $id"
+    fun amend(id: String) = "commit (amend): $id"
+    fun mergeCommit(id: String) = "commit (merge): $id"
+    fun checkout(from: String, to: String) = "checkout: moving from $from to $to"
+    fun reset(id: String) = "reset: moving to $id"
+    fun mergeFastForward(prefix: String, source: String) = if (prefix == "pull") "pull: Fast-forward" else "$prefix $source: Fast-forward"
+    fun mergeMade(prefix: String, source: String, squash: Boolean): String {
+        val base = if (prefix == "pull") "pull: Merge made" else "$prefix $source: Merge made"
+        return if (squash) "$base (squash)" else base
+    }
+    fun rebasePick(prefix: String, id: String) = "$prefix (pick): $id"
+    fun rebaseFinish(prefix: String, branch: String) = "$prefix (finish): returning to refs/heads/$branch"
+    fun rebaseAbort(prefix: String, branch: String?, commitId: String = ""): String =
+        if (branch != null) "$prefix (abort): returning to refs/heads/$branch" else "$prefix (abort): returning to $commitId"
+    fun cherryPick(id: String) = "cherry-pick: $id"
+    fun revert(id: String) = "revert: $id"
+    fun clone(originName: String) = "clone: from $originName"
+}

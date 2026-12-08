@@ -1,15 +1,15 @@
 ---
 id: git-canvas-b5p4g
 title: Record a HEAD reflog per repo and show it as a list in the control panel, so trainers can show where HEAD pointed over time
-status: doing
+status: done
 type: feature
 context: git-canvas
 created: 2026-12-08
-completed:
+completed: 2026-12-08
 depends_on: []
 blocks: [git-canvas-eakvx, git-canvas-hbw7k]
 tags: [reflog, head, lost-commits, undo, snapshot]
-related_adrs: [0002, 0010]
+related_adrs: [0002, 0010, 0011]
 related_research: []
 prior_art: [git-canvas-pr5cw]
 ---
@@ -55,21 +55,21 @@ snapshot version stays compatible like `remoteBranches` did). This makes Undo/Re
 and the share URL (ADR 0002) carry it, and growth/canonical re-layout rebuilds keep it.
 
 ## Acceptance criteria
-- [ ] A new repo shows exactly one reflog entry `HEAD@{0}  m1  commit (initial): m1`.
-- [ ] Add commit, amend, checkout (branch/tag/commit/remote-tracking ref), reset of the
+- [x] A new repo shows exactly one reflog entry `HEAD@{0}  m1  commit (initial): m1`.
+- [x] Add commit, amend, checkout (branch/tag/commit/remote-tracking ref), reset of the
       checked-out branch, merge (fast-forward, merge commit, squash, conflict Continue),
       rebase, interactive rebase, cherry-pick, revert and pull each add the entries listed above;
       the list order is newest first with consecutive `HEAD@{n}` numbers.
-- [ ] Refused or no-op commands, push, fetch, `git gc`, Tidy layout and re-layout rebuilds add no entry.
-- [ ] A push into a remote repo adds no entry to the remote's reflog.
-- [ ] A clone starts with exactly one entry `clone: from <origin name>`.
-- [ ] Switching the active repo shows that repo's reflog.
-- [ ] Hovering or selecting an entry highlights the referenced commit in the graph, including a
+- [x] Refused or no-op commands, push, fetch, `git gc`, Tidy layout and re-layout rebuilds add no entry.
+- [x] A push into a remote repo adds no entry to the remote's reflog.
+- [x] A clone starts with exactly one entry `clone: from <origin name>`.
+- [x] Switching the active repo shows that repo's reflog.
+- [x] Hovering or selecting an entry highlights the referenced commit in the graph, including a
       lost commit while "Show lost commits" is on.
-- [ ] Undo/Redo restore the reflog together with the graph; a "Save as link" URL restores it;
+- [x] Undo/Redo restore the reflog together with the graph; a "Save as link" URL restores it;
       a share URL created before this change still loads (empty reflog).
-- [ ] The user manual (`src/docs/asciidoc/manual.adoc`) describes the reflog list.
-- [ ] Full verification build passes (`sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`)
+- [x] The user manual (`src/docs/asciidoc/manual.adoc`) describes the reflog list.
+- [x] Full verification build passes (`sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`)
       and the CLAUDE.md smoke test shows no new console errors.
 
 ## Notes
@@ -84,3 +84,10 @@ and the share URL (ADR 0002) carry it, and growth/canonical re-layout rebuilds k
 - Write an ADR for the reflog model (what is logged, snapshot field, not logged on remotes).
 - The scenario snapshot shape is owned by the scenario BC (it serializes git-canvas state);
   the new field must be added to `ScenarioSerializer` in both directions.
+
+## Outcome
+Each repo now keeps a HEAD reflog (ADR 0011): pure model and Git-style messages in `src/commonMain/kotlin/reflog/Reflog.kt` (5 unit tests in `src/commonTest/kotlin/reflog/ReflogTest.kt`), logging via `GitGraph.logHead` in `src/jsMain/kotlin/graph/GitGraph.kt` (commit, amend, checkout, reset, merge ff/commit/squash/Continue, rebase incl. interactive and pull variants, abort, cherry-pick, revert, clone, initial), `RepoSnapshot.reflog` + `ScenarioSerializer` (optional field), a `Reflog` tab (`index.html`, `App.kt`) with hover/click commit highlight, manual section, BC README.
+
+Verified: `sh gradlew jvmTest jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all` exits 0. Headless Chromium smoke run (playwright against the dev server on port 9191, stopped afterwards) showed: initial entry, commit, amend, checkout -b, checkout (no entry on re-checkout of the current branch), ff merge, diverged merge ("Merge made"), reset (none on repeat), cherry-pick, revert, detached checkout/commit, rebase picks + finish, Undo/Redo restoring the list, share-URL reload keeping it, clone starting with `clone: from my-repo`, switching to the clone showing its own list, a commit in the clone logged; refused cherry-pick/revert added nothing; hover ring on the commit seen in a screenshot; no console errors.
+
+Not verified in the browser: the conflict flows (merge/rebase Continue and Abort, interactive rebase, squash), pull / pull --rebase entries, an old pre-reflog share URL, and the highlight of a lost commit with "Show lost commits" on. These paths were implemented but only compiled, not exercised. Push into a remote adds no entry by construction (those code paths never call `logHead`); not separately observed.

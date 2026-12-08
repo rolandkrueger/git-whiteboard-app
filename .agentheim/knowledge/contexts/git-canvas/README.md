@@ -69,6 +69,7 @@ core — this is the unique value the tool provides; everything else is support 
 - Merge, Rebase, InteractiveRebase (`rebase -i HEAD~n` with a plan)
 - Push (with push mode normal / --force / --force-with-lease), Fetch, Pull (optionally with rebase), Clone
 - RunGarbageCollection, ToggleLostCommits
+- (view only) highlight the commit of a reflog entry
 
 ## Relationships with other contexts
 - **Upstream of:** scenario — supplies the graph state shape that scenario serializes
@@ -82,6 +83,8 @@ core — this is the unique value the tool provides; everything else is support 
 - **Canonical layout (ADR 0009, git-canvas-k4v7d):** `graph/CanonicalLayout.kt` is a pure function over a `RepoSnapshot` returning the same snapshot with recomputed positions. Rows: one unique row per commit in topological order (parents below children), ties by the first integer in the id, then `*` count, then id string. Lanes: `main` (else `master`) first; other ref groups (local + remote-tracking, `origin/` stripped) by fork row then name; then anonymous reachable chains; then lost commits; lanes gap-free. After it, `globalCommitNumber` = max row + 1, `globalSwimlaneCounter` = max lane + 1. Runs only after `git gc`, clone, and push/fetch/pull in the repo whose commits changed (the remote after push, the local repo after fetch/pull), and on the `Tidy layout` button (refused while pending); rebuild is instant via `rebuildGraph(canonical = true)`, followed by the growth re-layout. Share-URL restores keep saved positions; ordinary operations keep the incremental layout.
 - **Active repo selection:** Click anywhere in a repo region to make it active; all control-panel commands are routed to the active repo only.
 - **Commit IDs:** One app-wide `CommitIdAllocator` (ADR 0004) numbers all new commits as `<branch short code><n>` (detached HEAD: `H<n>`, ADR 0007); the same ID in two repos means the same commit. Rebased copies keep `<id>*`. `globalCommitNumber` is only the per-graph vertical layout slot, not an ID source.
+
+- **HEAD reflog (ADR 0011, git-canvas-b5p4g):** each `GitGraph` keeps a HEAD reflog, a newest-first list of `ReflogEntry(commitId, message)` (pure model and Git-style messages in `commonMain` `reflog/Reflog.kt`, unit-tested). `logHead(message)` runs wherever a command moves HEAD; push/fetch into a repo, gc, tidy and rebuilds never log. It is a new optional `RepoSnapshot.reflog` field (empty for old links), so Undo/Redo, share URLs and re-layout rebuilds carry it. The `Reflog` tab lists the active repo as `HEAD@{n}  <id>  <message>`; hover/click rings the commit (`GitGraph.highlightCommit`). Note: `Commit.isLostInReflog` still means "unreachable from any ref or HEAD" (not yet renamed).
 
 ## Open questions
 

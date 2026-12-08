@@ -1,0 +1,58 @@
+package reflog
+
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertNull
+
+class ReflogTest {
+    @Test
+    fun recordPutsNewestEntryFirst() {
+        var log = emptyList<ReflogEntry>()
+        log = Reflog.record(log, "m1", ReflogMessages.initialCommit("m1"))
+        log = Reflog.record(log, "m2", ReflogMessages.commit("m2"))
+        assertEquals(listOf("m2", "m1"), log.map { it.commitId })
+    }
+
+    @Test
+    fun linesAreNumberedFromHeadZero() {
+        val log = listOf(ReflogEntry("m2", "commit: m2"), ReflogEntry("m1", "commit (initial): m1"))
+        assertEquals(
+            listOf("HEAD@{0}  m2  commit: m2", "HEAD@{1}  m1  commit (initial): m1"),
+            log.mapIndexed { i, e -> Reflog.line(i, e) }
+        )
+    }
+
+    @Test
+    fun commitIdOfResolvesAnEntryOrNull() {
+        val log = listOf(ReflogEntry("m2", "x"), ReflogEntry("m1", "y"))
+        assertEquals("m1", Reflog.commitIdOf(log, 1))
+        assertNull(Reflog.commitIdOf(log, 2))
+        assertNull(Reflog.commitIdOf(log, -1))
+    }
+
+    @Test
+    fun referencedCommitIdsCollectsEveryEntryTarget() {
+        val log = listOf(ReflogEntry("m2", "a"), ReflogEntry("m1", "b"), ReflogEntry("m2", "c"))
+        assertEquals(setOf("m1", "m2"), Reflog.referencedCommitIds(log))
+    }
+
+    @Test
+    fun messagesFollowGitWording() {
+        assertEquals("commit (amend): m2*", ReflogMessages.amend("m2*"))
+        assertEquals("commit (merge): mf3", ReflogMessages.mergeCommit("mf3"))
+        assertEquals("checkout: moving from main to f", ReflogMessages.checkout("main", "f"))
+        assertEquals("reset: moving to m1", ReflogMessages.reset("m1"))
+        assertEquals("merge f: Fast-forward", ReflogMessages.mergeFastForward("merge", "f"))
+        assertEquals("merge f: Merge made", ReflogMessages.mergeMade("merge", "f", squash = false))
+        assertEquals("merge f: Merge made (squash)", ReflogMessages.mergeMade("merge", "f", squash = true))
+        assertEquals("pull: Fast-forward", ReflogMessages.mergeFastForward("pull", "origin/main"))
+        assertEquals("pull: Merge made", ReflogMessages.mergeMade("pull", "origin/main", squash = false))
+        assertEquals("rebase (pick): m2*", ReflogMessages.rebasePick("rebase", "m2*"))
+        assertEquals("rebase -i (finish): returning to refs/heads/main", ReflogMessages.rebaseFinish("rebase -i", "main"))
+        assertEquals("pull --rebase (abort): returning to refs/heads/main", ReflogMessages.rebaseAbort("pull --rebase", "main"))
+        assertEquals("rebase (abort): returning to m1", ReflogMessages.rebaseAbort("rebase", null, "m1"))
+        assertEquals("cherry-pick: m3", ReflogMessages.cherryPick("m3"))
+        assertEquals("revert: m3", ReflogMessages.revert("m3"))
+        assertEquals("clone: from origin-repo", ReflogMessages.clone("origin-repo"))
+    }
+}

@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-08 18:01 -- Task verified and completed: git-canvas-b5p4g - Record a HEAD reflog per repo and show it as a list in the control panel, so trainers can show where HEAD pointed over time
+
+**Type:** Work / Task completion
+**Task:** git-canvas-b5p4g - Record a HEAD reflog per repo and show it as a list in the control panel, so trainers can show where HEAD pointed over time
+**Summary:** HEAD reflog per repo with a Reflog tab in the control panel
+**Duration:** 48m
+**Verification:** PASS (iteration 1)
+**Files changed:** 13
+**Tests added:** 5
+**ADRs written:** 0011
+
+---
+
 ## 2026-12-08 17:12 -- Batch started: [git-canvas-b5p4g]
 
 **Type:** Work / Batch start

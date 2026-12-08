@@ -6,6 +6,9 @@ import kotlinx.browser.window
 import konvajs.Circle
 import konvajs.CircleConfig
 import konvajs.Layer
+import reflog.Reflog
+import reflog.ReflogEntry
+import reflog.ReflogMessages
 import components.jso
 import scenario.BranchSnapshot
 import scenario.CommitSnapshot
@@ -36,6 +39,53 @@ class GitGraph(
             value.isBare = isRemoteRepo
         }
     private var showLostCommits = true
+
+    // HEAD reflog, newest first (ADR 0011). Only commands on this repo write to it, never push/fetch into it.
+    private var reflog: List<ReflogEntry> = emptyList()
+    private var reflogMuted = false
+    private var highlightRing: Circle? = null
+
+    /** The HEAD reflog, newest first: index n is `HEAD@{n}`. */
+    fun getReflog(): List<ReflogEntry> = reflog
+
+    private fun logHead(message: String) {
+        if (!reflogMuted) reflog = Reflog.record(reflog, head.commit.id, message)
+    }
+
+    private fun <T> withoutReflog(block: () -> T): T {
+        val old = reflogMuted
+        reflogMuted = true
+        try { return block() } finally { reflogMuted = old }
+    }
+
+    private fun headName(): String = if (head.isDetached) head.commit.id else head.targetBranch!!.id
+
+    /** Logs a finished rebase: HEAD returns to the rebased branch, or stays on the new tip when detached. */
+    private fun logRebaseFinish(prefix: String) {
+        if (head.isDetached) logHead("$prefix (finish): ${head.commit.id}")
+        else logHead(ReflogMessages.rebaseFinish(prefix, head.targetBranch!!.id))
+    }
+
+    /** Rings the commit [id] in the graph (reflog entry hover/selection); null removes the ring. */
+    fun highlightCommit(id: String?) {
+        highlightRing?.destroy()
+        highlightRing = null
+        val commit = id?.let { findCommitFor(it) }
+        if (commit != null && !(commit.isLostInReflog && !showLostCommits)) {
+            val c = commit.commitCircle.center()
+            val ring = Circle(jso<CircleConfig> {
+                x = c.x
+                y = c.y
+                radius = config.commitRadius + 8
+                stroke = "#1C7ED6"
+                strokeWidth = 5
+                listening = false
+            })
+            layer.add(ring.asDynamic())
+            highlightRing = ring
+        }
+        layer.batchDraw()
+    }
 
     private val regionLeft = config.leftOffset - 60
     private val regionInitialTop = config.bottomOffset - 320
@@ -194,6 +244,7 @@ class GitGraph(
 
         initialCommit.render(layer)
         addBranch("main", 2, branchColor, "m")
+        reflog = Reflog.record(emptyList(), initialCommit.id, ReflogMessages.initialCommit(initialCommit.id))
         head.render(layer)
         updateRegionBounds()
         layer.batchDraw()
@@ -204,7 +255,8 @@ class GitGraph(
         newCommitId: String? = null,
         commitIdSuffix: String = "",
         commitColor: String? = null,
-        conflicting: Boolean = false
+        conflicting: Boolean = false,
+        reflogMessage: String? = null
     ) {
         addCommit(
             mergedParentCommit,
@@ -215,7 +267,8 @@ class GitGraph(
             head.commit,
             head.targetBranch?.swimlane
                 ?: if (head.isDetached && head.swimlane == -1) globalSwimlaneCounter++ else head.swimlane,
-            globalCommitNumber++
+            globalCommitNumber++,
+            reflogMessage
         )
     }
 
@@ -227,7 +280,8 @@ class GitGraph(
         conflicting: Boolean = false,
         parentCommit: Commit?,
         swimlane: Int,
-        linePosition: Int
+        linePosition: Int,
+        reflogMessage: String? = null
     ) {
         fun moveHeadTo(commit: Commit) {
             head.commit.removeBranch(head)
@@ -270,6 +324,7 @@ class GitGraph(
             currentBranch.attachToCommit(head.commit, layer)
         }
 
+        logHead(reflogMessage ?: ReflogMessages.commit(id))
         oldHeadCommit.repositionBranches(layer)
         calculateLostCommits()
         updateRegionBounds()
@@ -303,7 +358,8 @@ class GitGraph(
             conflicting = conflicting,
             parentCommit = head.commit.parent,
             swimlane = amendedCommitSwimlane,
-            linePosition = head.commit.linePosition
+            linePosition = head.commit.linePosition,
+            reflogMessage = ReflogMessages.amend("${head.commit.id}*")
         )
         calculateLostCommits()
         layer.batchDraw()
@@ -596,6 +652,8 @@ class GitGraph(
     /** Returns the refusal reason when nothing was checked out, else null. */
     fun checkout(id: String, doShowLostCommits: Boolean): String? {
         val oldHeadCommit = head.commit
+        val oldHeadName = headName()
+        val oldHeadBranch = head.targetBranch
 
         var targetBranch = findBranch(id)
         var targetCommit = if (targetBranch == null) findTag(id)?.commit ?: commits.find { it.id == id } else null
@@ -637,6 +695,9 @@ class GitGraph(
         } else {
             return "unknown branch, tag or commit '$id'"
         }
+        if (head.commit != oldHeadCommit || head.targetBranch != oldHeadBranch) {
+            logHead(ReflogMessages.checkout(oldHeadName, id))
+        }
         oldHeadCommit.repositionBranches(layer)
         calculateLostCommits()
         showLostCommits(doShowLostCommits)
@@ -654,7 +715,7 @@ class GitGraph(
      * A non-fast-forward merge where both sides carry a marked commit since the merge base does not
      * create the merge commit but leaves a MERGE [pending] operation (check [pending] after the call).
      */
-    fun merge(noFF: Boolean, targetBranchId: String, squash: Boolean = false): Boolean {
+    fun merge(noFF: Boolean, targetBranchId: String, squash: Boolean = false, reflogPrefix: String = "merge"): Boolean {
         // Source may also be a tracking ref (origin/<name>), used by pull; those are not listed in dropdowns.
         val targetBranch = findBranch(targetBranchId) ?: remoteBranches.find { it.id == targetBranchId }
             ?: throw IllegalStateException("target branch is null")
@@ -677,18 +738,27 @@ class GitGraph(
                         (markedOurs + markedTheirs).map { it.id },
                         targetBranch.commit.id,
                         currentBranch().id,
-                        squashSuffix = squashSuffix
+                        squashSuffix = squashSuffix,
+                        reflogPrefix = reflogPrefix,
+                        mergeSourceName = targetBranchId
                     )
                 )
             } else if (squash) {
-                addCommit(commitIdSuffix = squashSuffix ?: "", conflicting = squashed.any { it.conflicting })
+                addCommit(
+                    commitIdSuffix = squashSuffix ?: "", conflicting = squashed.any { it.conflicting },
+                    reflogMessage = ReflogMessages.mergeMade(reflogPrefix, targetBranchId, squash = true)
+                )
             } else {
-                addCommit(targetBranch.commit, "${currentBranch().commit.id}${targetBranch.commit.id}")
+                addCommit(
+                    targetBranch.commit, "${currentBranch().commit.id}${targetBranch.commit.id}",
+                    reflogMessage = ReflogMessages.mergeMade(reflogPrefix, targetBranchId, squash = false)
+                )
             }
             true
         } else {
             // fast-forward current branch to target branch's commit
             moveBranch(currentBranch(), currentBranch().commit, targetBranch.commit)
+            logHead(ReflogMessages.mergeFastForward(reflogPrefix, targetBranchId))
             true
         }
     }
@@ -741,17 +811,27 @@ class GitGraph(
                 // Build the merge commit on the branch that was checked out when the merge stopped.
                 val ontoId = op.mergeOntoBranchId
                 if (ontoId != null && ontoId != currentBranch().id && findBranch(ontoId) != null) {
-                    checkout(ontoId, showLostCommits)
+                    withoutReflog { checkout(ontoId, showLostCommits) }
                 }
-                if (op.squashSuffix != null) addCommit(commitIdSuffix = op.squashSuffix)
-                else addCommit(source, "${currentBranch().commit.id}${source.id}")
+                val sourceName = op.mergeSourceName ?: source.id
+                if (op.squashSuffix != null) {
+                    addCommit(
+                        commitIdSuffix = op.squashSuffix,
+                        reflogMessage = ReflogMessages.mergeMade(op.reflogPrefix, sourceName, squash = true)
+                    )
+                } else {
+                    addCommit(
+                        source, "${currentBranch().commit.id}${source.id}",
+                        reflogMessage = ReflogMessages.mergeMade(op.reflogPrefix, sourceName, squash = false)
+                    )
+                }
             }
             PendingKind.REBASE -> if (op.rebaseGroups.isNotEmpty()) replayInteractive(
                 op.rebaseBranchId, op.rebaseOriginalHeadId ?: return, op.rebaseGroups, op.rebaseNext, op.rebaseLane,
-                op.rebaseOrder, resuming = true
+                op.rebaseOrder, resuming = true, prefix = op.reflogPrefix
             ) else replayRebase(
                 op.rebaseBranchId, op.rebaseOriginalHeadId ?: return, op.rebaseOriginalIds, op.rebaseNext, op.rebaseLane,
-                op.rebaseUpstreamIds, resuming = true
+                op.rebaseUpstreamIds, resuming = true, prefix = op.reflogPrefix
             )
         }
     }
@@ -769,6 +849,7 @@ class GitGraph(
             // Detached HEAD: put it back on the commit it started from.
             val original = findCommitFor(op.rebaseOriginalHeadId ?: return) ?: return
             moveBranch(head, copyCommit, original)
+            logHead(ReflogMessages.rebaseAbort(op.reflogPrefix, null, original.id))
             copyCommit.repositionBranches(layer)
             original.repositionBranches(layer)
             calculateLostCommits()
@@ -780,6 +861,7 @@ class GitGraph(
         head.targetBranch = branch
         branch.checkedOut(head)
         head.attachToBranch(branch, layer)
+        logHead(ReflogMessages.rebaseAbort(op.reflogPrefix, branch.id))
         copyCommit.repositionBranches(layer)
         branch.commit.repositionBranches(layer)
         calculateLostCommits()
@@ -792,7 +874,7 @@ class GitGraph(
      */
     private fun replayRebase(
         branchId: String?, originalHeadId: String, originalIds: List<String>, from: Int, lane: Int,
-        upstreamIds: List<String>, resuming: Boolean
+        upstreamIds: List<String>, resuming: Boolean, prefix: String
     ) {
         val originals = originalIds.mapNotNull { findCommitFor(it) }
         var i = from
@@ -810,7 +892,8 @@ class GitGraph(
                         rebaseOriginalIds = originalIds,
                         rebaseNext = i,
                         rebaseLane = lane,
-                        rebaseUpstreamIds = upstreamIds
+                        rebaseUpstreamIds = upstreamIds,
+                        reflogPrefix = prefix
                     )
                 )
                 return
@@ -822,15 +905,16 @@ class GitGraph(
                 conflicting = orig.conflicting,
                 parentCommit = head.commit,
                 swimlane = lane,
-                linePosition = globalCommitNumber++
+                linePosition = globalCommitNumber++,
+                reflogMessage = ReflogMessages.rebasePick(prefix, "${orig.id}*")
             )
             i++
         }
-        finishRebase(branchId, originals.first(), lane)
+        finishRebase(branchId, originals.first(), lane, prefix)
     }
 
     /** Moves the rebased branch to the last replayed copy and re-attaches HEAD to it (detached HEAD just stays on the new tip). */
-    private fun finishRebase(branchId: String?, firstOriginal: Commit, lane: Int) {
+    private fun finishRebase(branchId: String?, firstOriginal: Commit, lane: Int, prefix: String) {
         if (branchId == null) {
             firstOriginal.rerender(layer)
             calculateLostCommits()
@@ -845,6 +929,7 @@ class GitGraph(
         head.targetBranch = branch
         branch.checkedOut(head)
         moveBranch(branch, originalTip, newTip)
+        logHead(ReflogMessages.rebaseFinish(prefix, branchId))
         originalTip.repositionBranches(layer)
         newTip.repositionBranches(layer)
         firstOriginal.rerender(layer)
@@ -894,6 +979,7 @@ class GitGraph(
         val groups = RebasePlan.groups(plan, kept)
         if (groups.isEmpty()) {
             moveBranch(currentBranch(), originalTip, base)
+            logRebaseFinish("rebase -i")
             originalTip.repositionBranches(layer)
             base.repositionBranches(layer)
             calculateLostCommits()
@@ -911,7 +997,7 @@ class GitGraph(
         moveBranch(head, head.commit, base)
         head.attachToCommit(base, layer)
         originalTip.repositionBranches(layer)
-        replayInteractive(branchId, originalTip.id, groups, 0, lane, order, resuming = false)
+        replayInteractive(branchId, originalTip.id, groups, 0, lane, order, resuming = false, prefix = "rebase -i")
         layer.batchDraw()
         return true
     }
@@ -919,7 +1005,7 @@ class GitGraph(
     /** Replays [groups] from [from] on the detached HEAD, stopping at a reordered marked commit unless [resuming] it. */
     private fun replayInteractive(
         branchId: String?, originalTipId: String, groups: List<List<String>>, from: Int, lane: Int,
-        order: List<String>, resuming: Boolean
+        order: List<String>, resuming: Boolean, prefix: String
     ) {
         val marked = commits.filter { it.conflicting }.map { it.id }.toSet()
         var i = from
@@ -938,7 +1024,8 @@ class GitGraph(
                         rebaseNext = i,
                         rebaseLane = lane,
                         rebaseGroups = groups,
-                        rebaseOrder = order
+                        rebaseOrder = order,
+                        reflogPrefix = prefix
                     )
                 )
                 return
@@ -951,11 +1038,12 @@ class GitGraph(
                 conflicting = members.any { it.conflicting },
                 parentCommit = head.commit,
                 swimlane = lane,
-                linePosition = globalCommitNumber++
+                linePosition = globalCommitNumber++,
+                reflogMessage = ReflogMessages.rebasePick(prefix, RebasePlan.copyId(groups[i], order))
             )
             i++
         }
-        finishRebase(branchId, findCommitFor(groups.first().first()) ?: return, lane)
+        finishRebase(branchId, findCommitFor(groups.first().first()) ?: return, lane, prefix)
     }
 
     companion object {
@@ -969,7 +1057,7 @@ class GitGraph(
         var undoableAction: (String, () -> Unit) -> Unit = { _, action -> action() }
     }
 
-    fun rebase(targetBranchName: String): Boolean {
+    fun rebase(targetBranchName: String, reflogPrefix: String = "rebase"): Boolean {
         // Target may also be a tracking ref (origin/<name>), used by pull --rebase; not listed in dropdowns.
         val targetBranch: AbstractBranch? = findBranch(targetBranchName) ?: remoteBranches.find { it.id == targetBranchName }
         return if (targetBranch != null) {
@@ -979,6 +1067,7 @@ class GitGraph(
             }
             if (commonBaseCommit == currentBranch().commit) {
                 moveBranch(currentBranch(), currentBranch().commit, targetBranch.commit)
+                logRebaseFinish(reflogPrefix)
                 return true
             }
             val newSwimlaneForRebasedBranch = targetBranch.swimlane
@@ -1009,7 +1098,7 @@ class GitGraph(
                 originalHeadCommit.repositionBranches(layer)
                 replayRebase(
                     rebasedBranchId, originalHeadCommit.id, commitsToBeRebased.map { it.id },
-                    0, newSwimlaneForRebasedBranch, markedUpstream, resuming = false
+                    0, newSwimlaneForRebasedBranch, markedUpstream, resuming = false, prefix = reflogPrefix
                 )
                 layer.batchDraw()
                 return true
@@ -1025,9 +1114,11 @@ class GitGraph(
                     conflicting = it.conflicting,
                     parentCommit = head.commit,
                     swimlane = newSwimlaneForRebasedBranch,
-                    linePosition = globalCommitNumber++
+                    linePosition = globalCommitNumber++,
+                    reflogMessage = ReflogMessages.rebasePick(reflogPrefix, "${it.id}*")
                 )
             }
+            logRebaseFinish(reflogPrefix)
             commitsToBeRebased.first().rerender(layer)
             calculateLostCommits()
             layer.batchDraw()
@@ -1221,7 +1312,9 @@ class GitGraph(
     fun resetBranch(targetCommitId: String) {
         val targetCommit = findCommitFor(targetCommitId)
         if (targetCommit != null) {
+            val moved = targetCommit != head.commit
             moveBranch(currentBranch(), currentBranch().commit, targetCommit)
+            if (moved) logHead(ReflogMessages.reset(targetCommit.id))
             calculateLostCommits()
             layer.batchDraw()
         }
@@ -1272,7 +1365,8 @@ class GitGraph(
             branches = listOfNotNull(localBranch?.copy(upstream = "origin/${localBranch.id}")),
             tags = source.tags.filter { it.targetCommitId in keptIds },
             head = HeadSnapshot(targetBranchId = localBranch?.id, detachedCommitId = null),
-            remoteBranches = localBranches.map { RemoteBranchSnapshot(it.id, it.targetCommitId) }
+            remoteBranches = localBranches.map { RemoteBranchSnapshot(it.id, it.targetCommitId) },
+            reflog = listOf(ReflogEntry(localBranch?.targetCommitId ?: keptCommits.firstOrNull()?.id ?: "", ReflogMessages.clone(repoName)))
         )
     }
 
@@ -1320,7 +1414,8 @@ class GitGraph(
             branches = branchSnapshots,
             tags = tagSnapshots,
             head = headSnapshot,
-            remoteBranches = remoteBranchSnapshots
+            remoteBranches = remoteBranchSnapshots,
+            reflog = reflog
         )
     }
 
@@ -1338,6 +1433,7 @@ class GitGraph(
         // Restore counters (the shared commit ID allocator is re-seeded by the caller)
         globalCommitNumber = snapshot.globalCommitNumber
         globalSwimlaneCounter = snapshot.globalSwimlaneCounter
+        reflog = snapshot.reflog
 
         // Rebuild commit objects in order (snapshot stores parents before children)
         val commitMap = mutableMapOf<String, Commit>()

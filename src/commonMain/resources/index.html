@@ -68,6 +68,24 @@
             width: 47px;
         }
 
+        .reflogList {
+            max-height: 60vh;
+            overflow-y: auto;
+            font-family: "Courier New", monospace;
+            font-size: 0.8rem;
+        }
+
+        .reflogEntry {
+            padding: 2px 4px;
+            cursor: pointer;
+            white-space: normal;
+            word-break: break-word;
+        }
+
+        .reflogEntry:hover, .reflogEntry.is-selected {
+            background-color: #D0EBFF;
+        }
+
         .hidden {
             display: none;
         }
@@ -136,6 +154,7 @@
                     <li><a id="refsTabControl">Refs</a></li>
                     <li><a id="mergeTabControl">Merge/Rebase</a></li>
                     <li><a id="remoteTabControl">Remote</a></li>
+                    <li><a id="reflogTabControl">Reflog</a></li>
                     <li><a id="aboutTabControl">About</a></li>
                 </ul>
             </div>
@@ -545,6 +564,11 @@
                     <label class="checkbox"><input id="pullRebaseCheckbox" type="checkbox" disabled> rebase</label>
                 </div>
                 <p id="remoteMessage" class="help"></p>
+            </div>
+
+            <div id="reflogTab" class="hidden">
+                <p class="help">HEAD reflog of the active repository, newest first. Hover or click an entry to highlight its commit.</p>
+                <div id="reflogList" class="reflogList"></div>
             </div>
 
             <div id="aboutTab" class="hidden">
