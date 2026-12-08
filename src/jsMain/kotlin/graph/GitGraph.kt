@@ -1188,18 +1188,28 @@ class GitGraph(
         "${(branch as? Branch)?.shortCode ?: "H"}${idAllocator.next()}"
     override fun toString(): String = commits.reversed().joinToString("\n")
 
+    /**
+     * Removes commits that are unreachable from every ref and HEAD and that no reflog entry reaches either.
+     * Lost commits the reflog still refers to stay on the canvas (drawn as lost).
+     */
     fun runGarbageCollection() {
-        commits.forEach {
-            if (it.commitCircle.isLostInReflog) {
-                if (it.parent?.childCommit == it) {
-                    it.parent.childCommit = null
-                }
-                it.removeFrom(layer)
+        val parents = commits.associate { c -> c.id to listOfNotNull(c.parent?.id, c.mergedCommit?.id) }
+        val keep = Reflog.reachableFrom(parents, Reflog.referencedCommitIds(reflog))
+        val doomed = commits.filter { it.commitCircle.isLostInReflog && it.id !in keep }
+        doomed.forEach {
+            if (it.parent?.childCommit == it) {
+                it.parent.childCommit = null
             }
+            it.removeFrom(layer)
         }
-        commits.removeAll { it.commitCircle.isLostInReflog }
+        commits.removeAll(doomed.toSet())
         realignCommits()
         layer.batchDraw()
+    }
+
+    /** `git reflog expire --expire=now --all`: keeps one `HEAD@{0}` entry for the current HEAD commit, so a later gc can remove lost commits. */
+    fun expireReflog() {
+        reflog = Reflog.expire(reflog, head.commit.id)
     }
 
     private fun realignCommits() {

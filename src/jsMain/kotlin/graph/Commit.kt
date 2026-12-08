@@ -98,8 +98,10 @@ class Commit(
     }
 
     fun rerender(layer: Layer) {
+        val lost = isLostInReflog
         removeFrom(layer)
         commitCircle = createCommitCircle()
+        isLostInReflog = lost
         childCommit?.rerender(layer)
         render(layer)
     }

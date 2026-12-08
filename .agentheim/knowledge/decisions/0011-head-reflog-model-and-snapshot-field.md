@@ -4,7 +4,7 @@ title: HEAD reflog per repo, stored in the repo snapshot
 status: accepted
 date: 2026-12-08
 scope: git-canvas
-related_tasks: [git-canvas-b5p4g]
+related_tasks: [git-canvas-b5p4g, git-canvas-hbw7k]
 related_research: []
 ---
 
@@ -53,3 +53,16 @@ reflog protect commits from `git gc` (git-canvas-hbw7k).
 - Entries refer to commits by id; the list is not pruned by `git gc` yet (hbw7k will decide).
 - Cherry-pick and revert entries carry the picked/reverted commit id, not the new commit's id.
 - `Commit.isLostInReflog` keeps its misleading name ("unreachable"); renaming was left to hbw7k.
+
+## Amendment 2026-12-08 (git-canvas-hbw7k): the reflog protects commits from gc
+
+- `git gc` removes a commit only if it is unreachable from every ref and HEAD **and** not reachable
+  (via parents and merge parents) from any reflog entry's commit. Pure helper:
+  `Reflog.reachableFrom(parents, roots)`; roots are `Reflog.referencedCommitIds`. Reflog-protected
+  lost commits stay on the canvas, drawn as lost. The reflog itself is never pruned by gc.
+- New command `Expire reflog` (`git reflog expire --expire=now --all`, `Reflog.expire`) leaves exactly one
+  entry naming the current HEAD commit: HEAD@{0} if it already does, else a fresh entry
+  (`reflog expire: HEAD at <id>`; covers unlogged HEAD moves such as a push into a checked-out
+  branch, and empty reflogs from old share links). It is explicit only; there is no time-based expiry because the whiteboard has no clock.
+  Undoable, one action-log line, refused while a conflict is pending.
+- `Commit.isLostInReflog` still means "unreachable from refs/HEAD"; it was not renamed (kept narrow).

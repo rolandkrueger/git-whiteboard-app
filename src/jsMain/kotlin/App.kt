@@ -869,6 +869,10 @@ fun startApp() {
         canonicalRelayout(activeGraph)
     }
 
+    doWhenGuardedButtonClicked("expireReflogButton", "git reflog expire") {
+        ActionLog.record(activeGraph, "git reflog expire --expire=now --all") { activeGraph.expireReflog() }
+    }
+
     doWhenGuardedButtonClicked("tidyLayoutButton", "tidy layout", undoable = false) {
         val g = activeGraph
         canonicalRelayout(g)

@@ -55,4 +55,31 @@ class ReflogTest {
         assertEquals("revert: m3", ReflogMessages.revert("m3"))
         assertEquals("clone: from origin-repo", ReflogMessages.clone("origin-repo"))
     }
+
+    @Test
+    fun expireKeepsOnlyTheNewestEntry() {
+        val log = listOf(ReflogEntry("m2", "commit: m2"), ReflogEntry("m1", "commit (initial): m1"))
+        assertEquals(listOf(ReflogEntry("m2", "commit: m2")), Reflog.expire(log, "m2"))
+    }
+
+    @Test
+    fun expireWritesFreshEntryWhenNewestDoesNotNameHead() {
+        val log = listOf(ReflogEntry("m2", "commit: m2"), ReflogEntry("m1", "commit (initial): m1"))
+        val result = Reflog.expire(log, "m3")
+        assertEquals(1, result.size)
+        assertEquals("m3", result.single().commitId)
+        assertEquals(setOf("m3"), Reflog.referencedCommitIds(result))
+    }
+
+    @Test
+    fun expireOnEmptyReflogWritesOneEntryForHead() {
+        assertEquals(listOf("m1"), Reflog.expire(emptyList(), "m1").map { it.commitId })
+    }
+
+    @Test
+    fun reachableFollowsParentsAndMergeParents() {
+        val parents = mapOf("c" to listOf("b", "x"), "b" to listOf("a"), "x" to emptyList(), "a" to emptyList(), "d" to listOf("a"))
+        assertEquals(setOf("c", "b", "x", "a"), Reflog.reachableFrom(parents, listOf("c")))
+        assertEquals(setOf("d", "a"), Reflog.reachableFrom(parents, listOf("d", "missing")).minus("missing"))
+    }
 }

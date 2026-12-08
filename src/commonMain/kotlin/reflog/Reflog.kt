@@ -16,6 +16,28 @@ object Reflog {
 
     /** Commits the reflog still refers to (basis for "reachable from the reflog"). */
     fun referencedCommitIds(entries: List<ReflogEntry>): Set<String> = entries.map { it.commitId }.toSet()
+
+    /**
+     * `git reflog expire --expire=now --all`: exactly one entry survives and it names [headCommitId].
+     * HEAD@{0} is kept when it already does; otherwise (an unlogged HEAD move such as a push into a
+     * checked-out branch, or an empty reflog from an old share link) a fresh entry is written.
+     */
+    fun expire(entries: List<ReflogEntry>, headCommitId: String): List<ReflogEntry> {
+        val newest = entries.firstOrNull()
+        return if (newest != null && newest.commitId == headCommitId) listOf(newest)
+        else listOf(ReflogEntry(headCommitId, "reflog expire: HEAD at $headCommitId"))
+    }
+
+    /** Every commit id reachable from [roots] by following [parents] (first and merge parents). */
+    fun reachableFrom(parents: Map<String, List<String>>, roots: Collection<String>): Set<String> {
+        val seen = mutableSetOf<String>()
+        val stack = ArrayDeque(roots)
+        while (stack.isNotEmpty()) {
+            val id = stack.removeLast()
+            if (seen.add(id)) stack.addAll(parents[id].orEmpty())
+        }
+        return seen
+    }
 }
 
 /** Git-style reflog messages; [prefix] is `rebase`, `rebase -i`, `pull --rebase`, `merge` or `pull`. */

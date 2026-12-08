@@ -5,6 +5,41 @@ Newest entries on top.
 
 ---
 
+## 2026-12-08 18:09 -- Task verified and completed: git-canvas-hbw7k - Let the reflog protect lost commits from git gc, and add an "Expire reflog" command that clears it so gc can remove them
+
+**Type:** Work / Task completion
+**Task:** git-canvas-hbw7k - Let the reflog protect lost commits from git gc, and add an "Expire reflog" command that clears it so gc can remove them
+**Summary:** reflog protects lost commits from git gc, plus an Expire reflog command
+**Duration:** 14m
+**Verification:** PASS (iteration 2)
+**Files changed:** 9
+**Tests added:** 4
+**ADRs written:** 0011 (amended)
+
+---
+
+## 2026-12-08 18:06 -- Verification failed: git-canvas-eakvx - Recover from a reflog entry - create a branch at it, check it out detached, or reset the current branch to it
+
+**Type:** Work / Verification failure
+**Task:** git-canvas-eakvx - Recover from a reflog entry - create a branch at it, check it out detached, or reset the current branch to it
+**Iteration:** 1 of 3
+**Reasons:** UI criteria and CLAUDE.md smoke test ticked on code review only, no browser exercise recorded; no blocking code defect found
+**Iteration hint:** task-under-specified (conditional on no browser; overridden — playwright/headless Chromium is available in this project)
+**Next:** re-dispatched worker
+
+---
+
+## 2026-12-08 18:04 -- Verification failed: git-canvas-hbw7k - Let the reflog protect lost commits from git gc, and add an "Expire reflog" command that clears it so gc can remove them
+
+**Type:** Work / Verification failure
+**Task:** git-canvas-hbw7k - Let the reflog protect lost commits from git gc, and add an "Expire reflog" command that clears it so gc can remove them
+**Iteration:** 1 of 3
+**Reasons:** Expire reflog keeps the newest entry even when it does not name the current HEAD (unlogged HEAD move via push into a checked-out remote branch; empty reflog from old share links), gc/highlight wiring unevidenced, no browser smoke test
+**Iteration hint:** likely-fixable
+**Next:** re-dispatched worker
+
+---
+
 ## 2026-12-08 18:01 -- Batch started: [git-canvas-eakvx, git-canvas-hbw7k]
 
 **Type:** Work / Batch start
