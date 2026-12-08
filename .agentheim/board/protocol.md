@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-08 17:11 -- Modeling / Captured: git-canvas-b5p4g, git-canvas-eakvx, git-canvas-hbw7k - HEAD reflog with recovery and gc protection
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** HEAD reflog per repo shown as a control-panel list (b5p4g, part of RepoSnapshot so undo and share URL carry it); recovery actions branch/checkout/reset from an entry (eakvx); gc keeps reflog-referenced commits plus an "Expire reflog" command (hbw7k). eakvx and hbw7k depend on b5p4g.
+
+---
+
 ## 2026-12-08 08:45 -- Work session ended
 
 **Type:** Work / Session end
