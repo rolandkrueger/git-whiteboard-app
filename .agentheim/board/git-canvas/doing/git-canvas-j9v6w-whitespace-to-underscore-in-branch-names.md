@@ -1,7 +1,7 @@
 ---
 id: git-canvas-j9v6w
 title: Replace whitespace with underscores in new branch and tag names instead of refusing them, as the user manual promises
-status: todo
+status: doing
 type: bug
 context: git-canvas
 created: 2026-12-08

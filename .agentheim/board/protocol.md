@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-08 08:37 -- Batch started: [git-canvas-j9v6w]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-j9v6w - Replace whitespace with underscores in new branch and tag names instead of refusing them, as the user manual promises
+**Parallel:** no (1 worker)
+
+---
+
 ## 2026-12-08 10:00 -- Modeling / Captured: git-canvas-j9v6w - Replace whitespace with underscores in new branch and tag names instead of refusing them, as the user manual promises
 
 **Type:** Modeling / Capture
