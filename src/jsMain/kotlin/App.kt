@@ -913,7 +913,7 @@ fun startApp() {
     }
 
     doWhenGuardedButtonClicked("addBranchButton", "git checkout -b") {
-        val branchName = getUserInput("addBranchInput")
+        val branchName = graph.normalizeRefNameInput(getUserInput("addBranchInput"))
         val shortCode = getUserInput("addBranchShortCodeInput").lowercase()
         val problem = activeGraph.branchNameProblem(branchName)
             ?: if (shortCode.isNotEmpty()) activeGraph.shortCodeProblem(shortCode) else null
@@ -965,7 +965,7 @@ fun startApp() {
     }
 
     doWhenGuardedButtonClicked("addTagButton", "git tag") {
-        val tagName = getUserInput("addTagInput").replace(" ", "_")
+        val tagName = graph.normalizeRefNameInput(getUserInput("addTagInput"))
         if (activeGraph.doesTagExist(tagName)) {
             ActionLog.refused(activeGraph.repoName, "git tag $tagName", "tag already exists")
             ConfirmationDialog.showMessageDialog(

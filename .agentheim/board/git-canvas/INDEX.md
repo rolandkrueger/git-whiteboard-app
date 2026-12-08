@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 0
 - **Todo:** 0
-- **Doing:** 1
-- **Done:** 45
+- **Doing:** 0
+- **Done:** 46
 <!-- task-counts:end -->
 
 ### Todo
@@ -22,11 +22,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **git-canvas-j9v6w** — Replace whitespace with underscores in new branch and tag names instead of refusing them, as the user manual promises (bug) — `doing/git-canvas-j9v6w-whitespace-to-underscore-in-branch-names.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **git-canvas-j9v6w** — Replace whitespace with underscores in new branch and tag names instead of refusing them, as the user manual promises (bug) — `done/git-canvas-j9v6w-whitespace-to-underscore-in-branch-names.md`
 - **git-canvas-k5h41** — Fix the manual's Clone section - a clone gets the canonical layout, not the same layout as its source (chore) — `done/git-canvas-k5h41-manual-clone-layout-wording.md`
 - **git-canvas-emdke** — Document "Tidy layout" and the automatic canonical re-layout (after gc, clone, push, fetch, pull) in the user manual (chore) — `done/git-canvas-emdke-manual-tidy-layout.md`
 - **git-canvas-pr5cw** — Add Undo and Redo for user actions - in-memory stacks of canvas snapshots restored on Undo/Redo (feature) — `done/git-canvas-pr5cw-undo.md`

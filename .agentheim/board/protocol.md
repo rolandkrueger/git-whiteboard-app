@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-08 08:40 -- Task verified and completed: git-canvas-j9v6w - Replace whitespace with underscores in new branch and tag names instead of refusing them, as the user manual promises
+
+**Type:** Work / Task completion
+**Task:** git-canvas-j9v6w - Replace whitespace with underscores in new branch and tag names instead of refusing them, as the user manual promises
+**Summary:** whitespace in new branch and tag names becomes an underscore
+**Duration:** 4m
+**Verification:** PASS (iteration 1)
+**Files changed:** 5
+**Tests added:** 0
+**ADRs written:** 0007 (amended)
+
+---
+
 ## 2026-12-08 08:37 -- Batch started: [git-canvas-j9v6w]
 
 **Type:** Work / Batch start

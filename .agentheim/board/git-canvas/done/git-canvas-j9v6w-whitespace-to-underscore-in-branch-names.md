@@ -1,11 +1,11 @@
 ---
 id: git-canvas-j9v6w
 title: Replace whitespace with underscores in new branch and tag names instead of refusing them, as the user manual promises
-status: doing
+status: done
 type: bug
 context: git-canvas
 created: 2026-12-08
-completed:
+completed: 2026-12-08
 depends_on: []
 blocks: []
 tags: [branch, tag, naming, manual]
@@ -56,3 +56,6 @@ local branch from `origin/<name>` during checkout). Those names already passed t
   and tags cannot drift apart again. Keep `branchNameProblem` itself strict: it still reports
   whitespace as a problem for names that bypass input normalization.
 - Smoke-test in the browser per CLAUDE.md (add a branch with a space; check console has no new errors).
+
+## Outcome
+Added `normalizeRefNameInput` (trim, each whitespace char -> `_`) in `graph/GitGraph.kt`; `App.kt` applies it in the Add branch and Add tag handlers before validation, so the dialog, action log and label all use the normalized name. `branchNameProblem` stays strict. Manual line 59 updated; ADR 0007 amended; git-canvas README updated. Evidence: full build `sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all` exits 0. No browser smoke test was run (code-path verified by build only).

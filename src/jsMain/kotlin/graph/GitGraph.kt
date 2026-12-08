@@ -1452,3 +1452,7 @@ class GitGraph(
         layer.batchDraw()
     }
 }
+
+/** Normalizes a user-typed branch or tag name: trims it and replaces each whitespace character with `_` (ADR 0007 amendment). */
+fun normalizeRefNameInput(raw: String): String =
+    raw.trim().map { if (it.isWhitespace()) '_' else it }.joinToString("")

@@ -38,7 +38,7 @@ core — this is the unique value the tool provides; everything else is support 
 - **Action log** — the browser-console record of what was done to the graphs: every graph or repo action writes exactly one **Action log line** `[<repo>] <command> -> <result>` (Git command spelling, repo name prefix, result = what changed). Successes use `console.log`, refusals (pending-conflict guard, rejected push, invalid name, unknown commit, nothing to merge) `console.warn`. Formatted in one place, `graph/ActionLog.kt` (`ok`/`refused`, plus `record`/`recordOrRefuse`, which diff `GitGraph.logState()` before and after the action). Logged only at the command layer (App.kt handlers, canvas double-click checkout in `GitGraph.checkoutLogged`, `RemoteOps.push/fetch/pull`), never in graph primitives, so pull logs once, and re-layout rebuilds and share-URL restores (one summary line) stay silent
 
 ## Aggregates
-- **GitGraph** — owns one repo's full commit history, branch/tag set, HEAD state, and swimlane layout; enforces Git ref-name rules for branch names and unique branch short codes (ADR 0007)
+- **GitGraph** — owns one repo's full commit history, branch/tag set, HEAD state, and swimlane layout; enforces Git ref-name rules for branch names (whitespace typed into a new branch or tag name is first normalized to `_`, ADR 0007 amendment) and unique branch short codes (ADR 0007)
 
 ## Key events
 - CommitAdded

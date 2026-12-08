@@ -4,7 +4,7 @@ title: Branch short codes for commit IDs and Git ref-name rules instead of first
 status: accepted
 date: 2026-11-25
 scope: git-canvas
-related_tasks: [git-canvas-cdy8k, git-canvas-pjz9w]
+related_tasks: [git-canvas-cdy8k, git-canvas-pjz9w, git-canvas-j9v6w]
 related_research: []
 ---
 
@@ -60,3 +60,11 @@ it is only a reading aid.
   codes.
 - The Add branch UI gains an optional short-code field.
 - The first-letter explanation in the user manual and the git-canvas README must be rewritten.
+
+## Amendment (2026-12-08, git-canvas-j9v6w)
+
+The sentence "The current silent replacement of spaces with `_` is dropped in favour of the rule
+message" is reversed for user-entered names. Input for a new branch or tag is normalized before
+validation: trimmed, then each whitespace character is replaced with `_` (`normalizeRefNameInput`).
+The stored-ref rule stays: refs never contain whitespace and `branchNameProblem` remains strict
+for names that bypass input normalization. This matches the user manual's promise.
