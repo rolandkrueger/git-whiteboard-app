@@ -11,19 +11,19 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 0
-- **Todo:** 2
-- **Doing:** 0
+- **Todo:** 0
+- **Doing:** 2
 - **Done:** 47
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
-- **git-canvas-eakvx** — Recover from a reflog entry - create a branch at it, check it out detached, or reset the current branch to it (feature) — `todo/git-canvas-eakvx-recover-from-reflog-entry.md`
-- **git-canvas-hbw7k** — Let the reflog protect lost commits from git gc, and add an "Expire reflog" command that clears it so gc can remove them (feature) — `todo/git-canvas-hbw7k-reflog-protects-commits-from-gc.md`
 <!-- todo-list:end -->
 
 ### Doing
 <!-- doing-list:start -->
+- **git-canvas-hbw7k** — Let the reflog protect lost commits from git gc, and add an "Expire reflog" command that clears it so gc can remove them (feature) — `doing/git-canvas-hbw7k-reflog-protects-commits-from-gc.md`
+- **git-canvas-eakvx** — Recover from a reflog entry - create a branch at it, check it out detached, or reset the current branch to it (feature) — `doing/git-canvas-eakvx-recover-from-reflog-entry.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)

@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-08 18:01 -- Batch started: [git-canvas-eakvx, git-canvas-hbw7k]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-eakvx - Recover from a reflog entry - create a branch at it, check it out detached, or reset the current branch to it, git-canvas-hbw7k - Let the reflog protect lost commits from git gc, and add an "Expire reflog" command that clears it so gc can remove them
+**Parallel:** yes (2 workers — both touch GitGraph.kt, App.kt, index.html, manual and git-canvas README; merged sequentially)
+
+---
+
 ## 2026-12-08 18:01 -- Task verified and completed: git-canvas-b5p4g - Record a HEAD reflog per repo and show it as a list in the control panel, so trainers can show where HEAD pointed over time
 
 **Type:** Work / Task completion

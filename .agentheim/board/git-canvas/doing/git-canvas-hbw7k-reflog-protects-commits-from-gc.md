@@ -1,7 +1,7 @@
 ---
 id: git-canvas-hbw7k
 title: Let the reflog protect lost commits from git gc, and add an "Expire reflog" command that clears it so gc can remove them
-status: todo
+status: doing
 type: feature
 context: git-canvas
 created: 2026-12-08

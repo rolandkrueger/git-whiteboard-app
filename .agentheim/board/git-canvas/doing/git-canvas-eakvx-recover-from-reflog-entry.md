@@ -1,7 +1,7 @@
 ---
 id: git-canvas-eakvx
 title: Recover from a reflog entry - create a branch at it, check it out detached, or reset the current branch to it
-status: todo
+status: doing
 type: feature
 context: git-canvas
 created: 2026-12-08
