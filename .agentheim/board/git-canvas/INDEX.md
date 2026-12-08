@@ -11,13 +11,14 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 0
-- **Todo:** 0
+- **Todo:** 1
 - **Doing:** 0
 - **Done:** 45
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
+- **git-canvas-j9v6w** — Replace whitespace with underscores in new branch and tag names instead of refusing them, as the user manual promises (bug) — `todo/git-canvas-j9v6w-whitespace-to-underscore-in-branch-names.md`
 <!-- todo-list:end -->
 
 ### Doing

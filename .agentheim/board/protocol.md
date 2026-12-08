@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-08 10:00 -- Modeling / Captured: git-canvas-j9v6w - Replace whitespace with underscores in new branch and tag names instead of refusing them, as the user manual promises
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** The manual promises that whitespace in a new branch or tag name becomes an underscore, but branches with whitespace are refused as invalid (and tags only convert plain spaces). Normalize input (trim, whitespace -> `_`) for both before the ADR 0007 ref-name validation, and align the manual's naming-rules section.
+
+---
+
 ## 2026-12-07 15:56 -- Work session ended
 
 **Type:** Work / Session end
