@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 0
 - **Todo:** 0
-- **Doing:** 1
-- **Done:** 48
+- **Doing:** 0
+- **Done:** 49
 <!-- task-counts:end -->
 
 ### Todo
@@ -22,11 +22,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **git-canvas-eakvx** — Recover from a reflog entry - create a branch at it, check it out detached, or reset the current branch to it (feature) — `doing/git-canvas-eakvx-recover-from-reflog-entry.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **git-canvas-eakvx** — Recover from a reflog entry - create a branch at it, check it out detached, or reset the current branch to it (feature) — `done/git-canvas-eakvx-recover-from-reflog-entry.md`
 - **git-canvas-hbw7k** — Let the reflog protect lost commits from git gc, and add an "Expire reflog" command that clears it so gc can remove them (feature) — `done/git-canvas-hbw7k-reflog-protects-commits-from-gc.md`
 - **git-canvas-b5p4g** — Record a HEAD reflog per repo and show it as a list in the control panel, so trainers can show where HEAD pointed over time (feature) — `done/git-canvas-b5p4g-head-reflog-record-and-panel.md`
 - **git-canvas-j9v6w** — Replace whitespace with underscores in new branch and tag names instead of refusing them, as the user manual promises (bug) — `done/git-canvas-j9v6w-whitespace-to-underscore-in-branch-names.md`

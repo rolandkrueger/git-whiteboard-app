@@ -98,6 +98,17 @@ A new repository starts with `commit (initial): m1`, a clone with `clone: from <
 
 Nothing is added for refused or no-op commands, push, fetch, `Run garbage collection`, `Tidy layout`, or when a push changes a remote repository's branch (a real remote is bare and has no HEAD reflog). The reflog is part of Undo and Redo and of shared links; a link made before the reflog existed loads with an empty reflog.
 
+=== Recovering From a Reflog Entry [[reflog_recovery]]
+
+Select an entry `HEAD@{n}` in the list, then use one of the three buttons below it. Each is a normal Git command: it can be undone, writes one line to the action log, and is refused while a merge or rebase conflict is pending.
+
+* `Create branch here` (`git branch <name> HEAD@{n}`) creates a branch at the entry's commit without moving `HEAD`. The name and the optional short code follow the same rules as `Add branch`. The commit and its ancestors are no longer lost.
+* `Check out (detached)` (`git checkout HEAD@{n}`) detaches `HEAD` on the entry's commit.
+* `Reset current branch here` (`git reset --hard HEAD@{n}`) moves the checked-out branch (or a detached `HEAD`) to the entry's commit and adds `reset: moving to HEAD@{n}`. Commits that become unreachable are lost in the reflog.
+
+Example: undoing a botched rebase. Open the `Reflog` tab, select the entry just before the first `rebase (...)` line (the state before the rebase) and click `Reset current branch here`. The branch returns to its original commits.
+
+
 == Working with Refs (Branches and Tags)
 
 On the `Refs` tab, you can add, delete, and check out branches and tags, using the sections `Add branch`, `Delete branch`, `Add tag`, and `Delete tag` as well as the check-out sections described below. To check out a branch or tag, you can double-click the corresponding branch/tag label. Alternatively, you can select the branch or tag to be checked out with the drop-down list on sections `Check out branch` and `Check out tag`. The currently checked out branch is highlighted with a bold font and enclosed in asterisks.

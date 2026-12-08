@@ -536,6 +536,7 @@ fun startApp() {
         entries.forEachIndexed { index, entry ->
             val row = document.createElement("div")
             row.classList.add("reflogEntry")
+            if (index == reflogSelected) row.classList.add("is-selected")
             row.textContent = reflog.Reflog.line(index, entry)
             row.addEventListener("mouseenter", { g.highlightCommit(entry.commitId) })
             row.addEventListener("mouseleave", { g.highlightCommit(reflogSelected?.let { entries.getOrNull(it)?.commitId }) })
@@ -545,6 +546,51 @@ fun startApp() {
                 g.highlightCommit(reflogSelected?.let { entries.getOrNull(it)?.commitId })
             })
             list.appendChild(row)
+        }
+    }
+
+    // Recovery actions on the selected reflog entry; commands are spelled with HEAD@{n} (ADR 0011).
+    fun withSelectedReflogEntry(command: String, action: (Int) -> Unit) {
+        val index = reflogSelected
+        if (index == null || reflogShownGraph !== activeGraph || !activeGraph.reflogEntryExists(index)) {
+            val reason = "select a reflog entry first"
+            ActionLog.refused(activeGraph.repoName, command, reason)
+            ConfirmationDialog.showMessageDialog("No reflog entry selected", "Select an entry in the reflog list first.")
+        } else action(index)
+    }
+
+    doWhenGuardedButtonClicked("reflogBranchButton", "git branch") {
+        withSelectedReflogEntry("git branch") { index ->
+            val branchName = graph.normalizeRefNameInput(getUserInput("reflogBranchInput"))
+            val shortCode = getUserInput("reflogBranchShortCodeInput").lowercase()
+            val command = "git branch $branchName ${reflog.Reflog.label(index)}"
+            val nameProblem = activeGraph.branchNameProblem(branchName)
+            val problem = nameProblem ?: if (shortCode.isNotEmpty()) activeGraph.shortCodeProblem(shortCode) else null
+            if (problem != null) {
+                ActionLog.refused(activeGraph.repoName, command, problem)
+                val title = if (nameProblem != null) "Branch name '$branchName' is invalid" else "Short code '$shortCode' is invalid"
+                ConfirmationDialog.showMessageDialog(title, problem)
+            } else {
+                ActionLog.record(activeGraph, command) { activeGraph.createBranchAtReflogEntry(index, branchName, shortCode) }
+                updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
+            }
+        }
+    }
+
+    doWhenGuardedButtonClicked("reflogCheckoutButton", "git checkout") {
+        withSelectedReflogEntry("git checkout") { index ->
+            val command = "git checkout ${reflog.Reflog.label(index)}"
+            val before = activeGraph.logState()
+            val refusal = activeGraph.checkoutReflogEntry(index, isCheckboxChecked("showLostCommitsCheckbox"))
+            if (refusal != null) ActionLog.refused(activeGraph.repoName, command, refusal)
+            else ActionLog.ok(activeGraph.repoName, command, ActionLog.diff(before, activeGraph.logState()).ifEmpty { "no change" })
+            updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
+        }
+    }
+
+    doWhenGuardedButtonClicked("reflogResetButton", "git reset --hard") {
+        withSelectedReflogEntry("git reset --hard") { index ->
+            ActionLog.record(activeGraph, "git reset --hard ${reflog.Reflog.label(index)}") { activeGraph.resetToReflogEntry(index) }
         }
     }
 

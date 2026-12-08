@@ -536,8 +536,8 @@ class GitGraph(
     }
 
     /** Creates a local branch label at [commit] without checking it out (used by push into this repo). */
-    fun createBranchAt(name: String, commit: Commit, color: String) {
-        val branch = Branch(name, commit.swimlane, commit = commit, commitColor = color, shortCode = deriveShortCode(name))
+    fun createBranchAt(name: String, commit: Commit, color: String, shortCode: String = "") {
+        val branch = Branch(name, commit.swimlane, commit = commit, commitColor = color, shortCode = shortCode.ifEmpty { deriveShortCode(name) })
         branches.add(branch)
         branches.sortBy { it.id }
         branch.onDoubleClick(labelCheckoutHandler { name })
@@ -650,13 +650,14 @@ class GitGraph(
     }
 
     /** Returns the refusal reason when nothing was checked out, else null. */
-    fun checkout(id: String, doShowLostCommits: Boolean): String? {
+    fun checkout(id: String, doShowLostCommits: Boolean, asCommit: Boolean = false): String? {
         val oldHeadCommit = head.commit
         val oldHeadName = headName()
         val oldHeadBranch = head.targetBranch
 
-        var targetBranch = findBranch(id)
-        var targetCommit = if (targetBranch == null) findTag(id)?.commit ?: commits.find { it.id == id } else null
+        // asCommit: the id is a commit id (reflog entry) and must not be read as a same-named branch or tag
+        var targetBranch = if (asCommit) null else findBranch(id)
+        var targetCommit = if (asCommit) commits.find { it.id == id } else if (targetBranch == null) findTag(id)?.commit ?: commits.find { it.id == id } else null
         if (targetBranch == null && targetCommit == null) {
             // origin/<name>: detached HEAD on the tracking label's commit
             targetCommit = remoteBranches.find { it.id == id }?.commit
@@ -1153,6 +1154,13 @@ class GitGraph(
     }
 
     private fun calculateLostCommits() {
+        val wasLost = commits.filter { it.isLostInReflog }
+        recalculateLostCommits()
+        // A hidden lost commit that became reachable again (e.g. rescued from the reflog) must reappear.
+        if (!showLostCommits) wasLost.filter { !it.isLostInReflog }.forEach { it.show(true, layer) }
+    }
+
+    private fun recalculateLostCommits() {
         fun traverseHistory(commit: Commit?, callback: (Commit) -> Unit) {
             if (commit == null) {
                 return
@@ -1319,12 +1327,38 @@ class GitGraph(
         layer.batchDraw()
     }
 
-    fun resetBranch(targetCommitId: String) {
+    /** Commit behind `HEAD@{index}`, or null if the entry or its commit does not exist. */
+    private fun reflogCommit(index: Int): Commit? = Reflog.commitIdOf(reflog, index)?.let { findCommitFor(it) }
+
+    /** Whether `HEAD@{index}` resolves to a commit that exists in this repo. */
+    fun reflogEntryExists(index: Int): Boolean = reflogCommit(index) != null
+
+    /** `git branch <name> HEAD@{index}`: new branch label at the entry's commit; HEAD stays. Returns a refusal or null. */
+    fun createBranchAtReflogEntry(index: Int, name: String, shortCode: String): String? {
+        val commit = reflogCommit(index) ?: return "reflog entry ${Reflog.label(index)} does not exist"
+        createBranchAt(name, commit, BranchColors.nextColor(), shortCode)
+        return null
+    }
+
+    /** `git checkout HEAD@{index}`: detached HEAD on the entry's commit. Returns a refusal or null. */
+    fun checkoutReflogEntry(index: Int, doShowLostCommits: Boolean): String? {
+        val commit = reflogCommit(index) ?: return "reflog entry ${Reflog.label(index)} does not exist"
+        return checkout(commit.id, doShowLostCommits, asCommit = true)
+    }
+
+    /** `git reset --hard HEAD@{index}`: moves the current branch (or detached HEAD) to the entry's commit. */
+    fun resetToReflogEntry(index: Int): String? {
+        val commit = reflogCommit(index) ?: return "reflog entry ${Reflog.label(index)} does not exist"
+        resetBranch(commit.id, Reflog.label(index))
+        return null
+    }
+
+    fun resetBranch(targetCommitId: String, reflogTarget: String = targetCommitId) {
         val targetCommit = findCommitFor(targetCommitId)
         if (targetCommit != null) {
             val moved = targetCommit != head.commit
             moveBranch(currentBranch(), currentBranch().commit, targetCommit)
-            if (moved) logHead(ReflogMessages.reset(targetCommit.id))
+            if (moved) logHead(ReflogMessages.reset(reflogTarget))
             calculateLostCommits()
             layer.batchDraw()
         }

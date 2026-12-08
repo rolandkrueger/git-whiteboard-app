@@ -57,6 +57,11 @@ class ReflogTest {
     }
 
     @Test
+    fun resetToEntryIsSpelledWithTheEntryLabel() {
+        assertEquals("reset: moving to HEAD@{2}", ReflogMessages.reset(Reflog.label(2)))
+    }
+
+    @Test
     fun expireKeepsOnlyTheNewestEntry() {
         val log = listOf(ReflogEntry("m2", "commit: m2"), ReflogEntry("m1", "commit (initial): m1"))
         assertEquals(listOf(ReflogEntry("m2", "commit: m2")), Reflog.expire(log, "m2"))

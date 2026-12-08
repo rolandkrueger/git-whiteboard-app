@@ -577,6 +577,23 @@
             <div id="reflogTab" class="hidden">
                 <p class="help">HEAD reflog of the active repository, newest first. Hover or click an entry to highlight its commit.</p>
                 <div id="reflogList" class="reflogList"></div>
+                <p class="help">Recover with the selected entry <code>HEAD@{n}</code>:</p>
+                <div class="field has-addons is-expanded">
+                    <div class="control is-expanded">
+                        <input id="reflogBranchInput" class="input" type="text" placeholder="Branch name">
+                    </div>
+                    <div class="control">
+                        <input id="reflogBranchShortCodeInput" class="input" type="text" size="4"
+                               style="width: 5.5em" placeholder="Short code" title="Optional: 1-2 characters (a-z, 0-9) used as prefix of the commit IDs on this branch">
+                    </div>
+                    <div class="control">
+                        <button id="reflogBranchButton" class="button is-success" title="git branch &lt;name&gt; HEAD@{n}">Create branch here</button>
+                    </div>
+                </div>
+                <div class="buttons">
+                    <button id="reflogCheckoutButton" class="button is-link" title="git checkout HEAD@{n}">Check out (detached)</button>
+                    <button id="reflogResetButton" class="button is-danger" title="git reset --hard HEAD@{n}">Reset current branch here</button>
+                </div>
             </div>
 
             <div id="aboutTab" class="hidden">

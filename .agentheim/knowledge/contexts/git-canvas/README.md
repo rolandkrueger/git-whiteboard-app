@@ -69,7 +69,7 @@ core — this is the unique value the tool provides; everything else is support 
 - Merge, Rebase, InteractiveRebase (`rebase -i HEAD~n` with a plan)
 - Push (with push mode normal / --force / --force-with-lease), Fetch, Pull (optionally with rebase), Clone
 - RunGarbageCollection, ToggleLostCommits
-- (view only) highlight the commit of a reflog entry
+- highlight the commit of a reflog entry; recover from the selected entry `HEAD@{n}`: `git branch <name> HEAD@{n}`, `git checkout HEAD@{n}`, `git reset --hard HEAD@{n}` (git-canvas-eakvx; undoable, refused while a conflict is pending, reflog message `reset: moving to HEAD@{n}`)
 
 ## Relationships with other contexts
 - **Upstream of:** scenario — supplies the graph state shape that scenario serializes

@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-08 18:15 -- Task verified and completed: git-canvas-eakvx - Recover from a reflog entry - create a branch at it, check it out detached, or reset the current branch to it
+
+**Type:** Work / Task completion
+**Task:** git-canvas-eakvx - Recover from a reflog entry - create a branch at it, check it out detached, or reset the current branch to it
+**Summary:** recover from a reflog entry: create branch, detached checkout, or reset to it
+**Duration:** 25m
+**Verification:** PASS (iteration 2)
+**Files changed:** 6
+**Tests added:** 1
+**ADRs written:** none
+
+---
+
 ## 2026-12-08 18:09 -- Task verified and completed: git-canvas-hbw7k - Let the reflog protect lost commits from git gc, and add an "Expire reflog" command that clears it so gc can remove them
 
 **Type:** Work / Task completion
