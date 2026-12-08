@@ -5,6 +5,23 @@ Newest entries on top.
 
 ---
 
+## 2026-12-08 18:15 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** 1h03m (batch start 17:12 to session end)
+**Completed:** 3 (first-try PASS: 1, re-dispatched: 2, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Dispatches:** git-canvas-b5p4g: 1, git-canvas-hbw7k: 2, git-canvas-eakvx: 2
+**Commits:** 6 (2 batch starts, 3 task commits, 1 session end)
+**Vision-conformance:** none — batch aligns with vision
+**Batch mix:** 100% product-facing / 0% harness / 0% bookkeeping (3 tasks)
+**Carry-over:** none — working tree clean
+**Notes:** eakvx iteration-1 verifier hint "task-under-specified" was conditional on no browser being available; the conductor re-dispatched because playwright/headless Chromium works in this project. The eakvx branch was merged with develop in its worktree before verification (append/append conflict in ReflogTest.kt, both kept); the verifier built and checked the merged state. The checkpoint verb refused `.agentheim/` paths (task move, BC README, ADR) as bookkeeping-path; the conductor staged them explicitly, as in earlier sessions.
+
+---
+
 ## 2026-12-08 18:15 -- Task verified and completed: git-canvas-eakvx - Recover from a reflog entry - create a branch at it, check it out detached, or reset the current branch to it
 
 **Type:** Work / Task completion
