@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 16:09 -- Task verified and completed: git-canvas-t0840 - In high-contrast mode, make disabled filled buttons (e.g. the Add Repository confirm button) look disabled - not a black fill with an invisible dashed border
+
+**Type:** Work / Task completion
+**Task:** git-canvas-t0840 - In high-contrast mode, make disabled filled buttons (e.g. the Add Repository confirm button) look disabled - not a black fill with an invisible dashed border
+**Summary:** high-contrast disabled filled buttons get the visible disabled look
+**Duration:** ~6m
+**Verification:** PASS (iteration 1)
+**Files changed:** 1
+**Tests added:** 0
+**ADRs written:** none
+
+---
+
 ## 2026-12-09 16:03 -- Batch started: [git-canvas-t0840]
 
 **Type:** Work / Batch start
