@@ -11,19 +11,19 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 1
-- **Todo:** 2
-- **Doing:** 1
+- **Todo:** 1
+- **Doing:** 2
 - **Done:** 52
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
-- **git-canvas-kyz2y** — Fix the reflog highlight - selecting the entry of a lost commit (e.g. HEAD@{5} m6 after an amend) draws no ring around that commit (bug) — `todo/git-canvas-kyz2y-reflog-highlight-misses-lost-commit.md`
 - **git-canvas-q931w** — Add a high-contrast mode for the canvas - a General-tab checkbox remembered in localStorage that draws labels, commits and edges so they stay distinguishable on a poor projector and for colour-blind viewers (feature) — `todo/git-canvas-q931w-high-contrast-canvas.md`
 <!-- todo-list:end -->
 
 ### Doing
 <!-- doing-list:start -->
+- **git-canvas-kyz2y** — Fix the reflog highlight - selecting the entry of a lost commit (e.g. HEAD@{5} m6 after an amend) draws no ring around that commit (bug) — `doing/git-canvas-kyz2y-reflog-highlight-misses-lost-commit.md`
 - **git-canvas-fy2ag** — Collect the canvas's hard-coded colours, stroke widths and font sizes into one CanvasStyle object, with no visible change, as groundwork for a high-contrast mode (refactor) — `doing/git-canvas-fy2ag-extract-canvas-style.md`
 <!-- doing-list:end -->
 

@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 08:29 -- Batch started: [git-canvas-kyz2y]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-kyz2y - Fix the reflog highlight - selecting the entry of a lost commit (e.g. HEAD@{5} m6 after an amend) draws no ring around that commit
+**Parallel:** yes (alongside git-canvas-fy2ag; both touch GitGraph highlight/selection rings, merged sequentially; git-canvas-q931w held — depends on fy2ag)
+
+---
+
 ## 2026-12-09 08:29 -- Task verified and completed: git-canvas-e9ggv - When git gc keeps lost commits because the reflog still refers to them, tell the user which ones and that Expire reflog lets gc remove them
 
 **Type:** Work / Task completion

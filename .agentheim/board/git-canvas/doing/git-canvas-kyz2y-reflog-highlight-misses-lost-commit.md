@@ -1,7 +1,7 @@
 ---
 id: git-canvas-kyz2y
 title: Fix the reflog highlight - selecting the entry of a lost commit (e.g. HEAD@{5} m6 after an amend) draws no ring around that commit
-status: todo
+status: doing
 type: bug
 context: git-canvas
 created: 2026-12-09
