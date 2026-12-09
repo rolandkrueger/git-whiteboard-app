@@ -10,14 +10,16 @@ research touching this BC, and concept synthesis pages.
 ## Tasks by status
 
 <!-- task-counts:start -->
-- **Backlog:** 0
-- **Todo:** 1
+- **Backlog:** 1
+- **Todo:** 3
 - **Doing:** 0
 - **Done:** 51
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
+- **git-canvas-fy2ag** — Collect the canvas's hard-coded colours, stroke widths and font sizes into one CanvasStyle object, with no visible change, as groundwork for a high-contrast mode (refactor) — `todo/git-canvas-fy2ag-extract-canvas-style.md`
+- **git-canvas-q931w** — Add a high-contrast mode for the canvas - a General-tab checkbox remembered in localStorage that draws labels, commits and edges so they stay distinguishable on a poor projector and for colour-blind viewers (feature) — `todo/git-canvas-q931w-high-contrast-canvas.md`
 - **git-canvas-e9ggv** — When git gc keeps lost commits because the reflog still refers to them, tell the user which ones and that Expire reflog lets gc remove them (feature) — `todo/git-canvas-e9ggv-gc-explains-kept-lost-commits.md`
 <!-- todo-list:end -->
 
@@ -50,6 +52,7 @@ research touching this BC, and concept synthesis pages.
 
 ### Backlog
 <!-- backlog-list:start -->
+- **git-canvas-hjg4q** — Extend the high-contrast mode to the control panel (tabs, buttons, inputs, reflog list, dialogs) (feature) — `backlog/git-canvas-hjg4q-high-contrast-control-panel.md`
 <!-- backlog-list:end -->
 
 

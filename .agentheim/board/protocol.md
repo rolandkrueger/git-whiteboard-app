@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 08:24 -- Modeling / Captured: git-canvas-fy2ag, git-canvas-q931w, git-canvas-hjg4q - High-contrast mode
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo (git-canvas-fy2ag, git-canvas-q931w), backlog (git-canvas-hjg4q)
+**Summary:** Switchable high-contrast mode for poor projectors and colour-blind viewers: first collect canvas styling into a CanvasStyle (refactor), then a localStorage-remembered General-tab checkbox with a high-contrast canvas style and an accessible commit palette, later the control panel.
+
+---
+
 ## 2026-12-09 08:17 -- Work session ended
 
 **Type:** Work / Session end
