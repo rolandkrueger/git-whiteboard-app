@@ -1,7 +1,7 @@
 ---
 id: git-canvas-hjg4q
 title: Extend the high-contrast mode to the control panel (tabs, buttons, inputs, reflog list, dialogs)
-status: backlog
+status: todo
 type: feature
 context: git-canvas
 created: 2026-12-09

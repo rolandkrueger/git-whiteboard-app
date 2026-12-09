@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 15:49 -- Modeling / Promoted: git-canvas-hjg4q - Extend the high-contrast mode to the control panel (tabs, buttons, inputs, reflog list, dialogs)
+
+**Type:** Modeling / Promote
+**BC:** git-canvas
+**From → To:** backlog → todo
+
+---
+
 ## 2026-12-09 15:49 -- Modeling / Refined: git-canvas-hjg4q - Extend the high-contrast mode to the control panel
 
 **Type:** Modeling / Refine
