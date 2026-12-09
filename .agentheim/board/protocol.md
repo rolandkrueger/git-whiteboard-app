@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 08:28 -- Modeling / Captured: git-canvas-kyz2y - Fix the reflog highlight for lost commits
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** Builder report with share URL: selecting reflog entry HEAD@{5} (m6, lost after amend) draws no highlight ring. Reproduce, find root cause, fix; cover both "Show lost commits" states.
+
+---
+
 ## 2026-12-09 08:25 -- Batch started: [git-canvas-fy2ag]
 
 **Type:** Work / Batch start
