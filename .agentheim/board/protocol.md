@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 08:25 -- Batch started: [git-canvas-fy2ag]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-fy2ag - Collect the canvas's hard-coded colours, stroke widths and font sizes into one CanvasStyle object, with no visible change, as groundwork for a high-contrast mode
+**Parallel:** yes (2nd worker alongside git-canvas-e9ggv; both touch GitGraph.kt/App.kt, merged sequentially; git-canvas-q931w held — depends on fy2ag)
+
+---
+
 ## 2026-12-09 08:25 -- Batch started: [git-canvas-e9ggv]
 
 **Type:** Work / Batch start

@@ -1,7 +1,7 @@
 ---
 id: git-canvas-fy2ag
 title: Collect the canvas's hard-coded colours, stroke widths and font sizes into one CanvasStyle object, with no visible change, as groundwork for a high-contrast mode
-status: todo
+status: doing
 type: refactor
 context: git-canvas
 created: 2026-12-09
