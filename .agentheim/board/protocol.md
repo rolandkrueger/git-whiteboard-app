@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 08:03 -- Modeling / Captured: git-canvas-yk03x - Show the app's current version number in the About tab
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** The About tab shows `Version <x>`, sourced at build time from the Gradle project `version` in build.gradle.kts as the single source of truth (no commit hash, no git tag).
+
+---
+
 ## 2026-12-08 18:15 -- Work session ended
 
 **Type:** Work / Session end

@@ -11,13 +11,14 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 0
-- **Todo:** 0
+- **Todo:** 1
 - **Doing:** 0
 - **Done:** 49
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
+- **git-canvas-yk03x** — Show the app's current version number (the Gradle project version) in the control panel's About tab (feature) — `todo/git-canvas-yk03x-show-version-in-about-tab.md`
 <!-- todo-list:end -->
 
 ### Doing
