@@ -4,7 +4,7 @@ title: Canvas styling is a view setting held in CanvasStyle
 status: accepted
 date: 2026-12-09
 scope: git-canvas
-related_tasks: [git-canvas-fy2ag, git-canvas-q931w]
+related_tasks: [git-canvas-fy2ag, git-canvas-q931w, git-canvas-hjg4q]
 related_research: []
 ---
 

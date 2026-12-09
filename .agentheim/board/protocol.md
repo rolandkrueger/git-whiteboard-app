@@ -5,6 +5,16 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 15:49 -- Modeling / Refined: git-canvas-hjg4q - Extend the high-contrast mode to the control panel
+
+**Type:** Modeling / Refine
+**BC:** git-canvas
+**Status after:** todo
+**Summary:** Builder decisions: light black-on-white panel look, fully opaque panel, bold text at unchanged size, contrast verified with axe-core in headless Chromium (0 violations on every tab, collapsed panel and both dialogs). Scope, non-colour state cues (active tab, focus, disabled buttons, selected reflog entry) and standard-mode pixel identity made concrete; one [human-eye] projector criterion.
+**ADRs written:** none (linked 0012)
+
+---
+
 ## 2026-12-09 09:33 -- Work session ended
 
 **Type:** Work / Session end
