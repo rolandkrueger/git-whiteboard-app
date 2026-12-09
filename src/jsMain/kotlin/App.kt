@@ -57,6 +57,7 @@ private class HistoryEntry(val state: CanvasState, val label: String)
 fun startApp() {
     // Reference Konva Core so its side effects (Konva.DD) are bundled before any Stage exists
     check(konvajs.Konva.DD != null) { "Konva.DD missing" }
+    document.getElementById("appVersion")?.textContent = "Version ${BuildInfo.VERSION}"
     // Create a container div for Konva and append it to the root element
     val containerDiv = document.createElement("div")
     containerDiv.id = "konvaContainer"

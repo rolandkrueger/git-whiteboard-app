@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 08:14 -- Task verified and completed: git-canvas-yk03x - Show the app's current version number (the Gradle project version) in the control panel's About tab
+
+**Type:** Work / Task completion
+**Task:** git-canvas-yk03x - Show the app's current version number (the Gradle project version) in the control panel's About tab
+**Summary:** show the Gradle project version in the About tab
+**Duration:** ~4m
+**Verification:** PASS (iteration 1)
+**Files changed:** 3
+**Tests added:** 0
+**ADRs written:** none
+
+---
+
 ## 2026-12-09 08:13 -- Modeling / Captured: git-canvas-e9ggv - git gc explains kept lost commits
 
 **Type:** Modeling / Capture

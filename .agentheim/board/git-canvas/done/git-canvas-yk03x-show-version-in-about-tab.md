@@ -1,11 +1,11 @@
 ---
 id: git-canvas-yk03x
 title: Show the app's current version number (the Gradle project version) in the control panel's About tab
-status: doing
+status: done
 type: feature
 context: git-canvas
 created: 2026-12-09
-completed:
+completed: 2026-12-09
 depends_on: []
 blocks: []
 tags: [control-panel, ui, about, version, build]
@@ -44,3 +44,6 @@ Trainers and users cannot tell which version of the app they are running (local 
 ## Notes
 - Builder chose the plain Gradle project version (no commit hash, no git tag) on 2026-12-09.
 - The only git tag is `release-1.0`; it is intentionally not used as the version source.
+
+## Outcome
+Gradle task `generateBuildInfo` writes `BuildInfo.VERSION` (from `project.version`) to `build/generated/buildinfo/kotlin/BuildInfo.kt`, added as a jsMain srcDir. `startApp()` in App.kt sets `#appVersion` (new `<p>` in the About tab) via `textContent`. Full verification build passes; bundle contains the version string. Browser smoke test not run.
