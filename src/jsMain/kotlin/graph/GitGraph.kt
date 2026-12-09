@@ -80,8 +80,8 @@ class GitGraph(
                 x = c.x
                 y = c.y
                 radius = config.commitRadius + 8
-                stroke = "#1C7ED6"
-                strokeWidth = 5
+                stroke = components.CanvasStyle.active.selectionRingColor
+                strokeWidth = components.CanvasStyle.active.selectionRingWidth
                 listening = false
             })
             layer.add(ring.asDynamic())
@@ -783,8 +783,8 @@ class GitGraph(
                 x = c.x
                 y = c.y
                 radius = r + 7
-                stroke = "#D7263D"
-                strokeWidth = 4
+                stroke = components.CanvasStyle.active.conflictRingColor
+                strokeWidth = components.CanvasStyle.active.conflictRingWidth
                 listening = false
             })
             layer.add(ring.asDynamic())

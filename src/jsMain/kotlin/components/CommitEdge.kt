@@ -11,9 +11,9 @@ class CommitEdge(start: Point, end: Point, kind: EdgeKind, commitDistance: Int) 
             val pts = commitEdgePoints(start, end, kind, commitDistance)
             points = pts.map { it as Number }.toTypedArray()
             bezier = pts.size > 4
-            fill = "black"
-            stroke = "black"
-            strokeWidth = 3
+            fill = CanvasStyle.active.edgeColor
+            stroke = CanvasStyle.active.edgeColor
+            strokeWidth = CanvasStyle.active.edgeWidth
             listening = false
         }
     )

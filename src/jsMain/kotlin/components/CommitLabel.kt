@@ -13,7 +13,7 @@ abstract class CommitLabel protected constructor(
     private val color: String,
     var position: Point,
     private val labelOpacity: Double = 1.0,
-    private val textColor: String = "#000",
+    private val textColor: String = CanvasStyle.active.labelText,
     private val dashed: Boolean = false
 ) : Renderable {
 
@@ -49,7 +49,7 @@ abstract class CommitLabel protected constructor(
 
     /** Greys the label out and makes it semi-transparent (or restores the normal look). */
     fun setMuted(muted: Boolean) {
-        rectangle.fill(if (muted) MUTED_FILL else color)
+        rectangle.fill(if (muted) CanvasStyle.active.mutedLabelFill else color)
         rectangle.opacity(if (muted) MUTED_OPACITY else labelOpacity)
         textObject.opacity(if (muted) MUTED_OPACITY else 1.0)
     }
@@ -95,7 +95,6 @@ abstract class CommitLabel protected constructor(
     }
 
     companion object {
-        private const val MUTED_FILL = "#9E9E9E"
         private const val MUTED_OPACITY = 0.5
 
         fun calcLabelWidth(text: String) = text.length * 10 + 10
@@ -109,14 +108,14 @@ abstract class CommitLabel protected constructor(
                     height = GitGraphConfiguration.labelHeight
                     if (dashed) {
                         // Unfilled pill with a dashed border in the given colour (remote-tracking label)
-                        fill = "rgba(255,255,255,0.01)"
+                        fill = CanvasStyle.active.labelHollowFill
                         stroke = color
                         dash = arrayOf(6, 4)
                     } else {
                         fill = color
-                        stroke = "black"
+                        stroke = CanvasStyle.active.labelBorder
                     }
-                    strokeWidth = 1
+                    strokeWidth = CanvasStyle.active.labelBorderWidth
                     this.opacity = opacity
                     cornerRadius = 5
                     listening = true
@@ -130,7 +129,7 @@ abstract class CommitLabel protected constructor(
                     x = position.x + 5
                     y = position.y + 2
                     this.text = text
-                    fontSize = 16
+                    fontSize = CanvasStyle.active.labelFontSize
                     fontFamily = "Courier New"
                     fill = textColor
                     listening = true
@@ -140,12 +139,12 @@ abstract class CommitLabel protected constructor(
     }
 }
 
-class HeadLabel(position: Point) : CommitLabel("HEAD", "#7CA1EC", position, textColor = "#fff")
+class HeadLabel(position: Point) : CommitLabel("HEAD", CanvasStyle.active.headLabelFill, position, textColor = CanvasStyle.active.headLabelText)
 
-class TagLabel(tagName: String, position: Point) : CommitLabel(tagName, "#FFE068", position)
+class TagLabel(tagName: String, position: Point) : CommitLabel(tagName, CanvasStyle.active.tagLabelFill, position)
 
-class BranchLabel(branchName: String, position: Point) : CommitLabel(branchName, "#6ECC84", position)
+class BranchLabel(branchName: String, position: Point) : CommitLabel(branchName, CanvasStyle.active.branchLabelFill, position)
 
 /** Remote-tracking label: unfilled dashed pill; text and border share one dark red (the usual remote-branch colour). */
 class RemoteBranchLabel(text: String, position: Point) :
-    CommitLabel(text, "#B71C1C", position, textColor = "#B71C1C", dashed = true)
+    CommitLabel(text, CanvasStyle.active.remoteLabelColor, position, textColor = CanvasStyle.active.remoteLabelColor, dashed = true)

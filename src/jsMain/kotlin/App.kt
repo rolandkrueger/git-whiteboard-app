@@ -54,6 +54,13 @@ private class CanvasState(
 /** [label] names the user action that leads away from [state] (Undo) or back to it (Redo). */
 private class HistoryEntry(val state: CanvasState, val label: String)
 
+private var canvasStyleSwitcher: ((components.CanvasStyle) -> Unit)? = null
+
+/** Switches the canvas style and re-renders every repo (ADR 0012); the entry point for the high-contrast toggle. */
+fun switchCanvasStyle(style: components.CanvasStyle) {
+    canvasStyleSwitcher?.invoke(style)
+}
+
 fun startApp() {
     // Reference Konva Core so its side effects (Konva.DD) are bundled before any Stage exists
     check(konvajs.Konva.DD != null) { "Konva.DD missing" }
@@ -275,18 +282,18 @@ fun startApp() {
             }
             connectorLayer.add(Line(jso<LineConfig> {
                 points = pts
-                stroke = "#B7791F"
-                strokeWidth = 3
+                stroke = components.CanvasStyle.active.originColor
+                strokeWidth = components.CanvasStyle.active.originLineWidth
                 listening = false
             }).asDynamic())
             connectorLayer.add(Text(jso<TextConfig> {
                 x = (pts[0].toInt() + pts[2].toInt()) / 2 + 10
                 y = (pts[1].toInt() + pts[3].toInt()) / 2 - 38
                 text = "origin"
-                fontSize = 32
+                fontSize = components.CanvasStyle.active.originLabelFontSize
                 fontStyle = "bold"
                 fontFamily = "Courier New"
-                fill = "#B7791F"
+                fill = components.CanvasStyle.active.originColor
                 listening = false
             }).asDynamic())
         }
@@ -645,6 +652,19 @@ fun startApp() {
         updateRemoteTab(activeGraph)
         updatePendingControls(activeGraph)
     }
+
+    // Canvas style is a view setting (ADR 0012): switch it, then rebuild all repos from the current state.
+    // Not tracked: no undo entry, nothing is serialized.
+    // The reflog selection is view state too: it survives the rebuild and its ring is redrawn in the new style.
+    fun applyCanvasStyle(style: components.CanvasStyle) {
+        val selectedId = reflogSelected?.let { reflogShown?.getOrNull(it)?.commitId }
+        components.CanvasStyle.switchTo(style)
+        restoreCanvas(captureState(), exactIds = true)
+        reflogShownGraph = activeGraph
+        renderReflog(force = true)
+        if (reflogSelected != null) activeGraph.highlightCommit(selectedId)
+    }
+    canvasStyleSwitcher = ::applyCanvasStyle
 
     // Undo/Redo swap the whole canvas with the stored state; the current state moves to the opposite stack.
     fun stepHistory(undo: Boolean) {

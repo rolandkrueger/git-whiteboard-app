@@ -27,9 +27,9 @@ class CommitIdLabel(id: String, center: Point) : Renderable {
             y = boxY
             width = boxWidth
             height = boxHeight
-            fill = "#FFF"
-            stroke = "black"
-            strokeWidth = 1
+            fill = CanvasStyle.active.commitIdBoxFill
+            stroke = CanvasStyle.active.commitIdBoxBorder
+            strokeWidth = CanvasStyle.active.commitIdBoxBorderWidth
             opacity = 0.8
             cornerRadius = 5
             listening = true
@@ -42,7 +42,7 @@ class CommitIdLabel(id: String, center: Point) : Renderable {
             text = id
             fontSize = textSize
             fontFamily = "Courier New"
-            fill = "#000"
+            fill = CanvasStyle.active.commitIdText
         }
     )
 

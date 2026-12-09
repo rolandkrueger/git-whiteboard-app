@@ -8,9 +8,9 @@ class Line(start: Point, end: Point) : Renderable {
     private val line: KonvaLine = KonvaLine(
         jso<LineConfig> {
             points = arrayOf(start.x, start.y, end.x, end.y)
-            fill = "black"
-            stroke = "black"
-            strokeWidth = 3
+            fill = CanvasStyle.active.edgeColor
+            stroke = CanvasStyle.active.edgeColor
+            strokeWidth = CanvasStyle.active.edgeWidth
             listening = false
         }
     )

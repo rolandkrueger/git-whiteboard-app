@@ -1,6 +1,7 @@
 ## ADRs scoped to this BC
 
 <!-- adr-local:start -->
+- **0012** — Canvas styling is a view setting held in `CanvasStyle` (not in snapshots, undo/redo, action log or share links); a style switch re-renders all repos and keeps the reflog selection; no-literals rule is prose-only — `knowledge/decisions/0012-canvas-style-is-a-view-setting.md`
 - **0011** — HEAD reflog per repo, stored as an optional field of the repo snapshot (carried by Undo/Redo and share URLs; not written for push into a remote) — `knowledge/decisions/0011-head-reflog-model-and-snapshot-field.md`
 - **0010** — Undo and Redo via an in-memory history of whole-canvas snapshots (one timeline for all repos, exact commit ID reset); amends ADR 0004 — `knowledge/decisions/0010-undo-redo-via-canvas-snapshot-history.md`
 - **0009** — Canonical commit layout computed from the commit graph (unique row per commit in topological order, lanes main-first by fork row); amends ADR 0001 — `knowledge/decisions/0009-canonical-commit-layout.md`

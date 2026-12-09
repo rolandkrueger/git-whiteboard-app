@@ -21,10 +21,8 @@ class RepoRegion(
     initialHeight: Int = 480
 ) : Renderable {
 
-    private val ACTIVE_STROKE = "#2196F3"
-    private val INACTIVE_STROKE = "#CCCCCC"
-    private val STROKE_WIDTH_ACTIVE = 3
-    private val STROKE_WIDTH_INACTIVE = 1
+    private val ACTIVE_STROKE get() = CanvasStyle.active.regionActiveColor
+    private val INACTIVE_STROKE get() = CanvasStyle.active.regionInactiveColor
 
     /** Current top edge of the region (can decrease as the graph grows upward). */
     private var currentTop: Int = initialTop
@@ -43,7 +41,7 @@ class RepoRegion(
             height = initialHeight
             fill = "transparent"
             stroke = INACTIVE_STROKE
-            strokeWidth = STROKE_WIDTH_INACTIVE
+            strokeWidth = CanvasStyle.active.regionBorderWidthInactive
             cornerRadius = 8
             listening = false
         }
@@ -54,17 +52,17 @@ class RepoRegion(
             x = regionLeft + 12
             y = initialTop + NAME_Y
             text = repoName
-            fontSize = 36
+            fontSize = CanvasStyle.active.regionNameFontSize
             fontStyle = "bold"
             fontFamily = "Courier New"
-            fill = "#888888"
+            fill = CanvasStyle.active.regionNameInactive
             listening = false
         }
     )
 
-    private val BADGE_COLOR = "#B7791F"
-    private val PENDING_COLOR = "#D7263D"
-    private val REMOTE_TINT = "rgba(255, 193, 7, 0.10)"
+    private val BADGE_COLOR get() = CanvasStyle.active.originColor
+    private val PENDING_COLOR get() = CanvasStyle.active.pendingBadgeFill
+    private val REMOTE_TINT get() = CanvasStyle.active.remoteTint
     private companion object {
         // Courier New is monospaced: advance width is about 0.6 x font size (bold has the same advance).
         const val CHAR_WIDTH_NAME = 22
@@ -102,10 +100,10 @@ class RepoRegion(
         jso<TextConfig> {
             y = initialTop + REMOTE_TEXT_Y
             text = "REMOTE"
-            fontSize = 26
+            fontSize = CanvasStyle.active.remoteBadgeFontSize
             fontStyle = "bold"
             fontFamily = "Courier New"
-            fill = "#FFFFFF"
+            fill = CanvasStyle.active.remoteBadgeText
             listening = false
             visible = false
         }
@@ -114,7 +112,7 @@ class RepoRegion(
         jso<TextConfig> {
             y = initialTop + ORIGIN_Y
             text = ""
-            fontSize = 28
+            fontSize = CanvasStyle.active.originBadgeFontSize
             fontFamily = "Courier New"
             fill = BADGE_COLOR
             listening = false
@@ -138,10 +136,10 @@ class RepoRegion(
         jso<TextConfig> {
             y = initialTop + PENDING_TEXT_Y
             text = ""
-            fontSize = 13
+            fontSize = CanvasStyle.active.pendingBadgeFontSize
             fontStyle = "bold"
             fontFamily = "Courier New"
-            fill = "#FFFFFF"
+            fill = CanvasStyle.active.pendingBadgeText
             listening = false
             visible = false
         }
@@ -243,20 +241,20 @@ class RepoRegion(
     fun setActive(active: Boolean) {
         if (active) {
             borderRect.stroke(ACTIVE_STROKE)
-            borderRect.strokeWidth(STROKE_WIDTH_ACTIVE.toDouble())
-            nameLabel.fill("#2196F3")
+            borderRect.strokeWidth(CanvasStyle.active.regionBorderWidthActive.toDouble())
+            nameLabel.fill(ACTIVE_STROKE)
         } else {
             borderRect.stroke(INACTIVE_STROKE)
-            borderRect.strokeWidth(STROKE_WIDTH_INACTIVE.toDouble())
-            nameLabel.fill("#888888")
+            borderRect.strokeWidth(CanvasStyle.active.regionBorderWidthInactive.toDouble())
+            nameLabel.fill(CanvasStyle.active.regionNameInactive)
         }
     }
 
     /** Shows a red alert border (used briefly to flag a rejected push); [setActive] restores the normal look. */
     fun setAlert() {
-        borderRect.stroke("#F14668")
-        borderRect.strokeWidth(6.0)
-        nameLabel.fill("#F14668")
+        borderRect.stroke(CanvasStyle.active.regionAlertColor)
+        borderRect.strokeWidth(CanvasStyle.active.regionBorderWidthAlert.toDouble())
+        nameLabel.fill(CanvasStyle.active.regionAlertColor)
     }
 
     /**

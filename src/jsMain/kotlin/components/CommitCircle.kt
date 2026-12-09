@@ -17,9 +17,9 @@ class CommitCircle(
     var isLostInReflog: Boolean = false
         set(value) {
             if (value) {
-                setColor("#CCC", "#CCC")
+                setColor(CanvasStyle.active.lostColor, CanvasStyle.active.lostColor)
             } else {
-                setColor("#423462", commitColor)
+                setColor(CanvasStyle.active.commitStroke, commitColor)
             }
             field = value
         }
@@ -44,9 +44,9 @@ class CommitCircle(
                 x = c.x
                 y = c.y
                 radius = 10
-                fill = "#E8590C"
-                stroke = "#FFF"
-                strokeWidth = 2
+                fill = CanvasStyle.active.conflictBadgeFill
+                stroke = CanvasStyle.active.conflictBadgeBorder
+                strokeWidth = CanvasStyle.active.commitBadgeStrokeWidth
                 listening = false
             }
         )
@@ -61,10 +61,10 @@ class CommitCircle(
                 width = 20
                 align = "center"
                 text = "!"
-                fontSize = 16
+                fontSize = CanvasStyle.active.commitBadgeFontSize
                 fontStyle = "bold"
                 fontFamily = "Arial"
-                fill = "#FFF"
+                fill = CanvasStyle.active.conflictBadgeMark
                 listening = false
             }
         )
@@ -80,9 +80,9 @@ class CommitCircle(
                 offsetX = r
                 offsetY = r
                 radius = r
-                fill = if (isLostInReflog) "#CCC" else commitColor
-                stroke = if (isLostInReflog) "#CCC" else "#423462"
-                strokeWidth = 2
+                fill = if (isLostInReflog) CanvasStyle.active.lostColor else commitColor
+                stroke = if (isLostInReflog) CanvasStyle.active.lostColor else CanvasStyle.active.commitStroke
+                strokeWidth = CanvasStyle.active.commitStrokeWidth
                 listening = true
             }
         )
@@ -104,7 +104,7 @@ class CommitCircle(
         circle.stroke(stroke)
         circle.fill(fill)
         // Fade the conflict badge together with a lost commit.
-        badge?.fill(if (stroke == "#CCC") "#CCC" else "#E8590C")
+        badge?.fill(if (stroke == CanvasStyle.active.lostColor) CanvasStyle.active.lostColor else CanvasStyle.active.conflictBadgeFill)
     }
 
     /** Detaches the shapes but keeps them reusable, so a hidden lost commit can be shown again. */

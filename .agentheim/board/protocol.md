@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 09:07 -- Task verified and completed: git-canvas-fy2ag - Collect the canvas's hard-coded colours, stroke widths and font sizes into one CanvasStyle object, with no visible change, as groundwork for a high-contrast mode
+
+**Type:** Work / Task completion
+**Task:** git-canvas-fy2ag - Collect the canvas's hard-coded colours, stroke widths and font sizes into one CanvasStyle object, with no visible change, as groundwork for a high-contrast mode
+**Summary:** collect canvas colours, stroke widths and font sizes into CanvasStyle with a runtime style switch
+**Duration:** ~30m
+**Verification:** PASS (iteration 2; check 6c resolved by builder prose-only marker)
+**Files changed:** 15
+**Tests added:** 0
+**ADRs written:** 0012
+
+---
+
 ## 2026-12-09 08:35 -- Task verified and completed: git-canvas-kyz2y - Fix the reflog highlight - selecting the entry of a lost commit (e.g. HEAD@{5} m6 after an amend) draws no ring around that commit
 
 **Type:** Work / Task completion

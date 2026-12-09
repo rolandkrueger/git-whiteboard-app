@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 1
 - **Todo:** 1
-- **Doing:** 1
-- **Done:** 53
+- **Doing:** 0
+- **Done:** 54
 <!-- task-counts:end -->
 
 ### Todo
@@ -23,11 +23,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **git-canvas-fy2ag** — Collect the canvas's hard-coded colours, stroke widths and font sizes into one CanvasStyle object, with no visible change, as groundwork for a high-contrast mode (refactor) — `doing/git-canvas-fy2ag-extract-canvas-style.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **git-canvas-fy2ag** — Collect the canvas's hard-coded colours, stroke widths and font sizes into one CanvasStyle object, with no visible change, as groundwork for a high-contrast mode (refactor) — `done/git-canvas-fy2ag-extract-canvas-style.md`
 - **git-canvas-kyz2y** — Fix the reflog highlight - selecting the entry of a lost commit (e.g. HEAD@{5} m6 after an amend) draws no ring around that commit (bug) — `done/git-canvas-kyz2y-reflog-highlight-misses-lost-commit.md`
 - **git-canvas-e9ggv** — When git gc keeps lost commits because the reflog still refers to them, tell the user which ones and that Expire reflog lets gc remove them (feature) — `done/git-canvas-e9ggv-gc-explains-kept-lost-commits.md`
 - **git-canvas-hknw8** — Make the Reflog tab readable on a projector (entries 1rem bold) and fix the reflog list so older entries can be reached by scrolling (bug) — `done/git-canvas-hknw8-reflog-tab-readability-and-scrolling.md`

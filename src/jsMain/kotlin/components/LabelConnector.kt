@@ -19,9 +19,9 @@ class LabelConnector(start: Point, end: Point) : Renderable {
             jso<ArrowConfig> {
                 points = arrayOf(start.x, start.y, midX, start.y, midX, end.y, end.x, end.y)
                 bezier = true
-                fill = CONNECTOR_COLOR
-                stroke = CONNECTOR_COLOR
-                strokeWidth = 1.5
+                fill = CanvasStyle.active.connectorColor
+                stroke = CanvasStyle.active.connectorColor
+                strokeWidth = CanvasStyle.active.connectorWidth
                 pointerLength = 8
                 pointerWidth = 7
                 listening = false
@@ -36,9 +36,5 @@ class LabelConnector(start: Point, end: Point) : Renderable {
 
     override fun removeFrom(layer: Layer) {
         arrow.destroy()
-    }
-
-    companion object {
-        const val CONNECTOR_COLOR = "#2196F3"
     }
 }
