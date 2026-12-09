@@ -5,6 +5,23 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 16:19 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** 6m (batch start 16:13 to session end)
+**Completed:** 1 (first-try PASS: 1, re-dispatched: 0, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Dispatches:** git-canvas-tfgbj: 1
+**Commits:** 3 (1 batch start, 1 task commit, 1 session end)
+**Vision-conformance:** none — batch aligns with vision
+**Batch mix:** 100% product-facing / 0% harness / 0% bookkeeping (1 task)
+**Carry-over:** left behind (user WIP, 1 file)
+**Notes:** Verifier confirmed the U+25B6+U+FE0E marker renders monochrome, moves with checkout, disappears in detached HEAD, fits the label box (U+FE0E adds ~13px slack, not visibly odd), and standard mode is pixel-identical vs batch start. [human-eye] projector check pending (screenshots in the session scratchpad, tfgbj/shots/).
+
+---
+
 ## 2026-12-09 16:19 -- Task verified and completed: git-canvas-tfgbj - In high-contrast mode, mark the checked-out branch label with a leading marker symbol ("▶ main") instead of only the *…* asterisks
 
 **Type:** Work / Task completion
