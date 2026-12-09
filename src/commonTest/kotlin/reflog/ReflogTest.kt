@@ -3,6 +3,7 @@ package reflog
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class ReflogTest {
     @Test
@@ -86,5 +87,18 @@ class ReflogTest {
         val parents = mapOf("c" to listOf("b", "x"), "b" to listOf("a"), "x" to emptyList(), "a" to emptyList(), "d" to listOf("a"))
         assertEquals(setOf("c", "b", "x", "a"), Reflog.reachableFrom(parents, listOf("c")))
         assertEquals(setOf("d", "a"), Reflog.reachableFrom(parents, listOf("d", "missing")).minus("missing"))
+    }
+
+    @Test
+    fun gcHintNamesKeptCommits() {
+        assertEquals(null, GcHint.message(emptyList()))
+        assertEquals(
+            "Garbage collection kept 1 lost commit (z7) because the reflog still refers to it. Click \"Expire reflog\" first to let garbage collection remove it.",
+            GcHint.message(listOf("z7"))
+        )
+        val two = GcHint.message(listOf("a1", "b2"))!!
+        assertTrue(two.contains("2 lost commits (a1, b2)") && two.contains("refers to them"))
+        val many = GcHint.message((1..10).map { "c$it" })!!
+        assertTrue(many.contains("10 lost commits (c1, c2, c3, c4, c5, c6, c7, c8, ... (+2 more))"))
     }
 }

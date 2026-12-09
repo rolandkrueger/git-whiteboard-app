@@ -1,11 +1,11 @@
 ---
 id: git-canvas-e9ggv
 title: When git gc keeps lost commits because the reflog still refers to them, tell the user which ones and that Expire reflog lets gc remove them
-status: doing
+status: done
 type: feature
 context: git-canvas
 created: 2026-12-09
-completed:
+completed: 2026-12-09
 depends_on: []
 blocks: []
 tags: [reflog, gc, lost-commits]
@@ -48,3 +48,6 @@ Suggested shape: `GitGraph.runGarbageCollection()` returns the ids of lost commi
 - Captured on 2026-12-09 from a builder report that gc "does not remove lost commit z7"; the
   commit was still referenced by the reflog, so gc behaved correctly (ADR 0011, git-canvas-hbw7k).
 - The manual already explains the behaviour (`manual.adoc`, "Run garbage collection" paragraph).
+
+## Outcome
+`GitGraph.runGarbageCollection()` now returns the ids of lost commits it kept; the `runGCButton` handler in `App.kt` shows a message dialog built by the pure `GcHint.message` (`reflog/Reflog.kt`, unit-tested in `ReflogTest.kt`) only when the list is non-empty. Manual updated. Full build and allTests pass; no browser smoke test was run.

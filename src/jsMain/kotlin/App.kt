@@ -912,8 +912,10 @@ fun startApp() {
     }
 
     doWhenGuardedButtonClicked("runGCButton", "git gc") {
-        ActionLog.record(activeGraph, "git gc") { activeGraph.runGarbageCollection() }
+        var kept = emptyList<String>()
+        ActionLog.record(activeGraph, "git gc") { kept = activeGraph.runGarbageCollection() }
         canonicalRelayout(activeGraph)
+        reflog.GcHint.message(kept)?.let { ConfirmationDialog.showMessageDialog("Garbage collection", it) }
     }
 
     doWhenGuardedButtonClicked("expireReflogButton", "git reflog expire") {

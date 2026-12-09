@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 08:29 -- Task verified and completed: git-canvas-e9ggv - When git gc keeps lost commits because the reflog still refers to them, tell the user which ones and that Expire reflog lets gc remove them
+
+**Type:** Work / Task completion
+**Task:** git-canvas-e9ggv - When git gc keeps lost commits because the reflog still refers to them, tell the user which ones and that Expire reflog lets gc remove them
+**Summary:** git gc names lost commits kept by the reflog and points to Expire reflog
+**Duration:** ~5m
+**Verification:** PASS (iteration 1)
+**Files changed:** 6
+**Tests added:** 1
+**ADRs written:** none
+
+---
+
 ## 2026-12-09 08:28 -- Modeling / Captured: git-canvas-kyz2y - Fix the reflog highlight for lost commits
 
 **Type:** Modeling / Capture

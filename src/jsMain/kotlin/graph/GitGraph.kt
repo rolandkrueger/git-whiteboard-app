@@ -1198,9 +1198,9 @@ class GitGraph(
 
     /**
      * Removes commits that are unreachable from every ref and HEAD and that no reflog entry reaches either.
-     * Lost commits the reflog still refers to stay on the canvas (drawn as lost).
+     * Lost commits the reflog still refers to stay on the canvas (drawn as lost); their ids are returned.
      */
-    fun runGarbageCollection() {
+    fun runGarbageCollection(): List<String> {
         val parents = commits.associate { c -> c.id to listOfNotNull(c.parent?.id, c.mergedCommit?.id) }
         val keep = Reflog.reachableFrom(parents, Reflog.referencedCommitIds(reflog))
         val doomed = commits.filter { it.commitCircle.isLostInReflog && it.id !in keep }
@@ -1213,6 +1213,7 @@ class GitGraph(
         commits.removeAll(doomed.toSet())
         realignCommits()
         layer.batchDraw()
+        return commits.filter { it.commitCircle.isLostInReflog }.map { it.id }
     }
 
     /** `git reflog expire --expire=now --all`: keeps one `HEAD@{0}` entry for the current HEAD commit, so a later gc can remove lost commits. */

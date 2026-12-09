@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 1
 - **Todo:** 2
-- **Doing:** 2
-- **Done:** 51
+- **Doing:** 1
+- **Done:** 52
 <!-- task-counts:end -->
 
 ### Todo
@@ -25,11 +25,11 @@ research touching this BC, and concept synthesis pages.
 ### Doing
 <!-- doing-list:start -->
 - **git-canvas-fy2ag** — Collect the canvas's hard-coded colours, stroke widths and font sizes into one CanvasStyle object, with no visible change, as groundwork for a high-contrast mode (refactor) — `doing/git-canvas-fy2ag-extract-canvas-style.md`
-- **git-canvas-e9ggv** — When git gc keeps lost commits because the reflog still refers to them, tell the user which ones and that Expire reflog lets gc remove them (feature) — `doing/git-canvas-e9ggv-gc-explains-kept-lost-commits.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **git-canvas-e9ggv** — When git gc keeps lost commits because the reflog still refers to them, tell the user which ones and that Expire reflog lets gc remove them (feature) — `done/git-canvas-e9ggv-gc-explains-kept-lost-commits.md`
 - **git-canvas-hknw8** — Make the Reflog tab readable on a projector (entries 1rem bold) and fix the reflog list so older entries can be reached by scrolling (bug) — `done/git-canvas-hknw8-reflog-tab-readability-and-scrolling.md`
 - **git-canvas-yk03x** — Show the app's current version number (the Gradle project version) in the control panel's About tab (feature) — `done/git-canvas-yk03x-show-version-in-about-tab.md`
 - **git-canvas-eakvx** — Recover from a reflog entry - create a branch at it, check it out detached, or reset the current branch to it (feature) — `done/git-canvas-eakvx-recover-from-reflog-entry.md`

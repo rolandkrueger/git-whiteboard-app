@@ -40,6 +40,22 @@ object Reflog {
     }
 }
 
+/** Hint shown after garbage collection when lost commits survived because the reflog still reaches them. */
+object GcHint {
+    private const val MAX_LISTED = 8
+
+    /** Null when nothing was kept. */
+    fun message(keptIds: List<String>): String? {
+        if (keptIds.isEmpty()) return null
+        val n = keptIds.size
+        val listed = if (n <= MAX_LISTED) keptIds.joinToString(", ") else keptIds.take(MAX_LISTED).joinToString(", ") + ", ... (+${n - MAX_LISTED} more)"
+        val subject = if (n == 1) "1 lost commit ($listed)" else "$n lost commits ($listed)"
+        val it = if (n == 1) "it" else "them"
+        return "Garbage collection kept $subject because the reflog still refers to $it. " +
+            "Click \"Expire reflog\" first to let garbage collection remove $it."
+    }
+}
+
 /** Git-style reflog messages; [prefix] is `rebase`, `rebase -i`, `pull --rebase`, `merge` or `pull`. */
 object ReflogMessages {
     fun initialCommit(id: String) = "commit (initial): $id"
