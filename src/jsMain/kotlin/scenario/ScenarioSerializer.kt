@@ -116,7 +116,8 @@ object ScenarioSerializer {
             head = head,
             remoteBranches = remoteBranches,
             reflog = reflog,
-            remoteRepoIndex = (obj.remoteRepoIndex as? Int) ?: jsIntOrNull(obj.remoteRepoIndex)
+            remoteRepoIndex = (obj.remoteRepoIndex as? Int) ?: jsIntOrNull(obj.remoteRepoIndex),
+            defaultBranch = obj.defaultBranch as? String
         )
     }
 
@@ -178,6 +179,7 @@ object ScenarioSerializer {
         obj.tags = repo.tags.map { tagSnapshotToDynamic(it) }.toJsArray()
         obj.head = headSnapshotToDynamic(repo.head)
         if (repo.remoteRepoIndex != null) obj.remoteRepoIndex = repo.remoteRepoIndex
+        if (repo.defaultBranch != null) obj.defaultBranch = repo.defaultBranch
         obj.remoteBranches = repo.remoteBranches.map { r ->
             val o: dynamic = js("({})")
             o.name = r.name

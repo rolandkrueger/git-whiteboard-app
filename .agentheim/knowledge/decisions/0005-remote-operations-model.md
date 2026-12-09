@@ -4,7 +4,7 @@ title: Remote operations model (clone, remote-tracking labels, push/fetch/pull, 
 status: accepted
 date: 2026-11-23
 scope: git-canvas
-related_tasks: [git-canvas-b5f0r, git-canvas-wv6va, git-canvas-r6szj, git-canvas-w3ndg, git-canvas-rx1y3, git-canvas-sz7p8, git-canvas-ktja3, git-canvas-bdecz, git-canvas-r3dq7, git-canvas-pjz9w, git-canvas-vbxva]
+related_tasks: [git-canvas-b5f0r, git-canvas-wv6va, git-canvas-r6szj, git-canvas-w3ndg, git-canvas-rx1y3, git-canvas-sz7p8, git-canvas-ktja3, git-canvas-bdecz, git-canvas-r3dq7, git-canvas-pjz9w, git-canvas-vbxva, git-canvas-dmnkj]
 related_research: []
 ---
 
@@ -37,6 +37,10 @@ Decision 3 said tracking labels are not checkout-able. Now they are, like in rea
 ## Amendment 2026-11-29 (git-canvas-vbxva)
 
 The original context said "no force push" and decision 6 allowed only fast-forward pushes. Push now has a mode: `normal` (decision 6 unchanged), `--force` (skips the fast-forward check; missing commits are transferred as in decision 5, the remote branch is moved to the local tip, overwritten remote commits become lost commits on the remote, local `origin/<branch>` moves) and `--force-with-lease` (like `--force`, but rejected with `rejected: stale info - origin/<branch> moved since your last fetch` and no state change when the remote tip differs from the local `origin/<branch>`, or the remote branch exists without a local tracking label). The lease is checked only against the tracking label, like Git; `--force-if-includes` and explicit lease values are not modelled, so the fetch-then-lease pitfall stays demonstrable. Fetch reports `forced update origin/<name>` when a tracking label moves to a commit that does not contain its old commit; it still never moves local branches or HEAD.
+
+## Amendment 2026-12-09 (git-canvas-dmnkj)
+
+Decision 2 said the clone checks out the source's current branch. It now checks out the source's **default branch**, like cloning a hosted bare repository. Every repo has an explicit default branch (initially `main`), independent of HEAD, changeable on the Refs tab ("Set as default branch", undoable, action-log line, no reflog entry), refused for deletion (as on GitHub). It is persisted as the optional `RepoSnapshot.defaultBranch`; old snapshots fall back to `main`, else the checked-out branch, else the first branch (`refs/DefaultBranch.resolve`). The clone's default branch is the branch it checked out. No `origin/HEAD` label is modelled. Rename-follows is moot until branch renaming exists.
 
 ## Alternatives rejected
 

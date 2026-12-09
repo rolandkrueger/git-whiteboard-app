@@ -1,11 +1,11 @@
 ---
 id: git-canvas-dmnkj
 title: Give every repo an explicit default branch and let a clone check out the origin's default branch instead of whatever is currently checked out in the origin
-status: doing
+status: done
 type: feature
 context: git-canvas
 created: 2026-12-09
-completed:
+completed: 2026-12-09
 depends_on: []
 blocks: []
 tags: [clone, remote, default-branch, refs]
@@ -83,3 +83,8 @@ Builder decisions (2026-12-09):
   `RepoSnapshot.reflog` (ADR 0011).
 - Port 9090 may be taken by another process during verification; use another port or static
   serving of the webpack output.
+
+## Outcome
+Repos have an explicit default branch (`GitGraph.defaultBranch`, initially `main`, snapshot field `RepoSnapshot.defaultBranch`, optional, serialized in `ScenarioSerializer`). Clone (`buildCloneSnapshot`) checks out the origin's default branch. Refs tab: "Set as default branch" select/button (undoable via `doWhenGuardedButtonClicked`, one action-log line, no reflog) and a `Default branch: <name>` label refreshed by `updateBranchSelects`. Delete of the default branch is refused (`deleteBranchProblem`, dialog, no undo entry). Pure logic in `src/commonMain/kotlin/refs/DefaultBranch.kt` with 5 commonTests. ADR 0005 amended, BC README and manual updated.
+Verification: `sh gradlew allTests jsBrowserProductionWebpack jvmJar asciidoctor` green. Headless Chromium smoke: with `feature` checked out in the origin, the clone is on `main` (log `on main at m1`); set default -> label updates; delete default refused with message; no console errors.
+Note: the app has no branch rename, so "rename follows" has no code path yet (recorded in ADR/README). Detached-origin and a clone after set-default were covered by logic (clone picks `defaultBranch`), not separately browser-tested.

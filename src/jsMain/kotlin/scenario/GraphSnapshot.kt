@@ -29,7 +29,9 @@ data class RepoSnapshot(
     /** HEAD reflog, newest first (ADR 0011); empty for older snapshots. */
     val reflog: List<ReflogEntry> = emptyList(),
     /** Index in MultiRepoSnapshot.repos of this repo's "origin" remote; null when none (ADR 0005). */
-    val remoteRepoIndex: Int? = null
+    val remoteRepoIndex: Int? = null,
+    /** Explicit default branch (ADR 0005); null for older snapshots, which resolve it via DefaultBranch.resolve. */
+    val defaultBranch: String? = null
 )
 
 data class RemoteBranchSnapshot(

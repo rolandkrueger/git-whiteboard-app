@@ -591,7 +591,7 @@ fun startApp() {
                 ConfirmationDialog.showMessageDialog(title, problem)
             } else {
                 ActionLog.record(activeGraph, command) { activeGraph.createBranchAtReflogEntry(index, branchName, shortCode) }
-                updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
+                updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches(), activeGraph.defaultBranch)
             }
         }
     }
@@ -603,7 +603,7 @@ fun startApp() {
             val refusal = activeGraph.checkoutReflogEntry(index, isCheckboxChecked("showLostCommitsCheckbox"))
             if (refusal != null) ActionLog.refused(activeGraph.repoName, command, refusal)
             else ActionLog.ok(activeGraph.repoName, command, ActionLog.diff(before, activeGraph.logState()).ifEmpty { "no change" })
-            updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
+            updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches(), activeGraph.defaultBranch)
         }
     }
 
@@ -630,7 +630,7 @@ fun startApp() {
         }
         updateRemoteTab(activeGraph)
         updatePendingControls(activeGraph)
-        updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
+        updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches(), activeGraph.defaultBranch)
     }
 
     // Single synchronous "restore whole canvas" used by Undo/Redo and the share-URL restore (ADR 0010):
@@ -656,7 +656,7 @@ fun startApp() {
         activeGraph = graphs[state.activeIndex.coerceIn(0, graphs.size - 1)]
         activeGraph.isActive = true
         updateActiveRepoLabel(activeGraph)
-        updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
+        updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches(), activeGraph.defaultBranch)
         updateTagSelects(activeGraph.getTags())
         updateAddRepoButtonState()
         refreshRemoteLinks()
@@ -737,7 +737,7 @@ fun startApp() {
         activeGraph = initialGraph
         initialGraph.isActive = true
         updateActiveRepoLabel(activeGraph)
-        updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
+        updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches(), activeGraph.defaultBranch)
         updateTagSelects(activeGraph.getTags())
         updateAddRepoButtonState()
         refreshUndoButtons()
@@ -808,7 +808,7 @@ fun startApp() {
                 activeGraph = clickedGraph
                 activeGraph.isActive = true
                 updateActiveRepoLabel(activeGraph)
-                updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
+                updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches(), activeGraph.defaultBranch)
                 updateTagSelects(activeGraph.getTags())
             }
         }
@@ -848,7 +848,7 @@ fun startApp() {
             activeGraph = newGraph
             activeGraph.isActive = true
             updateActiveRepoLabel(activeGraph)
-            updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
+            updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches(), activeGraph.defaultBranch)
             updateTagSelects(activeGraph.getTags())
         }
     }
@@ -880,7 +880,7 @@ fun startApp() {
         activeGraph = clone
         activeGraph.isActive = true
         updateActiveRepoLabel(activeGraph)
-        updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
+        updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches(), activeGraph.defaultBranch)
         updateTagSelects(activeGraph.getTags())
     }
 
@@ -966,7 +966,7 @@ fun startApp() {
         ) {
             tracked("clear graph") {
                 ActionLog.record(activeGraph, "clear graph") { activeGraph.clearGraph() }
-                updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
+                updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches(), activeGraph.defaultBranch)
                 updateTagSelects(activeGraph.getTags())
             }
         }
@@ -1028,7 +1028,7 @@ fun startApp() {
 
     doWhenGuardedButtonClicked("checkoutCommitButton", "git checkout") {
         activeGraph.checkoutLogged(getUserInput("checkoutCommitInput"), isCheckboxChecked("showLostCommitsCheckbox"))
-        updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
+        updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches(), activeGraph.defaultBranch)
     }
 
     doWhenGuardedButtonClicked("addBranchButton", "git checkout -b") {
@@ -1046,7 +1046,7 @@ fun startApp() {
             ActionLog.record(activeGraph, "git checkout -b $branchName", { "short code ${created?.shortCode}" }) {
                 created = activeGraph.addBranch(branchName, shortCode)
             }
-            updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
+            updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches(), activeGraph.defaultBranch)
         }
     }
 
@@ -1055,13 +1055,17 @@ fun startApp() {
             getSelectedOption("checkoutBranchInput"),
             isCheckboxChecked("showLostCommitsCheckbox")
         )
-        updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
+        updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches(), activeGraph.defaultBranch)
     }
 
     doWhenGuardedButtonClicked("deleteBranchButton", "git branch -d") {
         val branchName = getSelectedOption("deleteBranchInput")
         val command = "git branch -d $branchName"
-        if (activeGraph.isBranchCheckedOut(branchName)) {
+        val defaultProblem = activeGraph.deleteBranchProblem(branchName)
+        if (defaultProblem != null) {
+            ActionLog.refused(activeGraph.repoName, command, defaultProblem)
+            ConfirmationDialog.showMessageDialog("Cannot delete default branch", defaultProblem)
+        } else if (activeGraph.isBranchCheckedOut(branchName)) {
             ActionLog.refused(activeGraph.repoName, command, "cannot delete the branch which is currently checked out")
             ConfirmationDialog.showMessageDialog(
                 "Cannot delete checked out branch",
@@ -1069,8 +1073,18 @@ fun startApp() {
             )
         } else {
             ActionLog.record(activeGraph, command) { activeGraph.deleteBranch(branchName) }
-            updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches())
+            updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches(), activeGraph.defaultBranch)
         }
+    }
+
+    doWhenGuardedButtonClicked("defaultBranchButton", "set default branch") {
+        val branchName = getSelectedOption("defaultBranchInput")
+        if (activeGraph.setDefaultBranch(branchName)) {
+            ActionLog.ok(activeGraph.repoName, "set default branch", branchName)
+        } else {
+            ActionLog.refused(activeGraph.repoName, "set default branch", "branch does not exist")
+        }
+        updateBranchSelects(activeGraph.getBranches(), activeGraph.getRemoteBranches(), activeGraph.defaultBranch)
     }
 
     doWhenGuardedButtonClicked("resetBranchButton", "git reset --hard") {
@@ -1172,7 +1186,7 @@ fun startApp() {
     }
 }
 
-fun updateBranchSelects(branches: List<AbstractBranch>, remoteBranches: List<AbstractBranch> = emptyList()) {
+fun updateBranchSelects(branches: List<AbstractBranch>, remoteBranches: List<AbstractBranch> = emptyList(), defaultBranch: String? = null) {
     val branchNames = branches
         .map { it.id }
         .filter { it != "HEAD" }
@@ -1183,6 +1197,8 @@ fun updateBranchSelects(branches: List<AbstractBranch>, remoteBranches: List<Abs
         .filter { it !in branchNames }
     UiControl.setSelectOptions("checkoutBranchInput", branchNames + remoteOnly + remoteBranches.map { it.id })
     UiControl.setSelectOptions("deleteBranchInput", branchNames)
+    UiControl.setSelectOptions("defaultBranchInput", branchNames)
+    document.getElementById("defaultBranchLabel")?.textContent = "Default branch: ${defaultBranch ?: "-"}"
     UiControl.setSelectOptions("mergeBranchInput", branchNames)
     UiControl.setSelectOptions("rebaseBranchInput", branchNames)
 }

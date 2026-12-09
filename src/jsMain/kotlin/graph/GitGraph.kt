@@ -7,6 +7,7 @@ import konvajs.Circle
 import konvajs.CircleConfig
 import konvajs.Layer
 import reflog.Reflog
+import refs.DefaultBranch
 import reflog.ReflogEntry
 import reflog.ReflogMessages
 import components.jso
@@ -43,6 +44,17 @@ class GitGraph(
     // HEAD reflog, newest first (ADR 0011). Only commands on this repo write to it, never push/fetch into it.
     private var reflog: List<ReflogEntry> = emptyList()
     private var reflogMuted = false
+
+    /** Explicit default branch (ADR 0005 amendment): independent of HEAD; clones check it out. */
+    var defaultBranch: String = DefaultBranch.INITIAL
+        private set
+
+    /** Makes [name] the default branch; false if no such local branch. HEAD and the reflog are untouched. */
+    fun setDefaultBranch(name: String): Boolean {
+        if (localBranches().none { it.id == name }) return false
+        defaultBranch = name
+        return true
+    }
     private var highlightRing: Circle? = null
 
     /** The HEAD reflog, newest first: index n is `HEAD@{n}`. */
@@ -1240,6 +1252,9 @@ class GitGraph(
     fun deleteTag(tagName: String) = deleteRef(tagName, tags)
     fun deleteBranch(branchName: String) = deleteRef(branchName, branches)
 
+    /** Refusal text for deleting [branchName] (the default branch cannot be deleted); null when allowed. */
+    fun deleteBranchProblem(branchName: String): String? = DefaultBranch.deleteProblem(branchName, defaultBranch)
+
     fun isBranchCheckedOut(branchName: String): Boolean = findBranch(branchName)?.isCheckedOut() ?: false
 
     /** Returns why [branchName] cannot be used as a new branch name (Git ref-name rules, ADR 0007), or null if it is fine. */
@@ -1388,6 +1403,7 @@ class GitGraph(
         globalCommitNumber = 0
         globalSwimlaneCounter = 0
         head = Head(Commit("", 0, 0, config = config))
+        defaultBranch = DefaultBranch.INITIAL
         initGraph()
         layer.batchDraw()
     }
@@ -1402,9 +1418,8 @@ class GitGraph(
         val keptCommits = source.commits.filter { !it.isLostInReflog }
         val keptIds = keptCommits.map { it.id }.toSet()
         val localBranches = source.branches.filter { it.targetCommitId in keptIds }
-        val currentId = source.head.targetBranchId
-        val localBranch = localBranches.firstOrNull { it.id == currentId }
-            ?: localBranches.firstOrNull { it.id == "main" }
+        val localBranch = localBranches.firstOrNull { it.id == defaultBranch }
+            ?: localBranches.firstOrNull { it.id == DefaultBranch.INITIAL }
             ?: localBranches.firstOrNull()
         return RepoSnapshot(
             repoName = cloneName,
@@ -1417,6 +1432,7 @@ class GitGraph(
             tags = source.tags.filter { it.targetCommitId in keptIds },
             head = HeadSnapshot(targetBranchId = localBranch?.id, detachedCommitId = null),
             remoteBranches = localBranches.map { RemoteBranchSnapshot(it.id, it.targetCommitId) },
+            defaultBranch = localBranch?.id,
             reflog = listOf(ReflogEntry(localBranch?.targetCommitId ?: keptCommits.firstOrNull()?.id ?: "", ReflogMessages.clone(repoName)))
         )
     }
@@ -1466,7 +1482,8 @@ class GitGraph(
             tags = tagSnapshots,
             head = headSnapshot,
             remoteBranches = remoteBranchSnapshots,
-            reflog = reflog
+            reflog = reflog,
+            defaultBranch = defaultBranch
         )
     }
 
@@ -1594,6 +1611,9 @@ class GitGraph(
         }
         head.render(layer)
         branches.add(head)
+        defaultBranch = DefaultBranch.resolve(
+            snapshot.defaultBranch, localBranches().map { it.id }, head.targetBranch?.id
+        ) ?: DefaultBranch.INITIAL
 
         updateRegionBounds()
         layer.batchDraw()
