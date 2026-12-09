@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 17:24 -- Modeling / Captured: git-canvas-dmnkj - Clone checks out the origin's default branch
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** Repos get an explicit, persisted default branch (initially `main`, set in the Refs tab, rename follows, delete refused); a clone checks out the origin's default branch instead of the origin's current checkout, as with hosted bare repos in real Git. No origin/HEAD label for now.
+
+---
+
 ## 2026-12-09 16:19 -- Work session ended
 
 **Type:** Work / Session end
