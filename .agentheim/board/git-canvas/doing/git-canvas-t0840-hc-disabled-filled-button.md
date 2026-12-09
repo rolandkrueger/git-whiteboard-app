@@ -1,7 +1,7 @@
 ---
 id: git-canvas-t0840
 title: In high-contrast mode, make disabled filled buttons (e.g. the Add Repository confirm button) look disabled - not a black fill with an invisible dashed border
-status: todo
+status: doing
 type: bug
 context: git-canvas
 created: 2026-12-09
