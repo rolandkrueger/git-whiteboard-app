@@ -1,7 +1,7 @@
 ---
 id: git-canvas-e9ggv
 title: When git gc keeps lost commits because the reflog still refers to them, tell the user which ones and that Expire reflog lets gc remove them
-status: todo
+status: doing
 type: feature
 context: git-canvas
 created: 2026-12-09

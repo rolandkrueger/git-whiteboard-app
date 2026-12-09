@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 08:25 -- Batch started: [git-canvas-e9ggv]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-e9ggv - When git gc keeps lost commits because the reflog still refers to them, tell the user which ones and that Expire reflog lets gc remove them
+**Parallel:** no (1 worker; git-canvas-fy2ag/q931w not yet committed by a concurrent modeling session, left alone)
+
+---
+
 ## 2026-12-09 08:24 -- Modeling / Captured: git-canvas-fy2ag, git-canvas-q931w, git-canvas-hjg4q - High-contrast mode
 
 **Type:** Modeling / Capture
