@@ -69,10 +69,14 @@
         }
 
         .reflogList {
-            max-height: 60vh;
+            /* Keep the list (and its scrollbar) inside the viewport together with the recovery controls below;
+               contain the wheel so the list scrolls to its end before the surrounding panel moves. */
+            max-height: 40vh;
             overflow-y: auto;
+            overscroll-behavior: contain;
             font-family: "Courier New", monospace;
-            font-size: 0.8rem;
+            font-size: 1rem;
+            font-weight: bold;
         }
 
         .reflogEntry {

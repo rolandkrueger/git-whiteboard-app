@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 0
 - **Todo:** 1
-- **Doing:** 1
-- **Done:** 50
+- **Doing:** 0
+- **Done:** 51
 <!-- task-counts:end -->
 
 ### Todo
@@ -23,11 +23,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **git-canvas-hknw8** — Make the Reflog tab readable on a projector (entries 1rem bold) and fix the reflog list so older entries can be reached by scrolling (bug) — `doing/git-canvas-hknw8-reflog-tab-readability-and-scrolling.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **git-canvas-hknw8** — Make the Reflog tab readable on a projector (entries 1rem bold) and fix the reflog list so older entries can be reached by scrolling (bug) — `done/git-canvas-hknw8-reflog-tab-readability-and-scrolling.md`
 - **git-canvas-yk03x** — Show the app's current version number (the Gradle project version) in the control panel's About tab (feature) — `done/git-canvas-yk03x-show-version-in-about-tab.md`
 - **git-canvas-eakvx** — Recover from a reflog entry - create a branch at it, check it out detached, or reset the current branch to it (feature) — `done/git-canvas-eakvx-recover-from-reflog-entry.md`
 - **git-canvas-hbw7k** — Let the reflog protect lost commits from git gc, and add an "Expire reflog" command that clears it so gc can remove them (feature) — `done/git-canvas-hbw7k-reflog-protects-commits-from-gc.md`

@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 08:17 -- Task verified and completed: git-canvas-hknw8 - Make the Reflog tab readable on a projector (entries 1rem bold) and fix the reflog list so older entries can be reached by scrolling
+
+**Type:** Work / Task completion
+**Task:** git-canvas-hknw8 - Make the Reflog tab readable on a projector (entries 1rem bold) and fix the reflog list so older entries can be reached by scrolling
+**Summary:** reflog entries 1rem bold; reflog list fits the viewport and contains wheel scrolling
+**Duration:** ~8m
+**Verification:** PASS (iteration 1)
+**Files changed:** 1
+**Tests added:** 0
+**ADRs written:** none
+
+---
+
 ## 2026-12-09 08:14 -- Task verified and completed: git-canvas-yk03x - Show the app's current version number (the Gradle project version) in the control panel's About tab
 
 **Type:** Work / Task completion
