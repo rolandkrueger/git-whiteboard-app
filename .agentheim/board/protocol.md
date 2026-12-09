@@ -5,6 +5,23 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 08:17 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** ~15m (batch start 08:11 to session end)
+**Completed:** 2 (first-try PASS: 2, re-dispatched: 0, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Dispatches:** git-canvas-yk03x: 1, git-canvas-hknw8: 1
+**Commits:** 4 (1 batch start, 2 task commits, 1 session end)
+**Vision-conformance:** none — batch aligns with vision
+**Batch mix:** 100% product-facing / 0% harness / 0% bookkeeping (2 tasks)
+**Carry-over:** none — working tree clean
+**Notes:** hknw8: a hard scroll failure did not reproduce in headless Chromium; the defect found was the 60vh list overflowing the viewport bottom (scrollbar/oldest entries off-screen) with wheel chaining into the panel — fixed with max-height 40vh + overscroll-behavior: contain, verified at 1024x768, 1280x720, 1280x800, 1920x1080. Its [human-eye] projector-readability criterion is pending the builder's eye-check. The checkpoint verb again refused `.agentheim/` paths as bookkeeping-path; the conductor staged the task moves explicitly. Merged develop rebuilt green (allTests, webpack, jvmJar, asciidoctor).
+
+---
+
 ## 2026-12-09 08:17 -- Task verified and completed: git-canvas-hknw8 - Make the Reflog tab readable on a projector (entries 1rem bold) and fix the reflog list so older entries can be reached by scrolling
 
 **Type:** Work / Task completion
