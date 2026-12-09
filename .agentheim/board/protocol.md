@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 08:09 -- Modeling / Captured: git-canvas-hknw8 - Reflog tab readability and scrolling
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** Reflog entries are raised to 1rem bold for projector use, and the reflog list's broken scrolling is fixed so the oldest entries can be reached and selected.
+
+---
+
 ## 2026-12-09 08:03 -- Modeling / Captured: git-canvas-yk03x - Show the app's current version number in the About tab
 
 **Type:** Modeling / Capture
