@@ -5,6 +5,23 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 09:33 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** 1h08m (first batch start 08:25 to session end)
+**Completed:** 4 (first-try PASS: 2, re-dispatched: 2, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Dispatches:** git-canvas-e9ggv: 1, git-canvas-fy2ag: 2, git-canvas-kyz2y: 1, git-canvas-q931w: 2
+**Commits:** 9 (4 batch starts, 4 task commits, 1 session end)
+**Vision-conformance:** none — batch aligns with vision
+**Batch mix:** 75% product-facing / 25% harness / 0% bookkeeping (4 tasks)
+**Carry-over:** none — working tree clean
+**Notes:** Tasks arrived mid-run from a concurrent modeling session; the first claim of fy2ag was refused (INDEX Todo count 0) because its task files were not yet committed, and it was claimed once that session committed. The e9ggv squash-merge hit a false conflict: git's directory-rename detection treated doing/ -> done/ as a folder rename and moved the concurrently-claimed fy2ag task with it; resolved with `git reset --hard HEAD` (main tree had no foreign changes) and `git -c merge.directoryRenames=false merge --squash`, used for all later merges. fy2ag failed verification once (style switch not callable, reflog selection lost on switch, widths/fonts not centralised) and its iteration-2 check-6c finding was resolved by the builder choosing a prose-only, unenforced marker for ADR 0012's no-visual-literals rule. q931w failed once (high-contrast colours leaked into stored commit colours and share links); fixed in iteration 2. q931w's [human-eye] criterion is pending the builder's eye-check (greyscale screenshots in the session scratchpad). The checkpoint verb again refused `.agentheim/` paths; the conductor staged them explicitly. A `git add` slip left fy2ag's bookkeeping out of its task commit; it was amended into the same unpushed commit.
+
+---
+
 ## 2026-12-09 09:32 -- Task verified and completed: git-canvas-q931w - Add a high-contrast mode for the canvas - a General-tab checkbox remembered in localStorage that draws labels, commits and edges so they stay distinguishable on a poor projector and for colour-blind viewers
 
 **Type:** Work / Task completion
