@@ -11,18 +11,18 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 0
-- **Todo:** 1
-- **Doing:** 0
+- **Todo:** 0
+- **Doing:** 1
 - **Done:** 55
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
-- **git-canvas-hjg4q** — Extend the high-contrast mode to the control panel (tabs, buttons, inputs, reflog list, dialogs) (feature) — `todo/git-canvas-hjg4q-high-contrast-control-panel.md`
 <!-- todo-list:end -->
 
 ### Doing
 <!-- doing-list:start -->
+- **git-canvas-hjg4q** — Extend the high-contrast mode to the control panel (tabs, buttons, inputs, reflog list, dialogs) (feature) — `doing/git-canvas-hjg4q-high-contrast-control-panel.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
