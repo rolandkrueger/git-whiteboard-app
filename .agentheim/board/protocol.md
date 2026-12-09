@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 08:13 -- Modeling / Captured: git-canvas-e9ggv - git gc explains kept lost commits
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** After `Run garbage collection`, a message dialog names the lost commits gc kept because the reflog still refers to them and points to `Expire reflog`. Triggered by a report of gc "not removing" z7, which was correct behaviour (ADR 0011).
+
+---
+
 ## 2026-12-09 08:10 -- Batch started: [git-canvas-hknw8, git-canvas-yk03x]
 
 **Type:** Work / Batch start

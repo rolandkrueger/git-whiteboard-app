@@ -11,13 +11,14 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 0
-- **Todo:** 0
+- **Todo:** 1
 - **Doing:** 2
 - **Done:** 49
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
+- **git-canvas-e9ggv** — When git gc keeps lost commits because the reflog still refers to them, tell the user which ones and that Expire reflog lets gc remove them (feature) — `todo/git-canvas-e9ggv-gc-explains-kept-lost-commits.md`
 <!-- todo-list:end -->
 
 ### Doing
