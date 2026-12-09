@@ -11,18 +11,18 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 0
-- **Todo:** 1
-- **Doing:** 0
+- **Todo:** 0
+- **Doing:** 1
 - **Done:** 57
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
-- **git-canvas-tfgbj** — In high-contrast mode, mark the checked-out branch label with a leading marker symbol ("▶ main") instead of only the *…* asterisks (feature) — `todo/git-canvas-tfgbj-hc-checked-out-branch-marker.md`
 <!-- todo-list:end -->
 
 ### Doing
 <!-- doing-list:start -->
+- **git-canvas-tfgbj** — In high-contrast mode, mark the checked-out branch label with a leading marker symbol ("▶ main") instead of only the *…* asterisks (feature) — `doing/git-canvas-tfgbj-hc-checked-out-branch-marker.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)

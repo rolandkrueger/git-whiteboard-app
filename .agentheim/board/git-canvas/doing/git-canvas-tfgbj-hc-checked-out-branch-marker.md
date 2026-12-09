@@ -1,7 +1,7 @@
 ---
 id: git-canvas-tfgbj
 title: In high-contrast mode, mark the checked-out branch label with a leading marker symbol ("▶ main") instead of only the *…* asterisks
-status: todo
+status: doing
 type: feature
 context: git-canvas
 created: 2026-12-09

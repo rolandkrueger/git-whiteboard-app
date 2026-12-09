@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 16:13 -- Batch started: [git-canvas-tfgbj]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-tfgbj - In high-contrast mode, mark the checked-out branch label with a leading marker symbol ("▶ main") instead of only the *…* asterisks
+**Parallel:** no (1 worker; only ready task)
+
+---
+
 ## 2026-12-09 16:12 -- Modeling / Captured: git-canvas-tfgbj - High-contrast marker for the checked-out branch
 
 **Type:** Modeling / Capture
