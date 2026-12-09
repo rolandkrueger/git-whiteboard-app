@@ -66,8 +66,11 @@ class GitGraph(
         else logHead(ReflogMessages.rebaseFinish(prefix, head.targetBranch!!.id))
     }
 
+    private var highlightedId: String? = null
+
     /** Rings the commit [id] in the graph (reflog entry hover/selection); null removes the ring. */
     fun highlightCommit(id: String?) {
+        highlightedId = id
         highlightRing?.destroy()
         highlightRing = null
         val commit = id?.let { findCommitFor(it) }
@@ -1325,6 +1328,8 @@ class GitGraph(
                 it.show(doShowLostCommits, layer)
             }
         }
+        // A ring on a lost commit must follow its visibility (no stale ring, no missing ring).
+        if (highlightedId != null) highlightCommit(highlightedId)
         layer.batchDraw()
     }
 

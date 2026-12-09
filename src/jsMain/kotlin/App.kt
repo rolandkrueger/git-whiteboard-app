@@ -627,7 +627,7 @@ fun startApp() {
             g.repoId = state.repoIds[index]
             g.restoreFromSnapshot(repoSnapshot)
             g.wasCleared = state.cleared[index]
-            g.showLostCommits(lostShown[g.repoId] ?: false)
+            g.showLostCommits(lostShown[g.repoId] ?: isCheckboxChecked("showLostCommitsCheckbox"))
             graphs.add(g)
         }
         for ((index, repoSnapshot) in state.snapshot.repos.withIndex()) {

@@ -5,6 +5,30 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 08:35 -- Task verified and completed: git-canvas-kyz2y - Fix the reflog highlight - selecting the entry of a lost commit (e.g. HEAD@{5} m6 after an amend) draws no ring around that commit
+
+**Type:** Work / Task completion
+**Task:** git-canvas-kyz2y - Fix the reflog highlight - selecting the entry of a lost commit (e.g. HEAD@{5} m6 after an amend) draws no ring around that commit
+**Summary:** reflog entries ring lost commits after a share-URL restore and follow the Show lost commits toggle
+**Duration:** ~7m
+**Verification:** PASS (iteration 1)
+**Files changed:** 2
+**Tests added:** 0
+**ADRs written:** none
+
+---
+
+## 2026-12-09 08:33 -- Verification failed: git-canvas-fy2ag - Collect the canvas's hard-coded colours, stroke widths and font sizes into one CanvasStyle object
+
+**Type:** Work / Verification failure
+**Task:** git-canvas-fy2ag - Collect the canvas's hard-coded colours, stroke widths and font sizes into one CanvasStyle object
+**Iteration:** 1 of 3
+**Reasons:** runtime style switch not callable and unexercised, restoreCanvas-based switch drops the reflog selection ring, no pending-conflict comparison, stroke widths/font sizes still hard-coded while README/ADR 0012 claim otherwise
+**Iteration hint:** likely-fixable
+**Next:** re-dispatched worker
+
+---
+
 ## 2026-12-09 08:29 -- Batch started: [git-canvas-kyz2y]
 
 **Type:** Work / Batch start
