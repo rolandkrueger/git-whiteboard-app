@@ -1,7 +1,7 @@
 ---
 id: git-canvas-dmnkj
 title: Give every repo an explicit default branch and let a clone check out the origin's default branch instead of whatever is currently checked out in the origin
-status: todo
+status: doing
 type: feature
 context: git-canvas
 created: 2026-12-09

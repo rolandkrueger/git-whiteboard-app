@@ -11,18 +11,18 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 0
-- **Todo:** 1
-- **Doing:** 0
+- **Todo:** 0
+- **Doing:** 1
 - **Done:** 58
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
-- **git-canvas-dmnkj** — Give every repo an explicit default branch and let a clone check out the origin's default branch instead of whatever is currently checked out in the origin (feature) — `todo/git-canvas-dmnkj-clone-checks-out-default-branch.md`
 <!-- todo-list:end -->
 
 ### Doing
 <!-- doing-list:start -->
+- **git-canvas-dmnkj** — Give every repo an explicit default branch and let a clone check out the origin's default branch instead of whatever is currently checked out in the origin (feature) — `doing/git-canvas-dmnkj-clone-checks-out-default-branch.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)

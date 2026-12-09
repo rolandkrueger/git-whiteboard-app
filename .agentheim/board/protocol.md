@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 17:27 -- Batch started: [git-canvas-dmnkj]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-dmnkj - Give every repo an explicit default branch and let a clone check out the origin's default branch instead of whatever is currently checked out in the origin
+**Parallel:** no (1 worker; only ready task)
+
+---
+
 ## 2026-12-09 17:24 -- Modeling / Captured: git-canvas-dmnkj - Clone checks out the origin's default branch
 
 **Type:** Modeling / Capture
