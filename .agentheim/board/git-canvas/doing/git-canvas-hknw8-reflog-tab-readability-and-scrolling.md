@@ -1,7 +1,7 @@
 ---
 id: git-canvas-hknw8
 title: Make the Reflog tab readable on a projector (entries 1rem bold) and fix the reflog list so older entries can be reached by scrolling
-status: todo
+status: doing
 type: bug
 context: git-canvas
 created: 2026-12-09

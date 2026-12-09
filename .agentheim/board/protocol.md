@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 08:10 -- Batch started: [git-canvas-hknw8, git-canvas-yk03x]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-hknw8 - Make the Reflog tab readable on a projector (entries 1rem bold) and fix the reflog list so older entries can be reached by scrolling, git-canvas-yk03x - Show the app's current version number (the Gradle project version) in the control panel's About tab
+**Parallel:** yes (2 workers; both touch index.html/App.kt, merged sequentially)
+
+---
+
 ## 2026-12-09 08:09 -- Modeling / Captured: git-canvas-hknw8 - Reflog tab readability and scrolling
 
 **Type:** Modeling / Capture

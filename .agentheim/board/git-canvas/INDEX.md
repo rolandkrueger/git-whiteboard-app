@@ -11,19 +11,19 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 0
-- **Todo:** 2
-- **Doing:** 0
+- **Todo:** 0
+- **Doing:** 2
 - **Done:** 49
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
-- **git-canvas-hknw8** — Make the Reflog tab readable on a projector (entries 1rem bold) and fix the reflog list so older entries can be reached by scrolling (bug) — `todo/git-canvas-hknw8-reflog-tab-readability-and-scrolling.md`
-- **git-canvas-yk03x** — Show the app's current version number (the Gradle project version) in the control panel's About tab (feature) — `todo/git-canvas-yk03x-show-version-in-about-tab.md`
 <!-- todo-list:end -->
 
 ### Doing
 <!-- doing-list:start -->
+- **git-canvas-yk03x** — Show the app's current version number (the Gradle project version) in the control panel's About tab (feature) — `doing/git-canvas-yk03x-show-version-in-about-tab.md`
+- **git-canvas-hknw8** — Make the Reflog tab readable on a projector (entries 1rem bold) and fix the reflog list so older entries can be reached by scrolling (bug) — `doing/git-canvas-hknw8-reflog-tab-readability-and-scrolling.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)

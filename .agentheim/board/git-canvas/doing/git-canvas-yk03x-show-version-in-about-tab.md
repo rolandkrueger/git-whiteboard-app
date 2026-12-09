@@ -1,7 +1,7 @@
 ---
 id: git-canvas-yk03x
 title: Show the app's current version number (the Gradle project version) in the control panel's About tab
-status: todo
+status: doing
 type: feature
 context: git-canvas
 created: 2026-12-09
