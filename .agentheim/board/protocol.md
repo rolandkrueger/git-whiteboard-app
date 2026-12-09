@@ -5,6 +5,23 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 16:09 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** 6m (batch start 16:03 to session end)
+**Completed:** 1 (first-try PASS: 1, re-dispatched: 0, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Dispatches:** git-canvas-t0840: 1
+**Commits:** 3 (1 batch start, 1 task commit, 1 session end)
+**Vision-conformance:** none — batch aligns with vision
+**Batch mix:** 100% product-facing / 0% harness / 0% bookkeeping (1 task)
+**Carry-over:** left behind (user WIP, 1 file)
+**Notes:** The worker substituted a computed-style comparison for the standard-mode screenshot criterion; the verifier took the screenshots itself (byte-identical) and confirmed the HC disabled look, unchanged enabled/hover styles and 0 axe-core color-contrast violations.
+
+---
+
 ## 2026-12-09 16:09 -- Task verified and completed: git-canvas-t0840 - In high-contrast mode, make disabled filled buttons (e.g. the Add Repository confirm button) look disabled - not a black fill with an invisible dashed border
 
 **Type:** Work / Task completion
