@@ -1,11 +1,11 @@
 ---
 id: git-canvas-tfgbj
 title: In high-contrast mode, mark the checked-out branch label with a leading marker symbol ("▶ main") instead of only the *…* asterisks
-status: doing
+status: done
 type: feature
 context: git-canvas
 created: 2026-12-09
-completed:
+completed: 2026-12-09
 depends_on: []
 blocks: []
 tags: [high-contrast, accessibility, projector, style, labels]
@@ -67,3 +67,19 @@ The label look itself (dark fill, white bold text, border) stays the same.
   `src/commonMain/kotlin/style/HighContrast.kt`, styles in `components/CanvasStyle.kt`.
 - Port 9090 may be taken by another process during verification; use another port or static
   serving of the webpack output.
+
+## Outcome
+Added `CanvasStyle.activeLabelMarker` (null in Standard, `HighContrast.ACTIVE_MARKER` in HighContrastStyle) and the pure
+`activeLabelText(name, marker)` in `commonMain` `style/HighContrast.kt` (commonTest added); `CommitLabel.isActive` uses them.
+Manual "High Contrast" section and the git-canvas README updated.
+
+- Glyph: U+25B6 + U+FE0E (written as `\u` escapes). It renders as a monochrome white triangle on the dark pill in headless
+  Chrome 158 on macOS (screenshot checked), so the U+25BA fallback was not needed.
+- Konva text values (headless Chrome, static serving): HC, feature checked out: `▶︎ feature/very-long-name`, `main`, `HEAD`;
+  HC after checking out main: `feature/very-long-name`, `▶︎ main`; HC detached HEAD: no label with marker.
+  Standard: `*feature/very-long-name*` / `main`; after toggling HC off: `*main*` and `feature/very-long-name`; detached: no asterisks.
+  Toggle applies immediately; no console errors.
+- Fit (text width vs rect width, left padding 5): HC `▶︎ main` 61 vs 87 (fits); HC `▶︎ feature/very-long-name` 245 vs 285
+  (fits). The box is ~20px roomy because the zero-width U+FE0E is counted by the character-based width; accepted.
+- Standard screenshot of a two-branch scenario is byte-identical to one from an older build (std path is `*name*` unchanged).
+- Share links/snapshots untouched (view-only). Full build `allTests jsBrowserProductionWebpack jvmJar asciidoctor` green.

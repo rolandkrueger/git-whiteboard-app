@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 0
 - **Todo:** 0
-- **Doing:** 1
-- **Done:** 57
+- **Doing:** 0
+- **Done:** 58
 <!-- task-counts:end -->
 
 ### Todo
@@ -22,11 +22,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **git-canvas-tfgbj** — In high-contrast mode, mark the checked-out branch label with a leading marker symbol ("▶ main") instead of only the *…* asterisks (feature) — `doing/git-canvas-tfgbj-hc-checked-out-branch-marker.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **git-canvas-tfgbj** — In high-contrast mode, mark the checked-out branch label with a leading marker symbol ("▶ main") instead of only the *…* asterisks (feature) — `done/git-canvas-tfgbj-hc-checked-out-branch-marker.md`
 - **git-canvas-t0840** — In high-contrast mode, make disabled filled buttons (e.g. the Add Repository confirm button) look disabled - not a black fill with an invisible dashed border (bug) — `done/git-canvas-t0840-hc-disabled-filled-button.md`
 - **git-canvas-hjg4q** — Extend the high-contrast mode to the control panel (tabs, buttons, inputs, reflog list, dialogs) (feature) — `done/git-canvas-hjg4q-high-contrast-control-panel.md`
 - **git-canvas-q931w** — Add a high-contrast mode for the canvas - a General-tab checkbox remembered in localStorage that draws labels, commits and edges so they stay distinguishable on a poor projector and for colour-blind viewers (feature) — `done/git-canvas-q931w-high-contrast-canvas.md`

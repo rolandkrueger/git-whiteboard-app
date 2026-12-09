@@ -8,6 +8,7 @@ import konvajs.RectConfig
 import konvajs.Text
 import konvajs.TextConfig
 import style.LabelLook
+import style.activeLabelText
 
 abstract class CommitLabel protected constructor(
     private val text: String,
@@ -38,7 +39,7 @@ abstract class CommitLabel protected constructor(
 
     var isActive: Boolean = false
         set(value) {
-            val displayText = if (value) "*${text}*" else text
+            val displayText = if (value) activeLabelText(text, CanvasStyle.active.activeLabelMarker) else text
             textObject.fontStyle(if (value || look.bold) "bold" else "normal")
             textObject.text(displayText)
             labelWidth = calcLabelWidth(displayText, CanvasStyle.active.labelCharWidth)

@@ -40,4 +40,10 @@ class HighContrastTest {
             assertTrue(Contrast.ratio(look.fill, look.text) >= 7.0, "$kind text contrast")
         }
     }
+
+    @Test
+    fun activeLabelTextUsesAsterisksWithoutMarkerAndLeadingMarkerWith() {
+        assertEquals("*main*", activeLabelText("main", null))
+        assertEquals("\u25B6\uFE0E main", activeLabelText("main", HighContrast.ACTIVE_MARKER))
+    }
 }

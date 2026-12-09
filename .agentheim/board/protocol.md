@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 16:19 -- Task verified and completed: git-canvas-tfgbj - In high-contrast mode, mark the checked-out branch label with a leading marker symbol ("▶ main") instead of only the *…* asterisks
+
+**Type:** Work / Task completion
+**Task:** git-canvas-tfgbj - In high-contrast mode, mark the checked-out branch label with a leading marker symbol ("▶ main") instead of only the *…* asterisks
+**Summary:** high-contrast mode marks the checked-out branch with a leading marker glyph
+**Duration:** ~7m
+**Verification:** PASS (iteration 1)
+**Files changed:** 6
+**Tests added:** 1
+**ADRs written:** none
+
+---
+
 ## 2026-12-09 16:13 -- Batch started: [git-canvas-tfgbj]
 
 **Type:** Work / Batch start

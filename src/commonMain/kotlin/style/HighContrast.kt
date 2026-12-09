@@ -35,6 +35,9 @@ object HighContrast {
         "#1B5E20"  // dark green
     )
 
+    /** BLACK RIGHT-POINTING TRIANGLE + text presentation selector, so it is never drawn as a coloured emoji. */
+    const val ACTIVE_MARKER = "\u25B6\uFE0E"
+
     fun idTextFor(fill: String): String = Contrast.bestTextOn(fill)
 
     val labelLooks: Map<LabelKind, LabelLook> = mapOf(
@@ -44,3 +47,6 @@ object HighContrast {
         LabelKind.HEAD to LabelLook("#FFD400", INK, INK, 4, dashed = false, cornerRadius = 12, bold = true)
     )
 }
+
+/** Display text of the checked-out branch label: `*name*` without a [marker], `<marker> name` with one. */
+fun activeLabelText(name: String, marker: String?): String = if (marker == null) "*$name*" else "$marker $name"

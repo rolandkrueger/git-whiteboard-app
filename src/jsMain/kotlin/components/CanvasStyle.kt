@@ -19,6 +19,8 @@ data class CanvasStyle(
     val labelFontSize: Int,
     /** Advance width per character used to size a label pill (Courier New at [labelFontSize]). */
     val labelCharWidth: Int,
+    /** Leading marker of the checked-out branch label; null keeps the `*name*` form. */
+    val activeLabelMarker: String?,
     val mutedLabelFill: String,
     /** Text colour of a muted label; null keeps the label's own text colour. */
     val mutedLabelText: String?,
@@ -87,6 +89,7 @@ data class CanvasStyle(
             remoteLabel = LabelLook("rgba(255,255,255,0.01)", "#B71C1C", "#B71C1C", 1, dashed = true, cornerRadius = 5),
             labelFontSize = 16,
             labelCharWidth = 10,
+            activeLabelMarker = null,
             mutedLabelFill = "#9E9E9E",
             mutedLabelText = null,
             commitStroke = "#423462",
@@ -145,6 +148,7 @@ data class CanvasStyle(
                 remoteLabel = looks.getValue(LabelKind.REMOTE_TRACKING),
                 labelFontSize = 17,
                 labelCharWidth = 11,
+                activeLabelMarker = HighContrast.ACTIVE_MARKER,
                 mutedLabelFill = "#BDBDBD",
                 mutedLabelText = HighContrast.INK,
                 commitStroke = HighContrast.INK,
