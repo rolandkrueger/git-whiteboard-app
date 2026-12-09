@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 16:12 -- Modeling / Captured: git-canvas-tfgbj - High-contrast marker for the checked-out branch
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** In high-contrast mode all branch labels are bold, so the checked-out branch differs only by *…*. Builder chose a leading marker glyph ("▶ main") from the active CanvasStyle; standard mode keeps *main*.
+
+---
+
 ## 2026-12-09 16:09 -- Work session ended
 
 **Type:** Work / Session end
