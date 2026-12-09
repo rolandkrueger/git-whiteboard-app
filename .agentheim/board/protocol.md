@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 16:03 -- Modeling / Captured: git-canvas-t0840 - High-contrast disabled filled buttons
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** In high-contrast mode, disabled filled Bulma buttons keep the black variant fill (CSS specificity), so their dashed border is invisible; they must get the same visible disabled look as outlined buttons. Follow-up to the git-canvas-hjg4q verifier observation.
+
+---
+
 ## 2026-12-09 15:59 -- Work session ended
 
 **Type:** Work / Session end
