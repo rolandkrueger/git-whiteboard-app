@@ -61,3 +61,12 @@ high-contrast look needs one place that decides how the canvas is drawn.
 - The choice is remembered in `localStorage` (`ui/ViewSettingStore`, the only storage access;
   failures read as standard mode) and applied before the first repo is drawn. The General-tab
   checkbox calls `switchCanvasStyle`. It stays out of snapshots, undo, the action log and links.
+
+## Amendment (git-canvas-hjg4q): the control panel follows the same setting
+
+- The one `High contrast` checkbox also styles the Bulma control panel and dialogs. `switchCanvasStyle`
+  and the startup restore call `applyPanelContrast`, which toggles the class `high-contrast` on `<body>`;
+  the CSS lives in the `<style>` block of `index.html`, scoped under that class. There is no second
+  setting and no extra storage.
+- The panel CSS is outside the "no visual literals outside CanvasStyle" rule, which concerns the Konva canvas.
+- Standard mode is untouched: without the class no new rule applies.

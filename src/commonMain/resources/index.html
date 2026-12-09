@@ -98,6 +98,220 @@
         .help {
             font-size: 1rem;
         }
+
+        /* High-contrast control panel (git-canvas-hjg4q). Everything is scoped to body.high-contrast, set by
+           App.kt together with the canvas style; standard mode is untouched. Light look: black on white,
+           thick black borders, fully opaque, bold at the unchanged size. States that must not rely on colour:
+           active tab = thick underline, focus = thick outline, disabled = dashed border + strike-through,
+           selected reflog entry = inverted row + thick outline. */
+        .high-contrast .controlPanel {
+            opacity: 1;
+            background-color: #fff;
+            color: #000;
+            border-right: 4px solid #000;
+            box-shadow: none;
+        }
+
+        .high-contrast .controlPanel,
+        .high-contrast .modal-card {
+            font-weight: 700;
+            color: #000;
+        }
+
+        .high-contrast .controlPanel strong,
+        .high-contrast .controlPanel .title,
+        .high-contrast .controlPanel .subtitle,
+        .high-contrast .controlPanel .label,
+        .high-contrast .controlPanel .content,
+        .high-contrast .controlPanel .help,
+        .high-contrast .controlPanel .panel-block,
+        .high-contrast .controlPanel .checkbox,
+        .high-contrast .controlPanel .has-text-weight-bold,
+        .high-contrast #activeRepoLabel,
+        .high-contrast .modal-card-title,
+        .high-contrast .modal-card .label,
+        .high-contrast .modal-card .help,
+        .high-contrast .modal-card .checkbox {
+            color: #000 !important;
+            font-weight: 700 !important;
+        }
+
+        .high-contrast .controlPanel .help.is-danger,
+        .high-contrast .modal-card .help.is-danger {
+            color: #8a0000 !important;
+        }
+
+        .high-contrast .controlPanel hr {
+            background-color: #000;
+        }
+
+        .high-contrast .controlPanel code,
+        .high-contrast .modal-card code {
+            background-color: #e8e8e8;
+            color: #000;
+            font-weight: 700;
+        }
+
+        .high-contrast .controlPanel a:not(.button) {
+            color: #00008b;
+            text-decoration: underline;
+            font-weight: 700;
+        }
+
+        .high-contrast .controlPanel .box {
+            color: #000;
+            border: 3px solid #000;
+            box-shadow: none;
+        }
+
+        .high-contrast .controlPanel .notification {
+            background-color: #fff;
+            color: #000;
+            border: 3px solid #000;
+        }
+
+        /* Tabs: active tab has a thick underline and a box, inactive ones a thin line. */
+        .high-contrast .controlPanel .tabs ul {
+            border-bottom: 3px solid #000;
+        }
+
+        .high-contrast .controlPanel .tabs a,
+        .high-contrast .controlPanel .tabs a:hover {
+            color: #000;
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 1px solid #000;
+            background-color: transparent;
+        }
+
+        .high-contrast .controlPanel .tabs li.is-active a,
+        .high-contrast .controlPanel .tabs li.is-active a:hover {
+            color: #000;
+            border-bottom: 6px solid #000;
+            background-color: #e8e8e8;
+        }
+
+        /* Buttons: default and outlined = white with thick border; filled variants = inverted. */
+        .high-contrast .button,
+        .high-contrast .button:hover,
+        .high-contrast .button:focus,
+        .high-contrast .button:active,
+        .high-contrast .button:focus:not(:active) {
+            background-color: #fff !important;
+            color: #000 !important;
+            border: 3px solid #000 !important;
+            font-weight: 700;
+            box-shadow: none !important;
+            text-decoration: none;
+        }
+
+        .high-contrast .button:hover {
+            background-color: #d9d9d9 !important;
+        }
+
+        .high-contrast .button.is-success:not(.is-outlined),
+        .high-contrast .button.is-link:not(.is-outlined),
+        .high-contrast .button.is-danger:not(.is-outlined),
+        .high-contrast .button.is-warning:not(.is-outlined),
+        .high-contrast .button.is-info:not(.is-outlined),
+        .high-contrast .button.is-primary:not(.is-outlined) {
+            background-color: #000 !important;
+            color: #fff !important;
+        }
+
+        .high-contrast .button.is-success:not(.is-outlined):hover,
+        .high-contrast .button.is-link:not(.is-outlined):hover,
+        .high-contrast .button.is-danger:not(.is-outlined):hover,
+        .high-contrast .button.is-warning:not(.is-outlined):hover,
+        .high-contrast .button.is-info:not(.is-outlined):hover,
+        .high-contrast .button.is-primary:not(.is-outlined):hover {
+            background-color: #333 !important;
+        }
+
+        .high-contrast .button[disabled],
+        .high-contrast .button[disabled]:hover,
+        .high-contrast .button[disabled]:focus {
+            background-color: #fff !important;
+            color: #404040 !important;
+            border: 3px dashed #404040 !important;
+            text-decoration: line-through;
+            opacity: 1;
+        }
+
+        /* Inputs and selects */
+        .high-contrast .controlPanel .input,
+        .high-contrast .controlPanel select,
+        .high-contrast .modal-card .input {
+            background-color: #fff;
+            color: #000;
+            border: 3px solid #000;
+            font-weight: 700;
+            box-shadow: none;
+        }
+
+        .high-contrast .controlPanel .input::placeholder {
+            color: #595959;
+            opacity: 1;
+        }
+
+        .high-contrast .controlPanel .input[disabled],
+        .high-contrast .controlPanel select[disabled] {
+            background-color: #fff;
+            color: #404040;
+            border: 3px dashed #404040;
+            opacity: 1;
+        }
+
+        .high-contrast .controlPanel .select:not(.is-multiple):not(.is-loading)::after {
+            border-color: #000;
+        }
+
+        .high-contrast .controlPanel input[type="checkbox"] {
+            outline: 2px solid #000;
+            outline-offset: 1px;
+        }
+
+        /* Focus: thick outline, never colour alone */
+        .high-contrast :focus-visible {
+            outline: 4px solid #000 !important;
+            outline-offset: 3px;
+        }
+
+        /* Reflog list: selected entry is an inverted row with a thick outline; hover is underlined */
+        .high-contrast .reflogEntry {
+            font-weight: 700;
+        }
+
+        .high-contrast .reflogEntry:hover {
+            background-color: #e8e8e8;
+            text-decoration: underline;
+        }
+
+        .high-contrast .reflogEntry.is-selected {
+            background-color: #000;
+            color: #fff;
+            outline: 3px solid #000;
+            outline-offset: 1px;
+            text-decoration: none;
+        }
+
+        /* Dialogs */
+        .high-contrast .modal-card {
+            border: 4px solid #000;
+        }
+
+        .high-contrast .modal-card-head,
+        .high-contrast .modal-card-body,
+        .high-contrast .modal-card-foot {
+            background-color: #fff;
+            color: #000;
+            border-color: #000;
+        }
+
+        .high-contrast .modal-card-head,
+        .high-contrast .modal-card-foot {
+            border-width: 3px;
+        }
     </style>
 </head>
 <body>

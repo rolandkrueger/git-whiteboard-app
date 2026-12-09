@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 15:59 -- Task verified and completed: git-canvas-hjg4q - Extend the high-contrast mode to the control panel (tabs, buttons, inputs, reflog list, dialogs)
+
+**Type:** Work / Task completion
+**Task:** git-canvas-hjg4q - Extend the high-contrast mode to the control panel (tabs, buttons, inputs, reflog list, dialogs)
+**Summary:** high-contrast mode extends to the control panel and dialogs
+**Duration:** ~12m
+**Verification:** PASS (iteration 1)
+**Files changed:** 5
+**Tests added:** 0
+**ADRs written:** none (0012 amended)
+
+---
+
 ## 2026-12-09 15:49 -- Batch started: [git-canvas-hjg4q]
 
 **Type:** Work / Batch start

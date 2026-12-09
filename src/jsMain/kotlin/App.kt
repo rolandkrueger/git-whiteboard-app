@@ -58,7 +58,13 @@ private var canvasStyleSwitcher: ((components.CanvasStyle) -> Unit)? = null
 
 /** Switches the canvas style and re-renders every repo (ADR 0012); the entry point for the high-contrast toggle. */
 fun switchCanvasStyle(style: components.CanvasStyle) {
+    applyPanelContrast(style == components.CanvasStyle.HighContrastStyle)
     canvasStyleSwitcher?.invoke(style)
+}
+
+/** The control panel follows the canvas style through one root class (ADR 0012 amendment); see index.html. */
+private fun applyPanelContrast(on: Boolean) {
+    document.body?.classList?.toggle("high-contrast", on)
 }
 
 fun startApp() {
@@ -68,6 +74,7 @@ fun startApp() {
     // Restore the remembered canvas style before the first repo is drawn (view setting, ADR 0012)
     val highContrastRemembered = ui.ViewSettingStore.highContrast
     if (highContrastRemembered) components.CanvasStyle.switchTo(components.CanvasStyle.HighContrastStyle)
+    applyPanelContrast(highContrastRemembered)
     (document.getElementById("highContrastCheckbox") as? org.w3c.dom.HTMLInputElement)?.checked = highContrastRemembered
     // Create a container div for Konva and append it to the root element
     val containerDiv = document.createElement("div")
