@@ -1,7 +1,7 @@
 ---
 id: git-canvas-q931w
 title: Add a high-contrast mode for the canvas - a General-tab checkbox remembered in localStorage that draws labels, commits and edges so they stay distinguishable on a poor projector and for colour-blind viewers
-status: todo
+status: doing
 type: feature
 context: git-canvas
 created: 2026-12-09

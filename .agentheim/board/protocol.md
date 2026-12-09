@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 09:07 -- Batch started: [git-canvas-q931w]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-q931w - Add a high-contrast mode for the canvas - a General-tab checkbox remembered in localStorage that draws labels, commits and edges so they stay distinguishable on a poor projector and for colour-blind viewers
+**Parallel:** no (1 worker; only ready task)
+
+---
+
 ## 2026-12-09 09:07 -- Task verified and completed: git-canvas-fy2ag - Collect the canvas's hard-coded colours, stroke widths and font sizes into one CanvasStyle object, with no visible change, as groundwork for a high-contrast mode
 
 **Type:** Work / Task completion
