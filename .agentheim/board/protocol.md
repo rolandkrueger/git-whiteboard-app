@@ -5,6 +5,30 @@ Newest entries on top.
 
 ---
 
+## 2026-12-09 09:32 -- Task verified and completed: git-canvas-q931w - Add a high-contrast mode for the canvas - a General-tab checkbox remembered in localStorage that draws labels, commits and edges so they stay distinguishable on a poor projector and for colour-blind viewers
+
+**Type:** Work / Task completion
+**Task:** git-canvas-q931w - Add a high-contrast mode for the canvas - a General-tab checkbox remembered in localStorage that draws labels, commits and edges so they stay distinguishable on a poor projector and for colour-blind viewers
+**Summary:** high-contrast canvas mode, a General-tab checkbox remembered in localStorage
+**Duration:** ~35m
+**Verification:** PASS (iteration 2)
+**Files changed:** 15
+**Tests added:** 5
+**ADRs written:** none (0012 amended)
+
+---
+
+## 2026-12-09 09:26 -- Verification failed: git-canvas-q931w - Add a high-contrast mode for the canvas
+
+**Type:** Work / Verification failure
+**Task:** git-canvas-q931w - Add a high-contrast mode for the canvas
+**Iteration:** 1 of 3
+**Reasons:** BranchColors.nextColor()/HEAD_COLOR read the active style, so commits and branches created in high-contrast mode store HC colours in the model (share links, standard mode after switching back)
+**Iteration hint:** likely-fixable
+**Next:** re-dispatched worker
+
+---
+
 ## 2026-12-09 09:07 -- Batch started: [git-canvas-q931w]
 
 **Type:** Work / Batch start

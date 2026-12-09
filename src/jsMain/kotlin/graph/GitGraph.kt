@@ -785,6 +785,7 @@ class GitGraph(
                 radius = r + 7
                 stroke = components.CanvasStyle.active.conflictRingColor
                 strokeWidth = components.CanvasStyle.active.conflictRingWidth
+                components.CanvasStyle.active.conflictRingDash?.let { dash = it.toTypedArray<Number>() }
                 listening = false
             })
             layer.add(ring.asDynamic())

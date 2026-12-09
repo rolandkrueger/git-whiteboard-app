@@ -65,6 +65,10 @@ fun startApp() {
     // Reference Konva Core so its side effects (Konva.DD) are bundled before any Stage exists
     check(konvajs.Konva.DD != null) { "Konva.DD missing" }
     document.getElementById("appVersion")?.textContent = "Version ${BuildInfo.VERSION}"
+    // Restore the remembered canvas style before the first repo is drawn (view setting, ADR 0012)
+    val highContrastRemembered = ui.ViewSettingStore.highContrast
+    if (highContrastRemembered) components.CanvasStyle.switchTo(components.CanvasStyle.HighContrastStyle)
+    (document.getElementById("highContrastCheckbox") as? org.w3c.dom.HTMLInputElement)?.checked = highContrastRemembered
     // Create a container div for Konva and append it to the root element
     val containerDiv = document.createElement("div")
     containerDiv.id = "konvaContainer"
@@ -1155,6 +1159,10 @@ fun startApp() {
     }
 
     doWhenCheckboxClicked("showLostCommitsCheckbox") { activeGraph.showLostCommits(it) }
+    doWhenCheckboxClicked("highContrastCheckbox") { on ->
+        ui.ViewSettingStore.highContrast = on
+        switchCanvasStyle(if (on) components.CanvasStyle.HighContrastStyle else components.CanvasStyle.Standard)
+    }
 }
 
 fun updateBranchSelects(branches: List<AbstractBranch>, remoteBranches: List<AbstractBranch> = emptyList()) {

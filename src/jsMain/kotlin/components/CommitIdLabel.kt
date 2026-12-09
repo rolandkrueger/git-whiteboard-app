@@ -11,7 +11,7 @@ import konvajs.TextConfig
  * The commit ID drawn inside the commit circle. Short IDs (up to 3 characters) keep the classic 16 px look;
  * longer ones (e.g. `fl123**`) shrink the font, but not below [MIN_FONT_SIZE], so the box stays inside the circle.
  */
-class CommitIdLabel(id: String, center: Point) : Renderable {
+class CommitIdLabel(id: String, center: Point, textColor: String) : Renderable {
 
     private val textSize: Int = fontSizeFor(id)
     private val shrunk = id.length > CLASSIC_MAX_LENGTH
@@ -42,9 +42,14 @@ class CommitIdLabel(id: String, center: Point) : Renderable {
             text = id
             fontSize = textSize
             fontFamily = "Courier New"
-            fill = CanvasStyle.active.commitIdText
+            if (CanvasStyle.active.commitIdBold) fontStyle = "bold"
+            fill = textColor
         }
     )
+
+    fun setTextColor(color: String) {
+        textObject.fill(color)
+    }
 
     fun onDoubleClick(handler: () -> Unit) {
         rectangle.on("dblclick") { handler() }

@@ -16,17 +16,26 @@ class CommitCircle(
 
     var isLostInReflog: Boolean = false
         set(value) {
-            if (value) {
-                setColor(CanvasStyle.active.lostColor, CanvasStyle.active.lostColor)
-            } else {
-                setColor(CanvasStyle.active.commitStroke, commitColor)
-            }
             field = value
+            applyLook()
         }
 
     private var circle: Circle = createCircle()
 
-    private var idLabel: CommitIdLabel = CommitIdLabel(id, centerPosition)
+    private var idLabel: CommitIdLabel = CommitIdLabel(id, centerPosition, idTextColor())
+
+    private fun fillColor() = if (isLostInReflog) CanvasStyle.active.lostFill else CanvasStyle.active.commitFillFor(commitColor)
+    private fun idTextColor() = CanvasStyle.active.commitIdTextFor(fillColor())
+
+    private fun applyLook() {
+        val style = CanvasStyle.active
+        circle.stroke(if (isLostInReflog) style.lostStroke else style.commitStroke)
+        circle.fill(fillColor())
+        circle.dash(if (isLostInReflog) style.lostDash?.toTypedArray<Number>() ?: emptyArray() else emptyArray())
+        idLabel.setTextColor(idTextColor())
+        // Fade the conflict badge together with a lost commit.
+        badge?.fill(if (isLostInReflog) style.lostFill else style.conflictBadgeFill)
+    }
 
     /** Warning badge for a conflicting change (ADR 0006); null for unmarked commits. */
     private val badge: Circle? = if (conflicting) createBadge() else null
@@ -80,8 +89,8 @@ class CommitCircle(
                 offsetX = r
                 offsetY = r
                 radius = r
-                fill = if (isLostInReflog) CanvasStyle.active.lostColor else commitColor
-                stroke = if (isLostInReflog) CanvasStyle.active.lostColor else CanvasStyle.active.commitStroke
+                fill = fillColor()
+                stroke = if (isLostInReflog) CanvasStyle.active.lostStroke else CanvasStyle.active.commitStroke
                 strokeWidth = CanvasStyle.active.commitStrokeWidth
                 listening = true
             }
@@ -98,13 +107,6 @@ class CommitCircle(
     fun onDoubleClick(handler: () -> Unit) {
         circle.on("dblclick") { handler() }
         idLabel.onDoubleClick(handler)
-    }
-
-    fun setColor(stroke: String, fill: String) {
-        circle.stroke(stroke)
-        circle.fill(fill)
-        // Fade the conflict badge together with a lost commit.
-        badge?.fill(if (stroke == CanvasStyle.active.lostColor) CanvasStyle.active.lostColor else CanvasStyle.active.conflictBadgeFill)
     }
 
     /** Detaches the shapes but keeps them reusable, so a hidden lost commit can be shown again. */

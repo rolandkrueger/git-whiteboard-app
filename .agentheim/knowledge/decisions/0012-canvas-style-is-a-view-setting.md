@@ -26,7 +26,7 @@ high-contrast look needs one place that decides how the canvas is drawn.
    `Standard` style exists so far; `CanvasStyle.active` is the style in force.
 2. Components read `CanvasStyle.active` when they build their shapes. No hex or rgba literal
    remains in `components/` or in the canvas drawing code of `GitGraph.kt` / `App.kt`;
-   `BranchColors` takes its palette and HEAD colour from the active style. Stroke widths and
+   `BranchColors` always hands out the Standard palette and HEAD colour: colours stored in the model never depend on the active style. Stroke widths and
    font sizes are style fields too (commit circle, badges, ID box, labels, region border and
    header texts, origin connector). Not in the style by design: `"transparent"` (the region's
    no-fill value) and the fixed geometry (radii, offsets, `CommitIdLabel` font fitting), which
@@ -47,3 +47,17 @@ high-contrast look needs one place that decides how the canvas is drawn.
 - Colours already stored per branch in a snapshot are not recomputed by a switch; a style that
   needs another commit palette must map them at render time (decided in git-canvas-q931w).
 - The persisted setting (`localStorage`) and the checkbox belong to git-canvas-q931w.
+
+## Amendment (git-canvas-q931w): high-contrast style
+
+- `CanvasStyle.HighContrastStyle` is the second style. Pure colour data (WCAG `Contrast`, the
+  Okabe-Ito based `HighContrast.commitPalette`, the four `LabelLook`s) lives in `commonMain`
+  (`style/`) so commonTests can check contrast ratios and that label kinds differ in a non-hue
+  property; `CanvasStyle` (jsMain) reads from it.
+- Colours stored per branch in snapshots stay untouched; the style maps them at render time via
+  `commitFillFor` (standard HEAD colour -> ink; position in the standard palette -> same position in the high-contrast one).
+  The commit-ID text colour is derived per fill (`commitIdTextFor`), and the ID plate is dropped.
+- Label kinds are `LabelLook`s (fill, text, border, dash, corner radius) instead of single colours.
+- The choice is remembered in `localStorage` (`ui/ViewSettingStore`, the only storage access;
+  failures read as standard mode) and applied before the first repo is drawn. The General-tab
+  checkbox calls `switchCanvasStyle`. It stays out of snapshots, undo, the action log and links.

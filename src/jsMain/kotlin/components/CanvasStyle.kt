@@ -1,5 +1,9 @@
 package components
 
+import style.HighContrast
+import style.LabelKind
+import style.LabelLook
+
 /**
  * Every visual constant of the Konva canvas in one place (ADR-0012 view setting, not part of the graph model).
  * Components read [active] when they build their shapes; [switchTo] changes it and the app then re-renders all repos.
@@ -8,24 +12,29 @@ data class CanvasStyle(
     val branchPalette: List<String>,
     val headColor: String,
     // Labels
-    val branchLabelFill: String,
-    val tagLabelFill: String,
-    val headLabelFill: String,
-    val headLabelText: String,
-    val remoteLabelColor: String,
-    val labelText: String,
-    val labelBorder: String,
-    val labelBorderWidth: Int,
+    val branchLabel: LabelLook,
+    val tagLabel: LabelLook,
+    val headLabel: LabelLook,
+    val remoteLabel: LabelLook,
     val labelFontSize: Int,
-    val labelHollowFill: String,
+    /** Advance width per character used to size a label pill (Courier New at [labelFontSize]). */
+    val labelCharWidth: Int,
     val mutedLabelFill: String,
+    /** Text colour of a muted label; null keeps the label's own text colour. */
+    val mutedLabelText: String?,
     // Commits
     val commitStroke: String,
     val commitStrokeWidth: Int,
-    val lostColor: String,
+    val lostFill: String,
+    val lostStroke: String,
+    val lostDash: List<Int>?,
+    /** Maps the colour stored with a branch to the fill actually drawn (identity in the standard style). */
+    val commitFillFor: (String) -> String,
+    /** Text colour of the commit ID for a given circle fill. */
+    val commitIdTextFor: (String) -> String,
+    val commitIdBold: Boolean,
     val commitIdBoxFill: String,
     val commitIdBoxBorder: String,
-    val commitIdText: String,
     val conflictBadgeFill: String,
     val conflictBadgeBorder: String,
     val conflictBadgeMark: String,
@@ -39,6 +48,7 @@ data class CanvasStyle(
     val selectionRingWidth: Int,
     val conflictRingColor: String,
     val conflictRingWidth: Int,
+    val conflictRingDash: List<Int>?,
     // Repo region
     val regionActiveColor: String,
     val regionInactiveColor: String,
@@ -70,23 +80,25 @@ data class CanvasStyle(
                 "#B3679B", "#84BCDA", "#F7B538", "#53A548", "#EEE82C", "#5DA271", "#2EC4B6", "#19381F"
             ),
             headColor = "#FF0F17",
-            branchLabelFill = "#6ECC84",
-            tagLabelFill = "#FFE068",
-            headLabelFill = "#7CA1EC",
-            headLabelText = "#fff",
-            remoteLabelColor = "#B71C1C",
-            labelText = "#000",
-            labelBorder = "black",
-            labelBorderWidth = 1,
+            branchLabel = LabelLook("#6ECC84", "#000", "black", 1, dashed = false, cornerRadius = 5),
+            tagLabel = LabelLook("#FFE068", "#000", "black", 1, dashed = false, cornerRadius = 5),
+            headLabel = LabelLook("#7CA1EC", "#fff", "black", 1, dashed = false, cornerRadius = 5),
+            // Unfilled (almost transparent, so it stays clickable) dashed pill in the usual remote-branch dark red
+            remoteLabel = LabelLook("rgba(255,255,255,0.01)", "#B71C1C", "#B71C1C", 1, dashed = true, cornerRadius = 5),
             labelFontSize = 16,
-            labelHollowFill = "rgba(255,255,255,0.01)",
+            labelCharWidth = 10,
             mutedLabelFill = "#9E9E9E",
+            mutedLabelText = null,
             commitStroke = "#423462",
             commitStrokeWidth = 2,
-            lostColor = "#CCC",
+            lostFill = "#CCC",
+            lostStroke = "#CCC",
+            lostDash = null,
+            commitFillFor = { it },
+            commitIdTextFor = { "#000" },
+            commitIdBold = false,
             commitIdBoxFill = "#FFF",
             commitIdBoxBorder = "black",
-            commitIdText = "#000",
             conflictBadgeFill = "#E8590C",
             conflictBadgeBorder = "#FFF",
             conflictBadgeMark = "#FFF",
@@ -98,6 +110,7 @@ data class CanvasStyle(
             selectionRingWidth = 5,
             conflictRingColor = "#D7263D",
             conflictRingWidth = 4,
+            conflictRingDash = null,
             regionActiveColor = "#2196F3",
             regionInactiveColor = "#CCCCCC",
             regionAlertColor = "#F14668",
@@ -120,6 +133,54 @@ data class CanvasStyle(
             originLineWidth = 3,
             originLabelFontSize = 32
         )
+
+        val HighContrastStyle: CanvasStyle = run {
+            val looks = HighContrast.labelLooks
+            val standardPalette = Standard.branchPalette
+            val standardHead = Standard.headColor
+            Standard.copy(
+                branchLabel = looks.getValue(LabelKind.BRANCH),
+                tagLabel = looks.getValue(LabelKind.TAG),
+                headLabel = looks.getValue(LabelKind.HEAD),
+                remoteLabel = looks.getValue(LabelKind.REMOTE_TRACKING),
+                labelFontSize = 17,
+                labelCharWidth = 11,
+                mutedLabelFill = "#BDBDBD",
+                mutedLabelText = HighContrast.INK,
+                commitStroke = HighContrast.INK,
+                commitStrokeWidth = 4,
+                lostFill = HighContrast.BACKGROUND,
+                lostStroke = "#222222",
+                lostDash = listOf(8, 5),
+                // Colours stored with a branch come from the standard palette; map them one-to-one at render time
+                commitFillFor = { c ->
+                    val i = standardPalette.indexOf(c)
+                    val palette = HighContrast.commitPalette
+                    if (c == standardHead) HighContrast.INK else if (i >= 0) palette[i % palette.size] else if (c in palette) c else palette[(c.hashCode() and 0x7fffffff) % palette.size]
+                },
+                commitIdTextFor = { HighContrast.idTextFor(it) },
+                commitIdBold = true,
+                // The ID is drawn straight on the circle in the per-fill text colour, without the white plate
+                commitIdBoxFill = "transparent",
+                commitIdBoxBorder = "transparent",
+                commitIdBoxBorderWidth = 0,
+                edgeWidth = 5,
+                connectorColor = HighContrast.INK,
+                connectorWidth = 3.0,
+                selectionRingColor = "#0072B2",
+                selectionRingWidth = 9,
+                conflictRingColor = "#D55E00",
+                conflictRingWidth = 7,
+                conflictRingDash = listOf(10, 6),
+                regionInactiveColor = "#888888",
+                regionNameInactive = "#555555",
+                regionBorderWidthActive = 5,
+                regionBorderWidthInactive = 2,
+                conflictBadgeFill = "#D55E00",
+                conflictBadgeBorder = HighContrast.INK,
+                conflictBadgeMark = HighContrast.INK
+            )
+        }
 
         var active: CanvasStyle = Standard
             private set
