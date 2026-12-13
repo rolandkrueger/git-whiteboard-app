@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-13 11:35 -- Modeling / Captured: git-canvas-vz9ep - In high-contrast mode, draw commit IDs on an opaque plate like in standard mode, so long IDs stay readable
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** High-contrast mode gets the commit-ID plate back (opaque white, 2 px ink border, ink text) because long IDs such as `z3*(z3,z2)` overflow the circle and become hard to read; plate opacity becomes a style field, standard mode unchanged, ADR 0012 amended.
+
+---
+
 ## 2026-12-13 10:14 -- Work session ended
 
 **Type:** Work / Session end

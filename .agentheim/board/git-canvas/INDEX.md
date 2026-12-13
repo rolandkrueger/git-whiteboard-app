@@ -11,13 +11,14 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 0
-- **Todo:** 0
+- **Todo:** 1
 - **Doing:** 0
 - **Done:** 59
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
+- **git-canvas-vz9ep** — In high-contrast mode, draw commit IDs on an opaque plate like in standard mode, so long IDs stay readable (feature) — `todo/git-canvas-vz9ep-hc-commit-id-plate.md`
 <!-- todo-list:end -->
 
 ### Doing
