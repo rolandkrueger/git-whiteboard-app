@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-13 12:05 -- Batch started: [git-canvas-nyxqb]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-nyxqb - A newly created branch gets the first palette colour not used by any live branch on the canvas, so branches stop sharing colours after a share-link restore
+**Parallel:** no (1 worker; second wave after git-canvas-tjjx3, same files)
+
+---
+
 ## 2026-12-13 12:05 -- Task verified and completed: git-canvas-tjjx3 - A local tracking branch created by checking out <name> (DWIM) takes the colour of origin/<name> instead of the next palette colour
 
 **Type:** Work / Task completion

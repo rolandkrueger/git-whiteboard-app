@@ -1,7 +1,7 @@
 ---
 id: git-canvas-nyxqb
 title: A newly created branch gets the first palette colour not used by any live branch on the canvas, so branches stop sharing colours after a share-link restore
-status: todo
+status: doing
 type: bug
 context: git-canvas
 created: 2026-12-13
