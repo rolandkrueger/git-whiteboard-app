@@ -3,8 +3,6 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.0/css/bulma.min.css">
-    <script defer src="https://use.fontawesome.com/releases/v5.12.0/js/all.js"></script>
     <title>Git Whiteboard App</title>
 
     <style>
@@ -39,18 +37,278 @@
         }
 
         .expandedControlPanel {
-            width: 560px;
+            width: 480px;
             animation-duration: 1s;
             animation-timing-function: linear;
             overflow: auto;
+        }
+
+        /* Tight side padding keeps the panel narrow; the tab bar wraps onto two rows instead of scrolling. */
+        .expandedControlPanel .container.is-fluid {
+            padding-left: 12px;
+            padding-right: 12px;
+        }
+
+        .expandedControlPanel .box {
+            padding: 0.75rem;
+        }
+
+        .expandedControlPanel .tabs {
+            overflow: visible;
+        }
+
+        .expandedControlPanel .tabs ul {
+            flex-wrap: wrap;
+            flex-shrink: 1;
         }
 
         .collapsedControlPanel {
             width: 47px;
         }
 
+        .reflogList {
+            /* Keep the list (and its scrollbar) inside the viewport together with the recovery controls below;
+               contain the wheel so the list scrolls to its end before the surrounding panel moves. */
+            max-height: 40vh;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            font-family: "Courier New", monospace;
+            font-size: 1rem;
+            font-weight: bold;
+        }
+
+        .reflogEntry {
+            padding: 2px 4px;
+            cursor: pointer;
+            white-space: normal;
+            word-break: break-word;
+        }
+
+        .reflogEntry:hover, .reflogEntry.is-selected {
+            background-color: #D0EBFF;
+        }
+
         .hidden {
             display: none;
+        }
+
+        /* Bulma's .help is 0.75rem; use the standard body size (colour modifiers are untouched). */
+        .help {
+            font-size: 1rem;
+        }
+
+        /* High-contrast control panel (git-canvas-hjg4q). Everything is scoped to body.high-contrast, set by
+           App.kt together with the canvas style; standard mode is untouched. Light look: black on white,
+           thick black borders, fully opaque, bold at the unchanged size. States that must not rely on colour:
+           active tab = thick underline, focus = thick outline, disabled = dashed border + strike-through,
+           selected reflog entry = inverted row + thick outline. */
+        .high-contrast .controlPanel {
+            opacity: 1;
+            background-color: #fff;
+            color: #000;
+            border-right: 4px solid #000;
+            box-shadow: none;
+        }
+
+        .high-contrast .controlPanel,
+        .high-contrast .modal-card {
+            font-weight: 700;
+            color: #000;
+        }
+
+        .high-contrast .controlPanel strong,
+        .high-contrast .controlPanel .title,
+        .high-contrast .controlPanel .subtitle,
+        .high-contrast .controlPanel .label,
+        .high-contrast .controlPanel .content,
+        .high-contrast .controlPanel .help,
+        .high-contrast .controlPanel .panel-block,
+        .high-contrast .controlPanel .checkbox,
+        .high-contrast .controlPanel .has-text-weight-bold,
+        .high-contrast #activeRepoLabel,
+        .high-contrast .modal-card-title,
+        .high-contrast .modal-card .label,
+        .high-contrast .modal-card .help,
+        .high-contrast .modal-card .checkbox {
+            color: #000 !important;
+            font-weight: 700 !important;
+        }
+
+        .high-contrast .controlPanel .help.is-danger,
+        .high-contrast .modal-card .help.is-danger {
+            color: #8a0000 !important;
+        }
+
+        .high-contrast .controlPanel hr {
+            background-color: #000;
+        }
+
+        .high-contrast .controlPanel code,
+        .high-contrast .modal-card code {
+            background-color: #e8e8e8;
+            color: #000;
+            font-weight: 700;
+        }
+
+        .high-contrast .controlPanel a:not(.button) {
+            color: #00008b;
+            text-decoration: underline;
+            font-weight: 700;
+        }
+
+        .high-contrast .controlPanel .box {
+            color: #000;
+            border: 3px solid #000;
+            box-shadow: none;
+        }
+
+        .high-contrast .controlPanel .notification {
+            background-color: #fff;
+            color: #000;
+            border: 3px solid #000;
+        }
+
+        /* Tabs: active tab has a thick underline and a box, inactive ones a thin line. */
+        .high-contrast .controlPanel .tabs ul {
+            border-bottom: 3px solid #000;
+        }
+
+        .high-contrast .controlPanel .tabs a,
+        .high-contrast .controlPanel .tabs a:hover {
+            color: #000;
+            font-weight: 700;
+            text-decoration: none;
+            border-bottom: 1px solid #000;
+            background-color: transparent;
+        }
+
+        .high-contrast .controlPanel .tabs li.is-active a,
+        .high-contrast .controlPanel .tabs li.is-active a:hover {
+            color: #000;
+            border-bottom: 6px solid #000;
+            background-color: #e8e8e8;
+        }
+
+        /* Buttons: default and outlined = white with thick border; filled variants = inverted. */
+        .high-contrast .button,
+        .high-contrast .button:hover,
+        .high-contrast .button:focus,
+        .high-contrast .button:active,
+        .high-contrast .button:focus:not(:active) {
+            background-color: #fff !important;
+            color: #000 !important;
+            border: 3px solid #000 !important;
+            font-weight: 700;
+            box-shadow: none !important;
+            text-decoration: none;
+        }
+
+        .high-contrast .button:hover {
+            background-color: #d9d9d9 !important;
+        }
+
+        .high-contrast .button.is-success:not(.is-outlined):not([disabled]),
+        .high-contrast .button.is-link:not(.is-outlined):not([disabled]),
+        .high-contrast .button.is-danger:not(.is-outlined):not([disabled]),
+        .high-contrast .button.is-warning:not(.is-outlined):not([disabled]),
+        .high-contrast .button.is-info:not(.is-outlined):not([disabled]),
+        .high-contrast .button.is-primary:not(.is-outlined):not([disabled]) {
+            background-color: #000 !important;
+            color: #fff !important;
+        }
+
+        .high-contrast .button.is-success:not(.is-outlined):not([disabled]):hover,
+        .high-contrast .button.is-link:not(.is-outlined):not([disabled]):hover,
+        .high-contrast .button.is-danger:not(.is-outlined):not([disabled]):hover,
+        .high-contrast .button.is-warning:not(.is-outlined):not([disabled]):hover,
+        .high-contrast .button.is-info:not(.is-outlined):not([disabled]):hover,
+        .high-contrast .button.is-primary:not(.is-outlined):not([disabled]):hover {
+            background-color: #333 !important;
+        }
+
+        .high-contrast .button[disabled],
+        .high-contrast .button[disabled]:hover,
+        .high-contrast .button[disabled]:focus {
+            background-color: #fff !important;
+            color: #404040 !important;
+            border: 3px dashed #404040 !important;
+            text-decoration: line-through;
+            opacity: 1;
+        }
+
+        /* Inputs and selects */
+        .high-contrast .controlPanel .input,
+        .high-contrast .controlPanel select,
+        .high-contrast .modal-card .input {
+            background-color: #fff;
+            color: #000;
+            border: 3px solid #000;
+            font-weight: 700;
+            box-shadow: none;
+        }
+
+        .high-contrast .controlPanel .input::placeholder {
+            color: #595959;
+            opacity: 1;
+        }
+
+        .high-contrast .controlPanel .input[disabled],
+        .high-contrast .controlPanel select[disabled] {
+            background-color: #fff;
+            color: #404040;
+            border: 3px dashed #404040;
+            opacity: 1;
+        }
+
+        .high-contrast .controlPanel .select:not(.is-multiple):not(.is-loading)::after {
+            border-color: #000;
+        }
+
+        .high-contrast .controlPanel input[type="checkbox"] {
+            outline: 2px solid #000;
+            outline-offset: 1px;
+        }
+
+        /* Focus: thick outline, never colour alone */
+        .high-contrast :focus-visible {
+            outline: 4px solid #000 !important;
+            outline-offset: 3px;
+        }
+
+        /* Reflog list: selected entry is an inverted row with a thick outline; hover is underlined */
+        .high-contrast .reflogEntry {
+            font-weight: 700;
+        }
+
+        .high-contrast .reflogEntry:hover {
+            background-color: #e8e8e8;
+            text-decoration: underline;
+        }
+
+        .high-contrast .reflogEntry.is-selected {
+            background-color: #000;
+            color: #fff;
+            outline: 3px solid #000;
+            outline-offset: 1px;
+            text-decoration: none;
+        }
+
+        /* Dialogs */
+        .high-contrast .modal-card {
+            border: 4px solid #000;
+        }
+
+        .high-contrast .modal-card-head,
+        .high-contrast .modal-card-body,
+        .high-contrast .modal-card-foot {
+            background-color: #fff;
+            color: #000;
+            border-color: #000;
+        }
+
+        .high-contrast .modal-card-head,
+        .high-contrast .modal-card-foot {
+            border-width: 3px;
         }
     </style>
 </head>
@@ -100,6 +358,7 @@
                 <div class="media-content">
                     <div class="content">
                         <h1 class="title is-5">Control Panel</h1>
+                        <p id="activeRepoLabel" style="color: #2196F3; font-weight: bold;">Active: my-repo</p>
                     </div>
                 </div>
             </article>
@@ -110,6 +369,8 @@
                     <li><a id="commitTabControl">Commits</a></li>
                     <li><a id="refsTabControl">Refs</a></li>
                     <li><a id="mergeTabControl">Merge/Rebase</a></li>
+                    <li><a id="remoteTabControl">Remote</a></li>
+                    <li><a id="reflogTabControl">Reflog</a></li>
                     <li><a id="aboutTabControl">About</a></li>
                 </ul>
             </div>
@@ -120,11 +381,65 @@
                     Zoom with Ctrl+Mouse Wheel, move with click and drag.
                 </div>
                 <div class="field">
+                    <label class="label" for="repoNameInput">Repository name</label>
+                    <div class="field has-addons">
+                        <div class="control is-expanded">
+                            <input id="repoNameInput" class="input" type="text" value="my-repo">
+                        </div>
+                        <div class="control">
+                            <button id="renameRepoButton" class="button is-outlined">Rename</button>
+                        </div>
+                    </div>
+                    <p id="repoNameError" class="help is-danger hidden"></p>
+                </div>
+                <div class="field">
+                    <button id="addRepoButton" class="button is-outlined is-fullwidth">
+                        <span class="icon">
+                            <i class="fas fa-plus-circle"></i>
+                        </span>
+                        <span>Add Repository</span>
+                    </button>
+                </div>
+                <div class="field is-grouped">
+                    <div class="control is-expanded">
+                        <button id="undoButton" class="button is-outlined is-fullwidth" disabled title="Undo the last action (Ctrl+Z / Cmd+Z)">
+                            <span class="icon">
+                                <i class="fas fa-undo"></i>
+                            </span>
+                            <span>Undo</span>
+                        </button>
+                    </div>
+                    <div class="control is-expanded">
+                        <button id="redoButton" class="button is-outlined is-fullwidth" disabled title="Redo (Ctrl+Shift+Z / Cmd+Shift+Z / Ctrl+Y)">
+                            <span class="icon">
+                                <i class="fas fa-redo"></i>
+                            </span>
+                            <span>Redo</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="field">
                     <button id="runGCButton" class="button is-outlined is-fullwidth">
                         <span class="icon">
                             <i class="fa fa-trash"></i>
                         </span>
                         <span>Run garbage collection</span>
+                    </button>
+                </div>
+                <div class="field">
+                    <button id="expireReflogButton" class="button is-outlined is-fullwidth" title="git reflog expire --expire=now --all: keep one entry for HEAD">
+                        <span class="icon">
+                            <i class="fas fa-hourglass-end"></i>
+                        </span>
+                        <span>Expire reflog</span>
+                    </button>
+                </div>
+                <div class="field">
+                    <button id="tidyLayoutButton" class="button is-outlined is-fullwidth" title="Recompute commit positions from the commit graph">
+                        <span class="icon">
+                            <i class="fas fa-broom"></i>
+                        </span>
+                        <span>Tidy layout</span>
                     </button>
                 </div>
                 <div class="field">
@@ -136,10 +451,26 @@
                     </button>
                 </div>
                 <div class="field">
+                    <button id="saveAsLinkButton" class="button is-outlined is-fullwidth" title="Save the canvas state as a link and copy it to the clipboard">
+                        <span class="icon">
+                            <i class="fas fa-save"></i>
+                        </span>
+                        <span>Save as link</span>
+                    </button>
+                </div>
+                <div class="field">
                     <div class="control">
                         <label class="checkbox">
                             <input id="showLostCommitsCheckbox" type="checkbox" checked>
                             Show lost commits
+                        </label>
+                    </div>
+                </div>
+                <div class="field">
+                    <div class="control">
+                        <label class="checkbox" title="Stronger colours, thicker lines and distinct label shapes for projectors and colour-blind viewers (remembered in this browser)">
+                            <input id="highContrastCheckbox" type="checkbox">
+                            High contrast
                         </label>
                     </div>
                 </div>
@@ -156,12 +487,33 @@
                 </div>
 
                 <div class="field">
+                    <label class="checkbox">
+                        <input id="conflictingChangeCheckbox" type="checkbox">
+                        Conflicting change
+                    </label>
+                </div>
+
+                <div class="field">
                     <button id="amendCommitButton" class="button is-outlined is-fullwidth">
                         <span class="icon">
                             <i class="fas fa-band-aid"></i>
                         </span>
                         <span>Amend commit</span>
                     </button>
+                </div>
+
+                <label for="toggleConflictMarkerInput" class="label">Toggle conflict marker</label>
+                <div class="field has-addons">
+                    <p class="control is-expanded">
+                        <input id="toggleConflictMarkerInput" class="input" type="text" placeholder="Commit ID">
+                    </p>
+                    <p class="control">
+                        <button id="toggleConflictMarkerButton" class="button is-success">
+                                <span class="icon">
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                </span>
+                        </button>
+                    </p>
                 </div>
 
                 <label for="cherryPickInput" class="label">Cherry-pick commit</label>
@@ -173,6 +525,20 @@
                         <button id="cherryPickButton" class="button is-success">
                                 <span class="icon">
                                     <i class="far fa-hand-lizard"></i>
+                                </span>
+                        </button>
+                    </p>
+                </div>
+
+                <label for="revertInput" class="label">Revert commit</label>
+                <div class="field has-addons">
+                    <p class="control is-expanded">
+                        <input id="revertInput" class="input" type="text" placeholder="Commit ID">
+                    </p>
+                    <p class="control">
+                        <button id="revertButton" class="button is-success">
+                                <span class="icon">
+                                    <i class="fas fa-undo"></i>
                                 </span>
                         </button>
                     </p>
@@ -200,6 +566,10 @@
                 <div class="field has-addons is-expanded">
                     <div class="control is-expanded">
                         <input id="addBranchInput" class="input" type="text" placeholder="Branch name">
+                    </div>
+                    <div class="control">
+                        <input id="addBranchShortCodeInput" class="input" type="text" size="4"
+                               style="width: 5.5em" placeholder="Short code" title="Optional: 1-2 characters (a-z, 0-9) used as prefix of the commit IDs on this branch">
                     </div>
                     <div class="control">
                         <button id="addBranchButton" class="button is-success">
@@ -237,6 +607,23 @@
                         <button id="deleteBranchButton" class="button is-success">
                                 <span class="icon">
                                     <i class="fa fa-trash"></i>
+                                </span>
+                        </button>
+                    </div>
+                </div>
+
+                <label for="defaultBranchInput" class="label">Set as default branch</label>
+                <p id="defaultBranchLabel" class="help">Default branch: main</p>
+                <div class="field has-addons is-expanded">
+                    <div class="select is-fullwidth">
+                        <select id="defaultBranchInput">
+                            <option>main</option>
+                        </select>
+                    </div>
+                    <div class="control">
+                        <button id="defaultBranchButton" class="button is-success" title="Set as default branch">
+                                <span class="icon">
+                                    <i class="fas fa-star"></i>
                                 </span>
                         </button>
                     </div>
@@ -304,6 +691,13 @@
             </div>
 
             <div id="mergeTab" class="hidden">
+                <div id="pendingControls" class="notification is-danger is-light hidden">
+                    <p id="pendingMessage" class="has-text-weight-bold"></p>
+                    <div class="buttons mt-2">
+                        <button id="pendingContinueButton" class="button is-success is-small">Continue</button>
+                        <button id="pendingAbortButton" class="button is-danger is-small">Abort</button>
+                    </div>
+                </div>
                 <label for="mergeBranchInput" class="label">Merge branch</label>
                 <div class="field has-addons is-expanded">
                     <div class="select is-fullwidth">
@@ -326,6 +720,12 @@
                             No fast-forward merge
                         </label>
                     </div>
+                    <div class="control">
+                        <label class="checkbox">
+                            <input id="squashCheckbox" type="checkbox">
+                            Squash merge (--squash)
+                        </label>
+                    </div>
                 </div>
                 <label for="rebaseBranchInput" class="label">Rebase branch onto</label>
                 <div class="field has-addons is-expanded">
@@ -342,15 +742,110 @@
                         </button>
                     </div>
                 </div>
+                <label for="interactiveRebaseCount" class="label">Interactive rebase (HEAD~n)</label>
+                <div class="field has-addons is-expanded">
+                    <div class="control is-expanded">
+                        <input id="interactiveRebaseCount" class="input" type="number" min="1" value="2"
+                               title="Number of commits back from HEAD">
+                    </div>
+                    <div class="control">
+                        <button id="interactiveRebaseButton" class="button is-success" title="Open the rebase plan">
+                                <span class="icon">
+                                    <i class="fas fa-list-ol"></i>
+                                </span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="remoteTab" class="hidden">
+                <div class="field">
+                    <p><strong>Remote:</strong> <span id="remoteStatus">no remote</span></p>
+                    <p><strong>Upstream:</strong> <span id="upstreamStatus">no upstream</span></p>
+                    <p><strong>Ahead/behind:</strong> <span id="aheadBehindStatus">-</span></p>
+                </div>
+                <div class="field">
+                    <button id="cloneRepoButton" class="button is-outlined is-fullwidth" title="Clone the active repository">
+                        <span class="icon">
+                            <i class="fas fa-clone"></i>
+                        </span>
+                        <span>Clone repository</span>
+                    </button>
+                    <p id="cloneRepoHint" class="help hidden">Maximum of 3 repositories reached.</p>
+                </div>
+                <div class="field is-grouped">
+                    <div class="control is-expanded" style="flex: 1 1 0;">
+                        <button id="pushButton" class="button is-outlined is-fullwidth" disabled>
+                            <span class="icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </span>
+                            <span>Push</span>
+                        </button>
+                    </div>
+                    <div class="control is-expanded" style="flex: 1 1 0;">
+                        <button id="fetchButton" class="button is-outlined is-fullwidth" disabled>
+                            <span class="icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </span>
+                            <span>Fetch</span>
+                        </button>
+                    </div>
+                    <div class="control is-expanded" style="flex: 1 1 0;">
+                        <button id="pullButton" class="button is-outlined is-fullwidth" disabled>
+                            <span class="icon">
+                                <i class="fas fa-cloud-download-alt"></i>
+                            </span>
+                            <span>Pull</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="field">
+                    <label for="pushModeSelect" class="label">Push mode</label>
+                    <div class="select is-small">
+                        <select id="pushModeSelect" disabled>
+                            <option value="normal" selected>normal</option>
+                            <option value="force">--force</option>
+                            <option value="lease">--force-with-lease</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="field">
+                    <label class="checkbox"><input id="pullRebaseCheckbox" type="checkbox" disabled> rebase</label>
+                </div>
+                <p id="remoteMessage" class="help"></p>
+            </div>
+
+            <div id="reflogTab" class="hidden">
+                <p class="help">HEAD reflog of the active repository, newest first. Hover or click an entry to highlight its commit.</p>
+                <div id="reflogList" class="reflogList"></div>
+                <p class="help">Recover with the selected entry <code>HEAD@{n}</code>:</p>
+                <div class="field has-addons is-expanded">
+                    <div class="control is-expanded">
+                        <input id="reflogBranchInput" class="input" type="text" placeholder="Branch name">
+                    </div>
+                    <div class="control">
+                        <input id="reflogBranchShortCodeInput" class="input" type="text" size="4"
+                               style="width: 5.5em" placeholder="Short code" title="Optional: 1-2 characters (a-z, 0-9) used as prefix of the commit IDs on this branch">
+                    </div>
+                    <div class="control">
+                        <button id="reflogBranchButton" class="button is-success" title="git branch &lt;name&gt; HEAD@{n}">Create branch here</button>
+                    </div>
+                </div>
+                <div class="buttons">
+                    <button id="reflogCheckoutButton" class="button is-link" title="git checkout HEAD@{n}">Check out (detached)</button>
+                    <button id="reflogResetButton" class="button is-danger" title="git reset --hard HEAD@{n}">Reset current branch here</button>
+                </div>
             </div>
 
             <div id="aboutTab" class="hidden">
                 <div class="content">
+                    <p id="appVersion"></p>
                     <ul>
                         <li>Fork and download this app on <a
                                 href="https://github.com/rolandkrueger/git-whiteboard-app">GitHub</a>.
                         </li>
                         <li>Licensed under the <a href="http://www.apache.org/licenses/LICENSE-2.0.html">Apache License 2.0</a>.</li>
+                        <li>Includes <a href="https://bulma.io" target="_blank">Bulma</a> (MIT License) and <a href="https://fontawesome.com" target="_blank">Font Awesome Free</a> (icons: CC BY 4.0, code: MIT License), both bundled into the app.</li>
                         <li><a href="manual.html" target="_blank">User Manual</a></li>
                     </ul>
                 </div>
@@ -372,6 +867,28 @@
             <button id="confirmationDialogOkButton" class="button is-success">Ok</button>
             <button id="confirmationDialogYesButton" class="button is-success">Yes</button>
             <button id="confirmationDialogNoButton" class="button">No, cancel</button>
+        </footer>
+    </div>
+</div>
+
+<div id="addRepoDialog" class="modal">
+    <div class="modal-background"></div>
+    <div class="modal-card">
+        <header class="modal-card-head">
+            <p class="modal-card-title">Add Repository</p>
+        </header>
+        <section class="modal-card-body">
+            <div class="field">
+                <label class="label">Repository name</label>
+                <div class="control">
+                    <input id="addRepoNameInput" class="input" type="text" placeholder="e.g. alice, bob">
+                </div>
+                <p id="addRepoNameError" class="help is-danger hidden"></p>
+            </div>
+        </section>
+        <footer class="modal-card-foot">
+            <button id="addRepoConfirmButton" class="button is-success" disabled>Add</button>
+            <button id="addRepoCancelButton" class="button">Cancel</button>
         </footer>
     </div>
 </div>

@@ -1,0 +1,41 @@
+# scenario — Index
+
+Catalog of everything in this bounded context: tasks by status, ADRs scoped to this BC,
+research touching this BC, and concept synthesis pages.
+
+> Updated by: `model` (tasks), `work` (BC-scoped ADRs, concept page links), `research` (BC-scoped reports).
+
+---
+
+## Tasks by status
+
+<!-- task-counts:start -->
+- **Backlog:** 0
+- **Todo:** 0
+- **Doing:** 0
+- **Done:** 3
+<!-- task-counts:end -->
+
+### Todo
+<!-- todo-list:start -->
+<!-- todo-list:end -->
+
+### Doing
+<!-- doing-list:start -->
+<!-- doing-list:end -->
+
+### Done (most recent first)
+<!-- done-list:start -->
+- **scenario-tdhv2** — Rename the Share button to "Save as link", give it a floppy-disk icon and the standard full-width button style, and move it to the bottom of the General tab below Clear graph (feature) — `done/scenario-tdhv2-save-as-link-button.md`
+- **scenario-002** — Share button — encode and restore graph state via URL fragment — `done/scenario-002-share-button-url-encoding.md`
+- **scenario-001** — URL encoding format for graph snapshots (decision) — `done/scenario-001-url-encoding-decision.md`
+<!-- done-list:end -->
+
+### Backlog
+<!-- backlog-list:start -->
+<!-- backlog-list:end -->
+
+
+## Pointers
+
+- Knowledge half (ADRs / research / concepts / BC README) for this BC: `../../knowledge/contexts/scenario/INDEX.md`

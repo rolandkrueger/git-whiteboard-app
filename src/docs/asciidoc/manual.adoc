@@ -4,9 +4,9 @@
 
 The Git Whiteboard App is a tool for quickly visualizing various features of the Git version control system. This comes in handy when you want to explain Git's features, for instance, when you're teaching Git to other people. The app allows you to demonstrate the dynamics of a Git graph which is a cumbersome task when you have to use traditional visualization tools such as whiteboards or flip charts.
 
-The app is always initialized with the default `master` branch and one initial commit. You can start adding commits and branches on top of that.
+The app is always initialized with one repository named `my-repo`, the default `main` branch, and one initial commit. You can rename the repository and start adding commits and branches on top of that.
 
-The app's control panel is subdivided into five tabs: `General`, `Commits`, `Refs`, `Merge/Rebase`, and `About`. Select one of these tabs to access the app's functionality.
+The app's control panel is subdivided into seven tabs: `General`, `Commits`, `Refs`, `Merge/Rebase`, `Remote`, `Reflog`, and `About`. Select one of these tabs to access the app's functionality.
 
 You can hide the control panel to get more screen space for the Git graph. To do that, click on the chevron icon in the upper right corner of the control panel. The same button is used to make the panel visible again.
 
@@ -16,21 +16,47 @@ The Git graph shown in the main area of the app can be moved and zoomed. To move
 
 When you want to start from scratch with a new Git graph, you can discard your current graph and get a new one by clicking `Clear graph` on the `General` tab.
 
+=== Tidy Layout [[tidy-layout]]
+
+While you build a graph step by step, commits appear where you expect them, but after many operations gaps and shifted chains can remain. Click `Tidy layout` on the `General` tab to recompute the positions of all commits of the active repository from its commit graph. The result depends only on the graph, not on the order in which you created the commits:
+
+* Every commit gets its own row, with parents below their children. Rows follow the commit ids, which come from one counter shared by all repositories, so the order stays close to the order of creation.
+* `main` (or `master` if there is no `main`) gets the first lane. The other branches follow, ordered by where they fork off; a local branch and its `origin/` counterpart share one lane.
+* Chains that are reachable only from tags, a detached `HEAD` or the second parent of a merge come next, and lost commits get the last lanes.
+
+Because of this, two repositories that hold the same commits look the same after a tidy-up. `Tidy layout` is refused with `Resolve the conflict first: Continue or Abort` while a merge or rebase is pending, and it cannot be undone (see <<undo-redo>>).
+
+The same layout is applied automatically after `Run garbage collection`, after `Clone` (in the new clone), and after a successful push, fetch or pull in the repository whose commits changed: the remote repository after a push, the local repository after a fetch or pull. If such an operation changes only labels (for example a branch moves to a commit that is already there) or is refused, nothing is rearranged. All other operations, such as adding commits, branching, merging or rebasing, keep the incremental layout. Opening a saved link keeps the saved positions and does not tidy up.
+
+== Working With Repositories
+
+The app starts with one repository named `my-repo`. The active repository is shown in the control panel and highlighted on the canvas. Commands from the control panel always apply to the active repository.
+
+You can rename the active repository on the `General` tab by editing the `Repository name` field and clicking `Rename`. The repository label on the canvas and the active repository indicator are updated immediately. Repository names must not be empty, and two visible repositories cannot use the same name.
+
+To add another repository, click `Add Repository` on the `General` tab and enter a unique name. The app supports up to three repositories on the shared canvas. Click a repository region on the canvas to make that repository active.
+
+To save the current session as a link, click `Save as link` at the bottom of the `General` tab. The app encodes the complete canvas state, including all repositories and their names, in the URL fragment and copies the URL to the clipboard. Opening such a URL restores the saved repositories and graph state, including the positions of the repository regions on the canvas (and thereby the layout of clones below their origin).
+
 == Working With Commits
 
 As with Git itself, the Git Whiteboard App's Git graph is constructed by adding commits as children of the current HEAD commit. To add a new commit, click the `Add commit` button on the `Commits` tab. A new commit will then be added on top of the commit which is currently referenced by the HEAD pointer. Since the app is a demonstration tool, it is not possible to define the contents of a commit or its message.
 
-The app automatically generates a commit id for each new commit. This id is kept very simple but is still unique for the current graph so that it is easy to refer to each commit when explaining the graph.
+The app automatically generates a commit id for each new commit. This id is kept very simple but is still unique across all repositories on the canvas (see <<commit-ids>>) so that it is easy to refer to each commit when explaining the graph.
 
 Every branch in the Git graph has its own unique color. When a new commit is added to a branch, the new commit will be colored in that branch's color. Commits created in detached HEAD state are red.
 
 === Commit Ids [[commit-ids]]
 
-The method to calculate a new commit id is as follows: for each branch in the graph, a global commit counter is managed. This counter is increased by one for every commit added to the branch. The commit id is then derived by the first character of the branch name plus the current commit count. For example, if the third commit is added to the `master` branch, the new commit id is `m3`.
+A commit id consists of the short code of the branch the commit is created on, followed by a number taken from one counter that is shared by all branches (and all repositories, see <<remote-repositories>>). The counter is increased by one for every new commit, no matter which branch it is added to. For example, if the first three commits are made on `main`, they get the ids `m1`, `m2` and `m3`. If you then create a branch `feature` and add a commit, its id is `f4`, not `f1`, because the counter continues across branches.
 
-If currently no branch is checked out (detached HEAD state), the HEAD's commit counter and the letter `H` is used, e.g. the second commit made in detached HEAD state gets the id `H2`.
+If currently no branch is checked out (detached HEAD state), the letter `H` is used, e.g. the next commit made in detached HEAD state after `m3` gets the id `H4`.
 
-In order to keep all commit ids unique, it is not allowed to create more than one branch with the same first letter. For example, it is not possible to create both a branch `feature_1` and `feature_2`. However, if you're using the namespace notation in your branch names, the namespace part of a branch name is ignored when calculating commit ids. For example, it is allowed to have two branches `feature/foo` and `feature/bar`. Commits on `feature/foo` will then be named `f1`, `f2`, `f3`, etc. while commits on `feature/bar` get the ids `b1`, `b2`, `b3`, and so on.
+Because the counter is shared by all repositories on the canvas, a commit that is cloned, pushed, or fetched keeps its id, so the same id in two repositories always denotes the same commit.
+
+Every branch has a _short code_ of one or two characters (`a-z`, `0-9`) that is unique within the repository. The `Add branch` input has an optional `Short code` field next to the name; entered letters are lowercased. If you leave it empty, the short code is derived from the branch name: the first letter of the last name segment (`feature/login` gives `l`); if that is taken and the name has a namespace, the first letters of the first and last segment (`fl`); then the first two letters of the last segment (`lo`); then the first letter plus a digit. For example, `feature` gets `f`, a following `fix` gets `fi`, and `feature/login` next to `bugfix/logging` can be given the short codes `fl` and `bl` explicitly. Commits on a detached `HEAD` get the uppercase prefix `H` (for example `H7`), so a branch such as `hotfix` (short code `h`) never clashes with them. Branches that are created without the `Add branch` input (clone, checkout of a remote-tracking branch, shared links from older versions) get a derived short code as well. Long ids such as `fl123**` are drawn in a smaller font so that they stay inside the commit circle.
+
+Branch names follow the rules of Git: a name must be unique, must not be `HEAD`, must not contain whitespace (whitespace typed into a new branch or tag name is replaced with an underscore instead) or any of `~ ^ : ? * [ \`, `..` or `@{`, must not start with `-` or `/`, must not end with `/`, `.` or `.lock`, and no part between slashes may start with `.`. As in Git, `x` and `x/y` cannot exist at the same time. A refused name or short code is explained in a message dialog.
 
 === Amend Commits
 
@@ -38,9 +64,19 @@ To simulate amending commits, click button `Amend commit` on the `Commits` tab. 
 
 The old commit is still available as a lost commit (see <<lost_commits,below>> for more about lost commits).
 
+=== Conflicting Changes
+
+The app has no files, so a conflict is demonstrated with a marker: a commit marked as `Conflicting change` touches the one shared imaginary spot. To mark a new commit, tick the checkbox `Conflicting change` on the `Commits` tab before clicking `Add commit` or `Amend commit`. To mark or unmark an existing commit, enter its id in the section `Toggle conflict marker` and click the icon button. A marked commit shows an orange `!` badge. The marker is kept when the graph is shared, cloned, pushed, fetched, cherry-picked or rebased. See ADR 0006 for the background.
+
 === Cherry-pick Commits
 
-To cherry-pick a commit, enter the id of the commit to be cherry-picked in the text field on the section `Cherry-pick commit` on the `Commits` tab and click the icon button on the text field. This will add a new commit to the current branch with the same color as the cherry-picked commit. The new commit gets a regular id with the cherry-picked commit's id appended in parentheses. For example, if you cherry-pick commit `f2` onto the `master` branch as the fourth commit, the new commit gets the id `m4(f2)`.
+To cherry-pick a commit, enter the id of the commit to be cherry-picked in the text field on the section `Cherry-pick commit` on the `Commits` tab and click the icon button on the text field. This will add a new commit to the current branch with the same color as the cherry-picked commit. The new commit gets a regular id with the cherry-picked commit's id appended in parentheses. For example, if you cherry-pick commit `f2` onto the `main` branch as the fourth commit, the new commit gets the id `m4(f2)`.
+
+=== Revert Commits
+
+To revert a commit, enter its id in the text field on the section `Revert commit` on the `Commits` tab and click the icon button. This adds a new commit on top of HEAD that undoes the given commit; the reverted commit and everything after it stay in the history untouched. The new commit has the color of the current branch (red on a detached HEAD) and a regular id with the reverted commit's id appended in parentheses, prefixed with a minus sign. For example, if you revert commit `f2` on the `main` branch as the fourth commit, the new commit gets the id `m4(-f2)`. Reverting a revert gives an id like `m5(-m4(-f2))`. If the reverted commit is marked as `Conflicting change`, the revert commit carries the marker too.
+
+Revert is refused with a message if the commit does not exist, is a merge commit, or is not HEAD's commit or one of its ancestors. In contrast to `Reset branch`, revert does not rewrite history and does not lose any commits, which makes it the right tool for commits that have already been pushed.
 
 === Check Out Individual Commits
 
@@ -52,15 +88,42 @@ The Git Whiteboard App allows you to simulate a detached HEAD state. This can be
 
 Some Git operations will result in commits being lost in the reflog (e.g., `amend`, `reset`, `rebase`, etc.). This means that such commits do still exist, but are not visible in the Git graph anymore. They can be restored through the reflog. The Git Whiteboard App can show these lost commits as greyed out commit objects. To hide these lost commits, click the checkbox `Show lost commits` on the `General` tab. If this checkbox is deselected, lost commits are not shown. This corresponds to the normal view of a Git history where commits lost in the reflog are not visible in the history.
 
-You can simulate a garbage collection run by clicking the button `Run garbage collection` on the `General` tab. This will delete all commits which are currently lost in the reflog.
+You can simulate a garbage collection run by clicking the button `Run garbage collection` on the `General` tab. This deletes the lost commits that the reflog no longer refers to. As in real Git, a lost commit survives garbage collection as long as a reflog entry (or a commit reachable from one) still points at it: it stays on the canvas, greyed out, and a dialog names the kept commits and points to `Expire reflog` (no dialog appears when no lost commit was kept). To let garbage collection remove it, click `Expire reflog` on the `General` tab (`git reflog expire --expire=now --all`); this clears the reflog of the active repository except one `HEAD@{0}` entry for the current HEAD commit. Then `Run garbage collection` deletes every lost commit. `Expire reflog` is undoable and refused while a conflict is pending.
+
+=== High Contrast [[high_contrast]]
+
+On a washed-out projector, or for colour-blind viewers, tick the checkbox `High contrast` on the `General` tab. The canvas is then drawn with strong, colour-blind-safe commit colours, dark outlines, thicker lines and larger bold labels. The label kinds differ by shape and border, not only by colour: local branches are solid dark pills with white text (the checked-out branch gets a leading triangle marker, `▶ main`, instead of the asterisks `*main*` of the standard look), remote-tracking labels (`origin/<name>`) are white with a thick dashed border, tags are white rectangles with a thick solid border, and `HEAD` is a bright, thickly framed pill. Lost commits are white with a dashed outline, and a pending conflict is ringed with a dashed ring.
+
+The setting applies to all repositories at once and takes effect immediately. It only changes how the canvas looks: it cannot be undone, writes nothing to the action log or the reflog, and is not part of shared links. The browser remembers your choice (in its local storage), so the next page load, including opening a shared link, starts in the same mode. If the browser blocks local storage, the app simply starts in the standard look. The same checkbox also switches the control panel to a high-contrast look: black text on a fully opaque white background, thick black borders, bold text at the usual size, and inverted (black) action buttons. Nothing relies on colour alone: the active tab has a thick underline, the control with keyboard focus has a thick outline, disabled buttons have a dashed border and struck-through text, and the selected entry in the `Reflog` tab is an inverted (white on black) row.
+
+== The HEAD Reflog [[reflog]]
+
+Every repository keeps a HEAD reflog, like `git reflog` in real Git: a list of the places `HEAD` pointed at over time. The `Reflog` tab shows the reflog of the active repository as lines of the form `HEAD@{n}  <commit id>  <message>`, with the newest entry (`HEAD@{0}`) at the top. The list scrolls and follows the active repository. Hover over an entry, or click it to keep it selected, to ring the referenced commit in the graph; this also works for a lost commit while `Show lost commits` is on. This shows that a "lost" commit can still be found as long as the reflog refers to it.
+
+A new repository starts with `commit (initial): m1`, a clone with `clone: from <origin name>`. After that an entry is added whenever the commit `HEAD` points at changes, or `HEAD` moves to another branch at the same commit. The messages follow Git: `commit: <id>`, `commit (amend): <id>`, `commit (merge): <id>`, `checkout: moving from <from> to <to>`, `reset: moving to <id>`, `merge <branch>: Fast-forward`, `merge <branch>: Merge made` (with ` (squash)` for a squash merge), `rebase (pick): <id>` per replayed commit followed by `rebase (finish): returning to refs/heads/<branch>` (`rebase -i` for an interactive rebase, `rebase (abort): ...` for `Abort`), `cherry-pick: <id>`, `revert: <id>`, and `pull: Fast-forward`, `pull: Merge made` or `pull --rebase (...)`.
+
+Nothing is added for refused or no-op commands, push, fetch, `Run garbage collection`, `Tidy layout`, or when a push changes a remote repository's branch (a real remote is bare and has no HEAD reflog). The reflog is part of Undo and Redo and of shared links; a link made before the reflog existed loads with an empty reflog.
+
+=== Recovering From a Reflog Entry [[reflog_recovery]]
+
+Select an entry `HEAD@{n}` in the list, then use one of the three buttons below it. Each is a normal Git command: it can be undone, writes one line to the action log, and is refused while a merge or rebase conflict is pending.
+
+* `Create branch here` (`git branch <name> HEAD@{n}`) creates a branch at the entry's commit without moving `HEAD`. The name and the optional short code follow the same rules as `Add branch`. The commit and its ancestors are no longer lost.
+* `Check out (detached)` (`git checkout HEAD@{n}`) detaches `HEAD` on the entry's commit.
+* `Reset current branch here` (`git reset --hard HEAD@{n}`) moves the checked-out branch (or a detached `HEAD`) to the entry's commit and adds `reset: moving to HEAD@{n}`. Commits that become unreachable are lost in the reflog.
+
+Example: undoing a botched rebase. Open the `Reflog` tab, select the entry just before the first `rebase (...)` line (the state before the rebase) and click `Reset current branch here`. The branch returns to its original commits.
+
 
 == Working with Refs (Branches and Tags)
 
-On the `Refs` tab, you can add, delete, and check out branches and tags. To check out a branch or tag, you can double-click the corresponding branch/tag label. Alternatively, you can select the branch or tag to be checked out with the drop-down list on sections `Check out branch` and `Check out tag`. The currently checked out branch is highlighted with a bold font and enclosed in asterisks.
+On the `Refs` tab, you can add, delete, and check out branches and tags, using the sections `Add branch`, `Delete branch`, `Add tag`, and `Delete tag` as well as the check-out sections described below. To check out a branch or tag, you can double-click the corresponding branch/tag label. Alternatively, you can select the branch or tag to be checked out with the drop-down list on sections `Check out branch` and `Check out tag`. The currently checked out branch is highlighted with a bold font and enclosed in asterisks.
 
 When adding a new branch, the naming rules apply as described in section <<commit-ids>>. If you happen to use a whitespace character in a branch or tag name, then this will automatically be replaced with an underscore.
 
 === Resetting a Branch
+
+Every repository has a _default branch_, initially `main`. It does not change when you check out another branch or commit. The `Refs` tab shows it (`Default branch: main`); to change it, pick a branch in `Set as default branch` and click the icon button (undoable, logged as `set default branch -> <name>`). The default branch cannot be deleted; `Delete branch` refuses it with a message. A clone checks out the default branch of its origin.
 
 You can reset the currently checked out branch. This operation will move the branch label to the specified target commit. To do so, enter the target commit id, to which the branch should be reset, into the text field on the `Reset branch` section on the `Refs` tab and click the icon button on the text field. This might result in a number of commits getting lost in the reflog.
 
@@ -74,8 +137,102 @@ On the `Merge/Rebase` tab you can merge two branches (_octopus merges_ are not s
 
 To merge two branches with each other, you select the target branch to be merged with the drop-down list on section `Merge branch`. If a fast-forward merge is possible, it will automatically be performed, unless you select the checkbox `No fast-forward merge`. If this checkbox is selected, an explicit merge commit is created.
 
+Select the checkbox `Squash merge (--squash)` to squash-merge the selected branch instead (the two checkboxes exclude each other). A squash merge creates one ordinary commit on the current branch that stands for all commits of the source branch that are not yet in the current branch. Its id is the regular id followed by the squashed range, e.g. `m2(f1..f3)` (oldest to newest commit), or `m2(f1)` for a single commit. The new commit has only one parent, so no second parent edge is drawn, and the source branch stays untouched: it is not considered merged, so a later normal merge of it still creates a merge commit. It is created even if a fast-forward would be possible. Conflicts behave like in a normal merge (`Continue` / `Abort`). Note that real Git only stages the changes on `git merge --squash` and needs a separate `git commit`; the app does both in one step.
+
 The commit id for a merge commit consists of the concatenated ids of the merge commit's two parent commits. For example, if the two branches `foo` and `bar` with the respective most recent commit ids `f6` and `b3` are merged, the merge commit's id will become `f6b3`.
+
+==== Merge Conflicts
+
+A merge conflicts when, counted from the merge base, both branches contain at least one commit marked as `Conflicting change` (see <<Conflicting Changes>>). A fast-forward merge never conflicts, and neither does a merge where only one side or neither side has a marked commit. To set up a conflict, mark one commit on each branch and merge them. Instead of creating the merge commit, the repo stops: its header shows the red badge `MERGING - CONFLICT`, the marked commits of both sides are circled in red, and the `Merge/Rebase` tab shows a message with the buttons `Continue` and `Abort`. Click `Continue` to create the (unmarked) merge commit as usual, or `Abort` to leave the graph exactly as it was before the merge.
+
+While the conflict is pending, every other operation on that repo (commits, branches, tags, checkout, merge, rebase, reset, cherry-pick, revert, garbage collection, clear, push, fetch, pull, clone) and `Save as link` are refused with `Resolve the conflict first: Continue or Abort`. Other repos can be activated and used normally; the buttons are shown only while the active repo has a pending conflict.
 
 === Rebase
 
 To rebase the currently checked out branch onto another branch, you select the target branch with the drop-down list on section `Rebase branch onto`. This will create new commits on the target branch for each commit on the rebased branch. The old commits will be lost in the reflog. The new commits are given the color and ids of the rebased commits with an additional asterisk appended. 
+
+A rebase conflicts when the target side has at least one commit marked as `Conflicting change` since the merge base (see <<Conflicting Changes>>) and a marked commit of the rebased branch is about to be replayed. The rebase then stops in the middle, as Git does: HEAD is detached on the last replayed copy (or on the target when the first commit conflicts), the branch label stays on the original tip, the commits still to replay stay visible as the original commits, the conflicting commits are circled in red, and the repo header shows `REBASING n/m - CONFLICT` (n = the commit being replayed, m = the total). The copies reachable from HEAD are not shown as lost commits. Click `Continue` to replay the stopped commit (its copy keeps the marker) and go on until the next conflict or the end, where the branch moves to the new tip and HEAD is attached again; every marked commit of the rebased branch stops once. Click `Abort` to restore branch and HEAD as they were before the rebase; the replayed copies become lost commits (and the swimlane shift made at the start of the rebase remains). The same applies when the rebase is started from a detached HEAD: at the end HEAD stays detached on the new tip, and `Abort` puts HEAD back on the commit it started from. If only one side has a marked commit, the rebase runs through without stopping. While the conflict is pending, other operations are refused as described in <<Merge Conflicts>>.
+
+=== Interactive Rebase
+
+To clean up the history of the checked out branch (or a detached HEAD), enter a number `n` in the section `Interactive rebase (HEAD~n)` on the `Merge/Rebase` tab and click the icon button. This corresponds to `git rebase -i HEAD~n` and opens the _plan dialog_, which lists the `n` commits `HEAD~n..HEAD`, oldest first, like Git's todo list. Each row has an action drop-down and up/down buttons to reorder the commits:
+
+* `pick` keeps the commit.
+* `squash` and `fixup` fold the commit into the previous resulting commit (in this app both do the same, as commits have no messages). The first commit that is not dropped must be a `pick`, otherwise the dialog shows an error and does not start.
+* `drop` removes the commit.
+
+Click `Start rebase` to apply the plan or `Cancel` to leave the graph unchanged. The dialog is not opened (a message is shown instead) if `HEAD~n` does not exist, if one of the `n` commits is a merge commit, or while a conflict is pending.
+
+The plan is applied onto `HEAD~n`. Leading picks that are unchanged and in their original order stay as they are; from the first change on, every picked commit is replayed as a new copy with an asterisk appended to its id (see <<Rebase>>) in a new swimlane next to the original commits. A folded group becomes one commit named `<first id>*(f1..f3)` when the folded commits were consecutive and in order, otherwise `<first id>*(f1,f3)` in plan order; it is marked as conflicting if any of its parts is. For example, `pick m2, squash m3, pick m4` on `m1-m2-m3-m4` results in `m1 - m2*(m2..m3) - m4*`. The branch label moves to the new tip (a detached HEAD stays detached on it), and the original commits are lost in the reflog. A plan that changes nothing leaves the graph untouched (`Already up-to-date`); dropping all commits moves the branch to `HEAD~n`.
+
+If the plan reorders two commits marked as `Conflicting change` (see <<Conflicting Changes>>), the rebase stops at the later one of the two in plan order with `REBASING n/m - CONFLICT`. This also applies inside a squash or fixup group and before any commit has been replayed. As with a rebase onto another branch, `Continue` replays the stopped commit and goes on, `Abort` restores branch and HEAD to the original tip. Rebasing interactively onto another branch and the actions `edit`, `reword` and `exec` are not supported.
+
+== Remote Repositories [[remote-repositories]]
+
+The `Remote` tab lets you demonstrate working with a remote repository. A remote is simply another repository on the canvas; no network is involved. The remote repository's HEAD label is greyed out, because a real remote is a bare repository without a working tree; you can still commit or check out in it to simulate a colleague's push.
+
+=== Clone
+
+Select a repository and click `Clone repository`. A new repository region appears (the canvas holds at most three repositories). It contains copies of all commits and tags (lost commits are not copied) with the same ids and colors, laid out with the canonical layout described in <<tidy-layout>> (so positions can differ from the source), plus one checked-out local branch: the source's _default branch_ (set on the `Refs` tab), regardless of what is currently checked out in the source, even a detached `HEAD`. For each branch of the source, a _remote-tracking branch_ labeled `origin/<name>` is shown as a dashed, unfilled label in dark red. The checked-out branch tracks its `origin/<name>` as its _upstream_. The source repository becomes the clone's `origin`. The clone is placed directly below its origin; cloning the same origin a second time moves the first clone to the left and puts the new clone to the right, so origin and clones form a triangle. A clone of a clone appears below that clone.
+
+Repository regions grow upward and to the right as you add commits and branches. If a region would come too close to another one, the app automatically moves the lower or right-hand repository further down or to the right so that regions never overlap. Regions never move back, and the new positions are part of the saved link.
+
+Remote-tracking branches can be checked out like in Git. Double-clicking an `origin/<name>` label (or selecting `origin/<name>` in the `Check out branch` list, or typing it into the `Check out` input) detaches `HEAD` on that commit; no branch is created. Checking out a plain `<name>` that has no local branch but an `origin/<name>` (the `Check out branch` list offers such names) creates the local branch `<name>` at the same commit, with `origin/<name>` as its upstream, and attaches `HEAD` to it. An existing local branch of that name is always preferred. If the new branch name is not allowed (for example because `x/y` is requested while a local branch `x` exists), the checkout is refused with a message that names the reason. The new branch gets a derived short code.
+
+The remote relationship is visible on the canvas. As soon as a repository has a clone, its region gets a dashed border, a light tinted background and a `REMOTE` badge next to its name (dashed means remote, like the remote-tracking labels). Each clone shows `origin -> <remote name>` in its header, and a line labelled `origin` connects the clone to its origin. A clone of a clone shows both cues.
+
+=== Remote Tab Status
+
+For the active repository the tab shows its remote (`origin: <repository name>`, or `(not available)` if the remote repository was cleared), the upstream of the checked-out branch, the ahead/behind counts relative to that upstream, and a message area with the result of the last operation.
+
+=== Push
+
+`Push` transfers the commits of the checked-out branch that the remote lacks and moves the branch on the remote to the local tip. A branch without an upstream gets `origin/<same name>` as upstream on its first push. If the remote branch has commits that the local branch does not contain, the push is rejected with `rejected: non-fast-forward - fetch first`, and the remote region flashes red briefly. Fetch and integrate the remote changes first. If the remote already has everything, the message is `Everything up-to-date`. If the remote repository is not available, the message is `remote not available`.
+
+The select `Push mode` next to the buttons chooses how a non-fast-forward push is treated; it is enabled together with `Push` and keeps its value between pushes:
+
+* `normal` (default): the push is rejected as described above.
+* `--force`: the remote branch is moved to the local tip regardless. The missing commits are transferred, the commits on the remote that are no longer reachable become lost commits on the remote (shown or hidden by that repo's lost-commit toggle), and `origin/<name>` moves. The message is `Force-pushed <branch> -> origin/<name> (forced update)`. This is how a colleague's commits get lost.
+* `--force-with-lease`: like `--force`, but only if the remote branch is still where your `origin/<name>` label says it is. Otherwise the push is rejected with `rejected: stale info - origin/<name> moved since your last fetch`, the remote region flashes red, and nothing changes.
+
+A fast-forward push, a push that creates a new remote branch, and an up-to-date push behave and report exactly as in `normal` mode in all modes. Detached HEAD, a missing remote and a pending conflict are refused in all modes.
+
+The lease is checked only against the `origin/<name>` label, like in Git. If you `Fetch` first and then push with `--force-with-lease`, the lease passes and the colleague's commits are still overwritten; this pitfall is deliberately kept, and `--force-if-includes` (which would prevent it) is not modelled. The colleague's own local branch keeps its commits.
+
+=== Fetch
+
+`Fetch` copies all commits from the remote that are missing locally and creates, moves, or removes the `origin/<name>` labels to match the remote's branches. Local branches and HEAD are never moved. If a label moves to a commit that does not contain its old commit (the remote was force-pushed), the summary says `forced update origin/<name>` instead of `updated origin/<name>`. If nothing changed, the message is `Already up to date`.
+
+=== Pull
+
+`Pull` is a fetch followed by merging the upstream `origin/<name>` into the checked-out branch. The fetch summary (e.g. `Fetched: ...`) is shown in front of the pull result. If the branch already contains the upstream, nothing is merged and the message is `Already up to date`. If a fast-forward is possible it is performed (message `Fast-forward`); otherwise a merge commit is created (`Merge made`). Pull is not possible in detached HEAD state or for a branch without upstream. If the local branch and `origin/<name>` both contain a marked commit since their merge base, the pull stops after the fetch with `MERGING - CONFLICT` exactly like a merge (see <<Merge Conflicts>>); use `Continue` or `Abort` on the `Merge/Rebase` tab. A typical demo: two clones each commit a marked change, the second push is rejected, and the pull then conflicts.
+
+=== Pull With Rebase
+
+If the `rebase` checkbox is selected, `Pull` rebases the checked-out branch onto its upstream instead of merging, so no merge commit is created (message `Rebased`, or `Fast-forward` if the branch had no own commits). The rebased commits get the usual asterisk suffix. If the branch and `origin/<name>` both contain a marked commit since their merge base, the pull stops after the fetch with `REBASING n/m - CONFLICT` exactly like a rebase (see <<Rebase>>); use `Continue` or `Abort`.
+
+== Undo and Redo [[undo-redo]]
+
+Made a mistake, for example a command on the wrong repository? Click `Undo` on the `General` tab (or press `Ctrl+Z` / `Cmd+Z`) to take back the last action. `Redo` (`Ctrl+Shift+Z` / `Cmd+Shift+Z` / `Ctrl+Y`) brings it back. The shortcuts are ignored while you type in a text field or select, or while a dialog is open.
+
+There is one history for the whole canvas, not one per repository: undoing a push removes the pushed commit from the remote repository and resets the `origin/<branch>` label of the pushing repository, and a second `Undo` then takes back the commit made before it. Undo and Redo also activate the repository that was active at that point. The last 50 actions are remembered; `Redo` is available until you do something new.
+
+You can undo all Git commands (including `Continue` and `Abort` of a pending conflict, push, fetch and pull), `Run garbage collection`, `Clear graph`, `Add Repository`, `Clone` and renaming a repository. Actions that change nothing, such as an "already up to date" merge, or that are refused are not recorded.
+
+Not undoable: panning and zooming, switching the active repository, changing tabs, showing or hiding lost commits and `Tidy layout`. These are kept as they are when you undo or redo. Commit IDs are handed out again after an `Undo`: undo the commit `m4` and the next commit is `m4` again. Restoring a canvas from a shared link starts with an empty history.
+
+== The Console Action Log
+
+Every action that changes a repository writes exactly one line to the browser console, so you can retrace what happened during a training session or demo. Open the console with `F12` (or `Ctrl+Shift+J`, on macOS `Cmd+Option+J`) and select the `Console` tab.
+
+Each line has the form `[<repo>] <command> -> <result>`: the repository name, the Git command that matches your action, and what changed in the graph, for example:
+
+----
+[my-repo] git commit -> new commit m2; main at m2
+[my-repo] git merge feature -> CONFLICT, merge pending (Continue / Abort)
+[my-repo-clone] git push -> rejected: non-fast-forward - fetch first
+----
+
+The result names new commits, branches, tags and tracking refs that were created, moved or deleted, where HEAD is now, commits that became lost or were removed by garbage collection, and whether an operation stopped on a conflict. Actions without a Git equivalent, such as adding, renaming or restoring repositories, use a descriptive command like `add repo` in the same format.
+
+Actions the app refuses (for example while a conflict is pending, a rejected push, an invalid branch name or an unknown commit id) are written as console warnings with the reason as result, and the graph stays unchanged. Panning, zooming, moving repository regions and switching tabs are not logged.

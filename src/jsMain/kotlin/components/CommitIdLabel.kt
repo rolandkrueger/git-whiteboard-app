@@ -1,60 +1,88 @@
 package components
 
 import config.GitGraphConfiguration
-import fabricjs.FabricCanvas
-import fabricjs.FabricRect
-import fabricjs.FabricText
-import fabricjs.fabric
+import konvajs.Layer
+import konvajs.Rect
+import konvajs.RectConfig
+import konvajs.Text
+import konvajs.TextConfig
 
-class CommitIdLabel(id: String, position: fabric.Point) : Renderable {
+/**
+ * The commit ID drawn inside the commit circle. Short IDs (up to 3 characters) keep the classic 16 px look;
+ * longer ones (e.g. `fl123**`) shrink the font, but not below [MIN_FONT_SIZE], so the box stays inside the circle.
+ */
+class CommitIdLabel(id: String, center: Point, textColor: String) : Renderable {
 
-    private var rectangle: FabricRect = FabricRect()
-    private var fabricTextObject: FabricText
+    private val textSize: Int = fontSizeFor(id)
+    private val shrunk = id.length > CLASSIC_MAX_LENGTH
+    private val boxWidth: Int =
+        if (shrunk) kotlin.math.ceil(id.length * CHAR_WIDTH_RATIO * textSize).toInt() + 4 else CommitLabel.calcLabelWidth(id)
+    private val boxHeight: Int = if (shrunk) textSize + 6 else GitGraphConfiguration.labelHeight
+    private val boxX = center.x - boxWidth / 2
+    private val boxY = center.y - boxHeight / 2
 
-    init {
-        with(rectangle) {
-            fill = "#FFF"
-            width = CommitLabel.calcLabelWidth(id)
-            height = GitGraphConfiguration.labelHeight
-            selectable = false
-            hoverCursor = "pointer"
-            strokeWidth = 2
-            opacity = 0.8
-            rx = 5
-            ry = 5
-            strokeWidth = 1
-            stroke = "black"
-            left = position.x
-            top = position.y
+    private var rectangle: Rect = Rect(
+        jso<RectConfig> {
+            x = boxX
+            y = boxY
+            width = boxWidth
+            height = boxHeight
+            fill = CanvasStyle.active.commitIdBoxFill
+            stroke = CanvasStyle.active.commitIdBoxBorder
+            strokeWidth = CanvasStyle.active.commitIdBoxBorderWidth
+            opacity = CanvasStyle.active.commitIdBoxOpacity
+            cornerRadius = 5
+            listening = true
         }
-
-        fabricTextObject = FabricText(id)
-        with(fabricTextObject) {
-            fontSize = 16
+    )
+    private var textObject: Text = Text(
+        jso<TextConfig> {
+            x = boxX + if (shrunk) 2 else 5
+            y = boxY + if (shrunk) (boxHeight - textSize) / 2 else 2
+            text = id
+            fontSize = textSize
             fontFamily = "Courier New"
-            fill = "#000"
-            selectable = false
-            hoverCursor = "pointer"
-            left = position.x + 5
-            top = position.y + 2
+            if (CanvasStyle.active.commitIdBold) fontStyle = "bold"
+            fill = textColor
         }
+    )
+
+    fun setTextColor(color: String) {
+        textObject.fill(color)
     }
 
     fun onDoubleClick(handler: () -> Unit) {
-        rectangle.on("mousedblclick") {
-            handler()
-        }
-        fabricTextObject.on("mousedblclick") {
-            handler()
-        }
+        rectangle.on("dblclick") { handler() }
+        textObject.on("dblclick") { handler() }
     }
 
-    override fun render(canvas: FabricCanvas) {
-        canvas.add(rectangle)
-        canvas.add(fabricTextObject)
+    override fun render(layer: Layer) {
+        layer.add(rectangle.asDynamic())
+        layer.add(textObject.asDynamic())
     }
 
-    override fun removeFrom(canvas: FabricCanvas) {
-        canvas.remove(rectangle, fabricTextObject)
+    /** Detaches the shapes but keeps them reusable (a destroyed shape cannot be drawn on the hit canvas again). */
+    fun detach() {
+        rectangle.remove()
+        textObject.remove()
+    }
+
+    override fun removeFrom(layer: Layer) {
+        rectangle.destroy()
+        textObject.destroy()
+    }
+
+    companion object {
+        const val MAX_FONT_SIZE = 16
+        const val MIN_FONT_SIZE = 10
+        private const val CLASSIC_MAX_LENGTH = 3
+        private const val CHAR_WIDTH_RATIO = 0.6 // Courier New glyph advance / font size
+        private const val MAX_TEXT_WIDTH = 40.0 // keeps the box inside the 50 px commit circle
+
+        fun fontSizeFor(id: String): Int {
+            if (id.length <= CLASSIC_MAX_LENGTH) return MAX_FONT_SIZE
+            val fitting = kotlin.math.floor(MAX_TEXT_WIDTH / (id.length * CHAR_WIDTH_RATIO)).toInt()
+            return fitting.coerceIn(MIN_FONT_SIZE, MAX_FONT_SIZE)
+        }
     }
 }

@@ -1,131 +1,145 @@
 package components
 
 import config.GitGraphConfiguration
-import fabricjs.*
 import graph.Commit
+import konvajs.Layer
+import konvajs.Rect
+import konvajs.RectConfig
+import konvajs.Text
+import konvajs.TextConfig
+import style.LabelLook
+import style.activeLabelText
 
 abstract class CommitLabel protected constructor(
     private val text: String,
-    private val color: String,
-    var position: fabric.Point,
-    private val labelOpacity: Double = 1.0,
-    private val textColor: String = "#000"
-) :
-    Renderable {
+    private val look: LabelLook,
+    var position: Point,
+    private val labelOpacity: Double = 1.0
+) : Renderable {
 
-    private var labelWidth: Int = calcLabelWidth(text)
+    private var labelWidth: Int = calcLabelWidth(text, CanvasStyle.active.labelCharWidth)
 
-    private var rectangle: FabricRect = FabricRect()
-    private var fabricTextObject: FabricText
-    private var line = Line(Point(0, 0), Point(0, 0))
+    private var rectangle: Rect = createRect(position, labelWidth, look, labelOpacity)
+    private var textObject: Text = createText(text, position, look)
+    private var line = LabelConnector(Point(0, 0), Point(0, 0))
+    private var lineRendered = false
 
-    init {
-        with(rectangle) {
-            fill = color
-            width = labelWidth
-            height = GitGraphConfiguration.labelHeight
-            selectable = false
-            hoverCursor = "pointer"
-            strokeWidth = 2
-            opacity = labelOpacity
-            rx = 5
-            ry = 5
-            strokeWidth = 1
-            stroke = "black"
-            left = position.x
-            top = position.y
-        }
-
-        fabricTextObject = FabricText(text)
-        with(fabricTextObject) {
-            fontSize = 16
-            fontFamily = "Courier New"
-            fill = textColor
-            selectable = false
-            hoverCursor = "pointer"
-            left = position.x + 5
-            top = position.y + 2
-        }
-    }
-
-    override fun render(canvas: FabricCanvas) {
-        canvas.add(rectangle)
-        canvas.add(fabricTextObject)
+    override fun render(layer: Layer) {
+        layer.add(rectangle.asDynamic())
+        layer.add(textObject.asDynamic())
     }
 
     private fun setPosition(position: Point) {
         this.position = position
-        rectangle.left = position.x
-        rectangle.top = position.y
-        fabricTextObject.left = position.x + 5
-        fabricTextObject.top = position.y + 2
-        fabricTextObject.dirty = true
-        rectangle.dirty = true
+        rectangle.x(position.x.toDouble())
+        rectangle.y(position.y.toDouble())
+        textObject.x((position.x + 5).toDouble())
+        textObject.y((position.y + 2).toDouble())
     }
 
     var isActive: Boolean = false
         set(value) {
-            if (value) {
-                fabricTextObject.set("fontWeight", "bold")
-                fabricTextObject.set("text", "*${text}*")
-                labelWidth = calcLabelWidth("*${text}*")
-                rectangle.width = labelWidth
-            } else {
-                fabricTextObject.set("fontWeight", "normal")
-                fabricTextObject.set("text", text)
-                labelWidth = calcLabelWidth(text)
-                rectangle.width = labelWidth
-            }
-            fabricTextObject.dirty = true
-            rectangle.dirty = true
+            val displayText = if (value) activeLabelText(text, CanvasStyle.active.activeLabelMarker) else text
+            textObject.fontStyle(if (value || look.bold) "bold" else "normal")
+            textObject.text(displayText)
+            labelWidth = calcLabelWidth(displayText, CanvasStyle.active.labelCharWidth)
+            rectangle.width(labelWidth.toDouble())
             field = value
         }
 
-    fun attachToCommit(commit: Commit, canvas: FabricCanvas) {
+    /** Greys the label out and makes it semi-transparent (or restores the normal look). */
+    fun setMuted(muted: Boolean) {
+        rectangle.fill(if (muted) CanvasStyle.active.mutedLabelFill else look.fill)
+        textObject.fill(if (muted) CanvasStyle.active.mutedLabelText ?: look.text else look.text)
+        rectangle.opacity(if (muted) MUTED_OPACITY else labelOpacity)
+        textObject.opacity(if (muted) MUTED_OPACITY else 1.0)
+    }
+
+    fun attachToCommit(commit: Commit, layer: Layer) {
         setPosition(
             commit.commitCircle.getRightDockPoint()
                     + GitGraphConfiguration.labelOffset
                     + Point(0, (commit.branches.size - 1) * GitGraphConfiguration.labelYOffset)
         )
-        setLinePosition(canvas, commit.commitCircle.getRightDockPoint(), getLeftDockPoint())
+        setLinePosition(layer, getLeftDockPoint(), commit.commitCircle.getRightDockPoint())
     }
 
-    fun attachToLabel(commitLabel: CommitLabel, canvas: FabricCanvas) {
+    fun attachToLabel(commitLabel: CommitLabel, layer: Layer) {
         setPosition(commitLabel.position + Point(commitLabel.labelWidth + 25, 0))
-        setLinePosition(canvas, commitLabel.getRightDockPoint(), getLeftDockPoint())
+        setLinePosition(layer, getLeftDockPoint(), commitLabel.getRightDockPoint())
     }
 
-    private fun setLinePosition(canvas: FabricCanvas, start: Point, end: Point) {
-        line.removeFrom(canvas)
-        line = Line(start, end)
-        line.render(canvas)
+    private fun setLinePosition(layer: Layer, start: Point, end: Point) {
+        if (lineRendered) {
+            line.removeFrom(layer)
+        }
+        line = LabelConnector(start, end)
+        line.render(layer)
+        lineRendered = true
     }
 
     fun onDoubleClick(handler: () -> Unit) {
-        rectangle.on("mousedblclick") {
-            handler()
-        }
-        fabricTextObject.on("mousedblclick") {
-            handler()
-        }
+        rectangle.on("dblclick") { handler() }
+        textObject.on("dblclick") { handler() }
     }
 
     fun getLeftDockPoint(): Point = Point(position.x, position.y + GitGraphConfiguration.labelHeight / 2)
     fun getRightDockPoint(): Point = Point(position.x + labelWidth, position.y + GitGraphConfiguration.labelHeight / 2)
 
-    override fun removeFrom(canvas: FabricCanvas) {
-        line.removeFrom(canvas)
-        canvas.remove(rectangle)
-        canvas.remove(fabricTextObject)
+    override fun removeFrom(layer: Layer) {
+        if (lineRendered) {
+            line.removeFrom(layer)
+            lineRendered = false
+        }
+        rectangle.destroy()
+        textObject.destroy()
     }
 
     companion object {
-        fun calcLabelWidth(text: String) = text.length * 10 + 10
+        private const val MUTED_OPACITY = 0.5
+
+        fun calcLabelWidth(text: String, charWidth: Int = 10) = text.length * charWidth + 10
+
+        fun createRect(position: Point, width: Int, look: LabelLook, opacity: Double): Rect {
+            return Rect(
+                jso<RectConfig> {
+                    x = position.x
+                    y = position.y
+                    this.width = width
+                    height = GitGraphConfiguration.labelHeight
+                    fill = look.fill
+                    stroke = look.border
+                    if (look.dashed) dash = arrayOf(6, 4)
+                    strokeWidth = look.borderWidth
+                    this.opacity = opacity
+                    cornerRadius = look.cornerRadius
+                    listening = true
+                }
+            )
+        }
+
+        fun createText(text: String, position: Point, look: LabelLook): Text {
+            return Text(
+                jso<TextConfig> {
+                    x = position.x + 5
+                    y = position.y + 2
+                    this.text = text
+                    fontSize = CanvasStyle.active.labelFontSize
+                    if (look.bold) fontStyle = "bold"
+                    fontFamily = "Courier New"
+                    fill = look.text
+                    listening = true
+                }
+            )
+        }
     }
 }
 
-class HeadLabel(position: Point) : CommitLabel("HEAD", "#7CA1EC", position, textColor = "#fff")
+class HeadLabel(position: Point) : CommitLabel("HEAD", CanvasStyle.active.headLabel, position)
 
-class TagLabel(tagName: String, position: Point) : CommitLabel(tagName, "#FFE068", position)
+class TagLabel(tagName: String, position: Point) : CommitLabel(tagName, CanvasStyle.active.tagLabel, position)
 
-class BranchLabel(branchName: String, position: Point) : CommitLabel(branchName, "#6ECC84", position)
+class BranchLabel(branchName: String, position: Point) : CommitLabel(branchName, CanvasStyle.active.branchLabel, position)
+
+/** Remote-tracking label: unfilled dashed pill (standard style: text and border share one dark red). */
+class RemoteBranchLabel(text: String, position: Point) : CommitLabel(text, CanvasStyle.active.remoteLabel, position)

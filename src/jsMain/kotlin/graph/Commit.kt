@@ -1,19 +1,26 @@
 package graph
 
 import components.CommitCircle
-import components.Line
+import components.CommitEdge
+import components.EdgeKind
+import components.Point
 import components.Renderable
 import config.GitGraphConfiguration
-import fabricjs.FabricCanvas
-import fabricjs.Point
+import konvajs.Layer
 
 class Commit(
     var id: String,
     val linePosition: Int,
     var swimlane: Int,
     val parent: Commit? = null,
-    val commitColor: String = ""
+    val commitColor: String = "",
+    val config: GitGraphConfiguration = GitGraphConfiguration(),
+    /** Conflicting change marker (ADR 0006): the commit touches the one shared imaginary spot. */
+    conflicting: Boolean = false
 ) : Renderable {
+    var conflicting = conflicting
+        private set
+
     var isLostInReflog = false
         set(value) {
             commitCircle.isLostInReflog = value
@@ -24,8 +31,8 @@ class Commit(
     var mergedCommit: Commit? = null
     val branches = mutableSetOf<AbstractBranch>()
     var commitCircle = createCommitCircle()
-    var parentLine: Line? = null
-    var mergedParentLine: Line? = null
+    var parentLine: CommitEdge? = null
+    var mergedParentLine: CommitEdge? = null
     var childCommit: Commit? = null
 
     fun addBranch(branch: AbstractBranch) = branches.add(branch)
@@ -33,70 +40,85 @@ class Commit(
 
     private fun createCommitCircle(): CommitCircle = CommitCircle(
         id, Point(
-            GitGraphConfiguration.leftOffset + swimlane * GitGraphConfiguration.swimlaneDistance,
-            GitGraphConfiguration.bottomOffset - linePosition * GitGraphConfiguration.commitDistance
+            config.leftOffset + swimlane * config.swimlaneDistance,
+            config.bottomOffset - linePosition * config.commitDistance
         ),
-        commitColor
+        commitColor,
+        conflicting
     )
 
-    override fun render(canvas: FabricCanvas) {
-        commitCircle.render(canvas)
+    override fun render(layer: Layer) {
+        commitCircle.render(layer)
         val parent = parent
         // draw line to parent commit(s)
         if (parent != null) {
-            val dockPoint: Point =
-                if (swimlane == parent.swimlane) {
-                    parent.commitCircle.getUpperDockPoint()
-                } else if (swimlane < parent.swimlane) {
-                    parent.commitCircle.getUpperDockPoint()
-                } else {
-                    parent.commitCircle.getUpperDockPoint()
-                }
-            parentLine = Line(
+            val dockPoint: Point = parent.commitCircle.getUpperDockPoint()
+            // The parent is always our own branch tip (also for merge commits). If the child sits in
+            // another lane, it was placed in a free lane, so the straight run belongs in the child's
+            // lane (bend near the parent) and never cuts through commits in the parent's lane.
+            parentLine = CommitEdge(
                 dockPoint,
-                commitCircle.getLowerDockPoint()
+                commitCircle.getLowerDockPoint(),
+                EdgeKind.BRANCH_OFF,
+                config.commitDistance
             )
-            parentLine?.render(canvas)
+            parentLine?.render(layer)
             val mergedCommit = mergedCommit
             if (mergedCommit != null) {
-                mergedParentLine = Line(mergedCommit.commitCircle.getUpperDockPoint(), commitCircle.getLowerDockPoint())
-                mergedParentLine?.render(canvas)
+                // Merged side branch: straight in its own lane, bend just below the merge commit
+                mergedParentLine = CommitEdge(
+                    mergedCommit.commitCircle.getUpperDockPoint(),
+                    commitCircle.getLowerDockPoint(),
+                    EdgeKind.MERGE,
+                    config.commitDistance
+                )
+                mergedParentLine?.render(layer)
             }
         }
     }
 
-    fun shiftRight(canvas: FabricCanvas) {
-        removeFrom(canvas)
+    fun shiftRight(layer: Layer) {
+        removeFrom(layer)
         swimlane++
         commitCircle = createCommitCircle()
-        childCommit?.rerender(canvas)
-        render(canvas)
+        childCommit?.rerender(layer)
+        render(layer)
         branches.forEach {
-            it.attachToCommit(this, canvas)
+            it.attachToCommit(this, layer)
         }
-        repositionBranches(canvas)
+        repositionBranches(layer)
     }
 
-    fun rerender(canvas: FabricCanvas) {
-        removeFrom(canvas)
+    fun setConflicting(value: Boolean, layer: Layer) {
+        if (conflicting == value) return
+        val lost = isLostInReflog
+        conflicting = value
+        rerender(layer)
+        isLostInReflog = lost
+    }
+
+    fun rerender(layer: Layer) {
+        val lost = isLostInReflog
+        removeFrom(layer)
         commitCircle = createCommitCircle()
-        childCommit?.rerender(canvas)
-        render(canvas)
+        isLostInReflog = lost
+        childCommit?.rerender(layer)
+        render(layer)
     }
 
-    override fun removeFrom(canvas: FabricCanvas) {
-        commitCircle.removeFrom(canvas)
-        parentLine?.removeFrom(canvas)
-        mergedParentLine?.removeFrom(canvas)
+    override fun removeFrom(layer: Layer) {
+        commitCircle.removeFrom(layer)
+        parentLine?.removeFrom(layer)
+        mergedParentLine?.removeFrom(layer)
     }
 
     override fun toString(): String = id
 
-    fun repositionBranches(canvas: FabricCanvas) {
+    fun repositionBranches(layer: Layer) {
         val branchesCopy = ArrayList(branches)
         branches.clear()
         branchesCopy.forEach { branch ->
-            branch.attachToCommit(this, canvas)
+            branch.attachToCommit(this, layer)
         }
     }
 
@@ -129,12 +151,13 @@ class Commit(
         return id.hashCode()
     }
 
-    fun show(doShow: Boolean, canvas: FabricCanvas) {
+    fun show(doShow: Boolean, layer: Layer) {
+        // The circle must survive hiding (it is re-added on show); only the edges are rebuilt by render().
+        commitCircle.detach()
+        parentLine?.removeFrom(layer)
+        mergedParentLine?.removeFrom(layer)
         if (doShow) {
-            removeFrom(canvas)
-            render(canvas)
-        } else {
-            removeFrom(canvas)
+            render(layer)
         }
     }
 }
