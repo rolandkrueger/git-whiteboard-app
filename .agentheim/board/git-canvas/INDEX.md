@@ -11,13 +11,14 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 0
-- **Todo:** 0
+- **Todo:** 1
 - **Doing:** 0
 - **Done:** 60
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
+- **git-canvas-tjjx3** — A local tracking branch created by checking out <name> (DWIM) takes the colour of origin/<name> instead of the next palette colour (bug) — `todo/git-canvas-tjjx3-tracking-branch-inherits-remote-color.md`
 <!-- todo-list:end -->
 
 ### Doing

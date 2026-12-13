@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-13 11:55 -- Modeling / Captured: git-canvas-tjjx3 - A local tracking branch created by checking out <name> (DWIM) takes the colour of origin/<name> instead of the next palette colour
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** Checking out `zweig` in a clone (only `origin/zweig` existed) gave the new branch main's colour, because the DWIM path uses the app-wide `BranchColors.nextColor()` counter, which restarts at slot 0 after a share-link restore. The tracking branch should take the colour of `origin/<name>`.
+
+---
+
 ## 2026-12-13 11:44 -- Work session ended
 
 **Type:** Work / Session end
