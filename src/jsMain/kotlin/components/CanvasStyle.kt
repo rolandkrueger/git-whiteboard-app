@@ -86,8 +86,9 @@ data class CanvasStyle(
             branchLabel = LabelLook("#6ECC84", "#000", "black", 1, dashed = false, cornerRadius = 5),
             tagLabel = LabelLook("#FFE068", "#000", "black", 1, dashed = false, cornerRadius = 5),
             headLabel = LabelLook("#7CA1EC", "#fff", "black", 1, dashed = false, cornerRadius = 5),
-            // Unfilled (almost transparent, so it stays clickable) dashed pill in the usual remote-branch dark red
-            remoteLabel = LabelLook("rgba(255,255,255,0.01)", "#B71C1C", "#B71C1C", 1, dashed = true, cornerRadius = 5),
+            // Unfilled (almost transparent, so it stays clickable) dashed pill in the usual remote-branch dark red;
+            // bold because thin dark-red text on the canvas background is hard to read
+            remoteLabel = LabelLook("rgba(255,255,255,0.01)", "#B71C1C", "#B71C1C", 1, dashed = true, cornerRadius = 5, bold = true),
             labelFontSize = 16,
             labelCharWidth = 10,
             activeLabelMarker = null,
