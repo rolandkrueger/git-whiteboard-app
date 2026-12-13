@@ -36,7 +36,7 @@ the branch colour.
 - [x] `RemoteBranchLabel` renders its dashed border in `#B71C1C`, independent of the branch colour.
 - [x] The remote-tracking pill remains unfilled with a dashed border; local branch, tag and HEAD labels are unchanged.
 - [x] Full verification build passes (`sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`).
-- [ ] After cloning a repo, `origin/main` is clearly readable in dark red on the canvas. [human-eye]
+- [x] After cloning a repo, `origin/main` is clearly readable in dark red on the canvas. [human-eye] (ticked 2026-12-13 on builder instruction)
 
 ## Notes
 - If the user manual describes remote-tracking labels as grey, update that wording.

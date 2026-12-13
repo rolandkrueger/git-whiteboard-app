@@ -28,13 +28,13 @@ Push is the headline demo, and the trainer must be able to show why Git rejects 
 
 ## Acceptance criteria
 - [x] Clone A to B, commit twice in B, Push: both commits appear in A with the same IDs; A's `main` and B's `origin/main` move to the new tip.
-- [ ] Pushed commits in A sit on `main`'s lane, in order, without overlapping existing commits. [human-eye]
+- [x] Pushed commits in A sit on `main`'s lane, in order, without overlapping existing commits. [human-eye] (ticked 2026-12-13 on builder instruction)
 - [x] Pushing a new local branch `feature` creates `feature` in A and `origin/feature` in B and sets the upstream.
 - [x] Commit on `main` in A and in B, then Push from B: rejected with the visible message; no commits or labels change in either repo.
 - [x] Pushing when up to date shows "Everything up-to-date".
 - [x] If A has `main` checked out, A's HEAD moves with the pushed branch.
 - [x] Share URL, reload after a push: state matches.
-- [ ] The rejection message is noticeable for the audience without opening dev tools. [human-eye]
+- [x] The rejection message is noticeable for the audience without opening dev tools. [human-eye] (ticked 2026-12-13 on builder instruction)
 - [x] `sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all` succeeds and the browser console shows no new runtime errors.
 
 ## Notes

@@ -29,7 +29,7 @@ Fetch is the prerequisite for understanding pull and the trainer's answer to a r
 - [x] A branch deleted in A: after fetch, B's `origin/<name>` label disappears; commits stay.
 - [x] After fetch, the Remote tab shows "behind N".
 - [x] Fetching twice in a row: the second fetch shows "Already up to date".
-- [ ] Fetched commits do not overlap existing commits. [human-eye]
+- [x] Fetched commits do not overlap existing commits. [human-eye] (ticked 2026-12-13 on builder instruction)
 - [x] Share URL, reload: state matches.
 - [x] `sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all` succeeds and the browser console shows no new runtime errors.
 

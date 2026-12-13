@@ -28,8 +28,8 @@ Clone, fetch and push all need `origin/<branch>` labels. Introducing the label k
 - No user-facing trigger in this task. A temporary dev hook (console function or debug button) may be used for verification and must be removed before finishing.
 
 ## Acceptance criteria
-- [ ] Via the temporary hook, `origin/main` appears on a commit with a dashed, unfilled style clearly distinct from the local `main` label. [human-eye]
-- [ ] Two labels on one commit (`main` and `origin/main`) do not overlap. [human-eye]
+- [x] Via the temporary hook, `origin/main` appears on a commit with a dashed, unfilled style clearly distinct from the local `main` label. [human-eye] (ticked 2026-12-13 on builder instruction)
+- [x] Two labels on one commit (`main` and `origin/main`) do not overlap. [human-eye] (ticked 2026-12-13 on builder instruction)
 - [x] The `origin/main` label cannot be dragged and does not appear in branch/merge/rebase/delete dropdowns.
 - [x] A local branch named `origin` or starting with `o` is not blocked by tracking labels (uniqueness check ignores them).
 - [x] Share URL, reload: the tracking label is restored on the same commit.

@@ -48,7 +48,7 @@ Change where the Clone action places the new repo region:
 - [ ] ADR 0001 "Spatial arrangement" is amended to note that clones are auto-placed below their origin (triangle for two clones), and the git-canvas README "Layout decisions" reflects it.
 - [ ] The user manual's clone section describes the new placement.
 - [ ] Full verification build passes; no new browser console errors.
-- [ ] With origin and two clones on screen, the arrangement reads as "one remote on top, two clones below" at a glance. [human-eye]
+- [x] With origin and two clones on screen, the arrangement reads as "one remote on top, two clones below" at a glance. [human-eye] (ticked 2026-12-13 on builder instruction)
 
 ## Notes
 - `GitGraphConfiguration.xOffset/yOffset` are immutable `val`s and are written into snapshots

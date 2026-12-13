@@ -38,7 +38,7 @@ Restyle the button row in `src/commonMain/resources/index.html` (`#remoteTab`):
 - [ ] `#pushButton`, `#fetchButton` and `#pullButton` each contain a `<span class="icon">` with a Font Awesome `<i class="fas ...">` icon followed by the label text.
 - [ ] The three buttons are laid out in one row, each with equal width, together spanning the full width of the Remote tab (same total width as the "Clone repository" button) at the 480px panel width.
 - [ ] Button ids are unchanged; enabling/disabling and click handling still work (Push, Fetch, Pull execute after cloning; disabled without a remote).
-- [ ] The row looks consistent with the other control panel buttons (outline style, icon/label alignment). [human-eye]
+- [x] The row looks consistent with the other control panel buttons (outline style, icon/label alignment). [human-eye] (ticked 2026-12-13 on builder instruction)
 - [ ] `sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all` succeeds; smoke test per CLAUDE.md shows no new console errors.
 
 ## Notes

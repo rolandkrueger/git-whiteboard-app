@@ -44,7 +44,7 @@ the drawable area changes. Stage pan/zoom (scale, position) must be left untouch
 - [x] Panning, wheel zoom and clicking a repo region to activate it still work after a resize.
 - [x] No new runtime errors in the browser console when resizing or zooming.
 - [x] Full verification build passes (`sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`).
-- [ ] After browser zoom-out, the graphs are no longer cut off and the canvas visibly uses all available space. [human-eye]
+- [x] After browser zoom-out, the graphs are no longer cut off and the canvas visibly uses all available space. [human-eye] (ticked 2026-12-13 on builder instruction)
 
 ## Notes
 Reported by the builder with a screenshot: zoomed-out window, `my-repo-clone` region cut off at

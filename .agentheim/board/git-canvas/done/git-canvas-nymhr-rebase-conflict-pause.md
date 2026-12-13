@@ -63,7 +63,7 @@ points at the old tip. Showing this step by step is where the tool adds the most
 - [ ] While pending, other operations on that repo and `Share` are refused exactly as for a pending merge; switching the active repo shows/hides Continue/Abort correctly.
 - [x] Manual (Rebase and Pull sections) describes the step-wise conflict demonstration; git-canvas README describes the pending rebasing state; ADR 0006 consequences hold.
 - [ ] Full verification build passes (done); no new browser console errors (not verified in a browser).
-- [ ] During a live demo, the half-finished rebase (detached HEAD, branch on the old tip, remaining commits) is understandable at a glance. [human-eye]
+- [x] During a live demo, the half-finished rebase (detached HEAD, branch on the old tip, remaining commits) is understandable at a glance. [human-eye] (ticked 2026-12-13 on builder instruction)
 
 ## Notes
 - Contract: ADR 0006. Current implementation: `GitGraph.rebase` (around line 581) moves the branch

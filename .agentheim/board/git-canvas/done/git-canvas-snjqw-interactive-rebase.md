@@ -83,7 +83,7 @@ carry whatever the remaining plan needs (actions + order) so Continue and a grow
 - [x] Reordering two marked commits stops with `REBASING n/m - CONFLICT` at the later one; Continue finishes the plan; Abort returns branch and HEAD to the original tip. A squash result containing a marked commit is marked.
 - [x] Each interactive rebase writes exactly one Action log line in the format above.
 - [x] Manual and git-canvas README describe interactive rebase, the plan actions and the squash id format.
-- [ ] The plan dialog fits the control panel look and feel. [human-eye]
+- [x] The plan dialog fits the control panel look and feel. [human-eye] (ticked 2026-12-13 on builder instruction)
 - [x] `sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all` succeeds; smoke test per CLAUDE.md shows no new console errors.
 
 ## Notes

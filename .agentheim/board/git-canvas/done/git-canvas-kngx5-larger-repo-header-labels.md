@@ -50,7 +50,7 @@ Consequences to handle:
 - [x] The `origin` label on the clone-to-origin connector renders at fontSize 32 with fontStyle bold.
 - [ ] Header positions stay consistent after region growth (`updateBounds`), rename, clone and snapshot restore — no element snaps back to the old offsets.
 - [x] Full verification build passes: `sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`.
-- [ ] In the running app with a remote and a clone, header elements don't overlap each other, the graph content or the border, and the `origin` connector label sits clearly beside its line. [human-eye]
+- [x] In the running app with a remote and a clone, header elements don't overlap each other, the graph content or the border, and the `origin` connector label sits clearly beside its line. [human-eye] (ticked 2026-12-13 on builder instruction)
 
 ## Notes
 - Builder request (2026-11-25), with screenshot of a clone region `my-repo-clone` showing

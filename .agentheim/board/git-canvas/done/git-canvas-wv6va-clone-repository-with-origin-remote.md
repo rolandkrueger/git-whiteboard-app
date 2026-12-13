@@ -36,7 +36,7 @@ Clone is the only way to create a remote relationship and the first visible remo
 - [x] With 3 repos, Clone is disabled.
 - [x] Renaming the source after cloning does not break the clone's remote link.
 - [x] Share URL, reload: both repos, tracking labels and the remote link survive.
-- [ ] The new region does not overlap an existing region. [human-eye]
+- [x] The new region does not overlap an existing region. [human-eye] (ticked 2026-12-13 on builder instruction)
 - [x] `sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all` succeeds and the browser console shows no new runtime errors.
 
 ## Notes

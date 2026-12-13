@@ -47,7 +47,7 @@ the tab bar with its six tabs (General, Commits, Refs, Merge/Rebase, Remote, Abo
       width; the initial repo region `my-repo` is not covered by the expanded panel.
 - [ ] The full verification build passes and the CLAUDE.md smoke test passes with no new
       console errors.
-- [ ] The two-row tab bar and the tightened margins look tidy, not cramped. [human-eye]
+- [x] The two-row tab bar and the tightened margins look tidy, not cramped. [human-eye] (ticked 2026-12-13 on builder instruction)
 
 ## Notes
 - Prior art: git-canvas-q38zx raised control-panel help texts to 1rem; keep that size,

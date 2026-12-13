@@ -61,8 +61,8 @@ Keep the connector non-listening and drawn below labels and commits, as today.
 - [x] Commit parent and merge-parent edges are unchanged (black, 3px, no arrowhead).
 - [x] Arrows follow labels correctly after the usual relayout triggers: new commit, branch move/checkout, tag creation, fetch/pull updating `origin/<name>` labels, clone, and snapshot restore — no stale connectors left behind (removal still destroys the arrow).
 - [x] Full verification build passes: `sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`.
-- [ ] In the running app, label connectors are clearly distinguishable from commit edges, and the arrowheads are small enough not to overlap the commit circle or label pill. [human-eye]
-- [ ] Curved connectors to vertically offset labels look smooth and elegant, not cramped or kinked. [human-eye]
+- [x] In the running app, label connectors are clearly distinguishable from commit edges, and the arrowheads are small enough not to overlap the commit circle or label pill. [human-eye] (ticked 2026-12-13 on builder instruction)
+- [x] Curved connectors to vertically offset labels look smooth and elegant, not cramped or kinked. [human-eye] (ticked 2026-12-13 on builder instruction)
 
 ## Notes
 - Builder decisions (2026-11-25): all label connectors get the arrow (not only label -> commit);

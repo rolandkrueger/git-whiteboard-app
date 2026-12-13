@@ -60,7 +60,7 @@ that no two regions are closer than a minimum clearance. Decisions made in refin
 - [ ] Clearance values are named constants in `GitGraphConfiguration`.
 - [ ] ADR 0001 is amended with the automatic growth re-layout rule (lower/right moves, instant, down/right only), and the git-canvas README "Layout decisions" and the user manual's multi-repo/clone section describe it.
 - [ ] Full verification build passes; no new browser console errors.
-- [ ] During a live triangle demo, a region jumping away reads as a sensible, predictable move rather than a glitch. [human-eye]
+- [x] During a live triangle demo, a region jumping away reads as a sensible, predictable move rather than a glitch. [human-eye] (ticked 2026-12-13 on builder instruction)
 
 ## Notes
 - Trigger point: `GitGraph.onRegionBoundsChanged` already exists (App.kt wires it to

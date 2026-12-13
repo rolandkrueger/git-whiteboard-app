@@ -59,7 +59,7 @@ change to swimlane allocation / lane compaction.
 - [x] Same-lane edges are unchanged straight lines; edge colour, width and missing arrowhead are unchanged.
 - [ ] Edges render correctly after commit, branch, merge, rebase (incl. swimlane shift), cherry-pick if present, reset with lost commits shown/hidden, clone, fetch/pull and snapshot restore; no stale edges remain.
 - [x] Full verification (build only; no browser run) build passes: `sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`; no new browser console errors.
-- [ ] A graph with a feature branch spanning several rows and a merge back reads like GitKraken: straight lane runs, short smooth bends, no diagonals crossing other lanes' commits. [human-eye]
+- [x] A graph with a feature branch spanning several rows and a merge back reads like GitKraken: straight lane runs, short smooth bends, no diagonals crossing other lanes' commits. [human-eye] (ticked 2026-12-13 on builder instruction)
 
 ## Notes
 - Builder decisions (2026-11-25): GitKraken-style bends rather than one long S-curve; edges

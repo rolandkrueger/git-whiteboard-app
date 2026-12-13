@@ -69,4 +69,4 @@ Added `graph/ActionLog.kt` (`ok`/`refused`/`record`/`recordOrRefuse`/`diff`): on
 
 Runtime check (headless Chrome, port 9411): commit, amend, branch, invalid branch, tag, checkout, merge conflict + Abort + Continue, up-to-date merge, cherry-pick, revert, toggle marker, rebase, reset, GC, deletes, rename/add/clone repo, push (normal/force/lease incl. rejected), fetch, pull and pull --rebase with conflicts, pending-guard refusals, canvas double-click, share restore: all one line each, no exceptions; region activation and pull internals produce no extra lines. Konva "destroyed shape" warnings appear in the console during graph operations (not from this change).
 
-- [ ] [human-eye] Skim the console output of a short session and confirm the lines read well.
+- [x] [human-eye] Skim the console output of a short session and confirm the lines read well. (ticked 2026-12-13 on builder instruction)

@@ -47,7 +47,7 @@ canvas (see git-canvas-kngx5 for canvas label sizes).
 - [ ] `.help` texts in the control panel compute to the same font size as regular body text (1rem), verified in the browser (e.g. `getComputedStyle(#remoteMessage).fontSize` equals the body paragraph size).
 - [x] Colour modifiers on help texts still work (e.g. a push rejection / name error still renders in its error colour, `Fast-forward` in its success colour).
 - [x] Full verification build passes: `sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`.
-- [ ] The control panel still looks tidy at the larger text size — no awkward wrapping or crowding on the General and Remote tabs. [human-eye]
+- [x] The control panel still looks tidy at the larger text size — no awkward wrapping or crowding on the General and Remote tabs. [human-eye] (ticked 2026-12-13 on builder instruction)
 
 ## Notes
 - Builder request (2026-11-25), with screenshot of the Remote tab showing the small

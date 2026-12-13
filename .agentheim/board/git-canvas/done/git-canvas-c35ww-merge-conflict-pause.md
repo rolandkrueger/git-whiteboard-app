@@ -51,7 +51,7 @@ the app can show (ADR 0006, decisions 2, 3, 5).
 - [ ] While pending, each listed operation on that repo is refused with the message and changes nothing; `Share` is refused; another repo can be activated and operated normally, and Continue/Abort are hidden while it is active and shown again when switching back.
 - [x] Manual (Merge/Rebase and Pull sections) describes the conflict demonstration (how to set it up with markers, what the audience sees, Continue/Abort); git-canvas README describes the pending merging state.
 - [x] Full verification build passes. (Browser console check not done.)
-- [ ] During a live demo, the stopped merge reads clearly as "Git is waiting for me" before Continue. [human-eye]
+- [x] During a live demo, the stopped merge reads clearly as "Git is waiting for me" before Continue. [human-eye] (ticked 2026-12-13 on builder instruction)
 
 ## Notes
 - Contract: ADR 0006. The pending state should be designed so git-canvas-nymhr can reuse it for

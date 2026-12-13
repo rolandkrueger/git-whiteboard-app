@@ -78,7 +78,7 @@ instead look exactly like the remote.
       `Tidy layout` writes one line `[<repo>] tidy layout -> ...`.
 - [ ] Running `Tidy layout` twice in a row leaves every snapshot position unchanged.
 - [ ] Full verification build passes and the CLAUDE.md smoke test passes, with no new console errors.
-- [ ] The re-laid-out picture reads as a clean Git graph (no long detour edges, labels readable). [human-eye]
+- [x] The re-laid-out picture reads as a clean Git graph (no long detour edges, labels readable). [human-eye] (ticked 2026-12-13 on builder instruction)
 
 ## Notes
 - Builder decisions (2026-12-02 capture): canonical = computed from the DAG (not copied from the remote,

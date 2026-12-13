@@ -47,7 +47,7 @@ the other action buttons.
 - [x] Clicking "Save as link" writes `#state=...` to the address bar and copies the URL to the clipboard; opening that URL restores the canvas as before.
 - [x] With a pending conflict, clicking "Save as link" still shows the "Resolve the conflict first" dialog.
 - [x] `manual.adoc` and `.agentheim/contexts/scenario/README.md` refer to "Save as link" on the General tab; no remaining reference to a `Share` button.
-- [ ] The button matches the other General-tab buttons visually. [human-eye]
+- [x] The button matches the other General-tab buttons visually. [human-eye] (ticked 2026-12-13 on builder instruction)
 - [x] `sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all` succeeds; smoke test per CLAUDE.md shows no new console errors.
 
 ## Notes
