@@ -833,7 +833,18 @@ fun startApp() {
         compressPromise.then({ encoded: String ->
             window.location.hash = "state=$encoded"
             val fullUrl = window.location.href
-            window.navigator.clipboard.writeText(fullUrl).then({ _: dynamic ->
+            // navigator.clipboard only exists in secure contexts (HTTPS, localhost), not on file:// or plain HTTP.
+            val clipboard: dynamic = window.navigator.asDynamic().clipboard
+            if (clipboard == null || clipboard == undefined) {
+                console.warn("Clipboard API not available (insecure context); link left in the address bar.")
+                ConfirmationDialog.showMessageDialog(
+                    "Link created",
+                    "The link is now in the browser's address bar. Copy it from there - " +
+                        "automatic copying to the clipboard needs HTTPS or localhost."
+                )
+                return@then
+            }
+            clipboard.writeText(fullUrl).then({ _: dynamic ->
                 console.log("Link copied to clipboard.")
             }, { err: dynamic ->
                 console.warn("Could not copy to clipboard: $err")
