@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-13 09:20 -- Modeling / Captured: infrastructure-h8gtr - Make the static site fully offline-capable by bundling Bulma and Font Awesome via npm and dropping Google Fonts from the manual
+
+**Type:** Modeling / Capture
+**BC:** infrastructure
+**Filed to:** todo
+**Summary:** Replace the Bulma (jsDelivr) and Font Awesome (use.fontawesome.com) CDN tags with npm dependencies bundled by webpack, using a Font Awesome SVG-core subset of the icons in use, and disable Asciidoctor webfonts so the manual loads no Google Fonts. Bulma 1.x and Font Awesome 6 are out of scope.
+
+---
+
 ## 2026-12-09 17:32 -- Work session ended
 
 **Type:** Work / Session end
