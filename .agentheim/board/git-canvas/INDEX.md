@@ -11,19 +11,19 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 0
-- **Todo:** 2
-- **Doing:** 0
+- **Todo:** 1
+- **Doing:** 1
 - **Done:** 60
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
 - **git-canvas-nyxqb** — A newly created branch gets the first palette colour not used by any live branch on the canvas, so branches stop sharing colours after a share-link restore (bug) — `todo/git-canvas-nyxqb-new-branch-avoids-used-colors.md`
-- **git-canvas-tjjx3** — A local tracking branch created by checking out <name> (DWIM) takes the colour of origin/<name> instead of the next palette colour (bug) — `todo/git-canvas-tjjx3-tracking-branch-inherits-remote-color.md`
 <!-- todo-list:end -->
 
 ### Doing
 <!-- doing-list:start -->
+- **git-canvas-tjjx3** — A local tracking branch created by checking out <name> (DWIM) takes the colour of origin/<name> instead of the next palette colour (bug) — `doing/git-canvas-tjjx3-tracking-branch-inherits-remote-color.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)

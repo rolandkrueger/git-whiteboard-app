@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-13 12:00 -- Batch started: [git-canvas-tjjx3]
+
+**Type:** Work / Batch start
+**Tasks:** git-canvas-tjjx3 - A local tracking branch created by checking out <name> (DWIM) takes the colour of origin/<name> instead of the next palette colour
+**Parallel:** no (1 worker; git-canvas-nyxqb held to next wave: both change the nextColor call sites in GitGraph.kt, the git-canvas README and the regenerated try-it-out/GitWhiteboardApp.js bundle, which would conflict at merge-back; nyxqb builds on tjjx3 DWIM change)
+
+---
+
 ## 2026-12-13 11:59 -- Modeling / Captured: git-canvas-nyxqb - A newly created branch gets the first palette colour not used by any live branch on the canvas
 
 **Type:** Modeling / Capture

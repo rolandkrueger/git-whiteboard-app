@@ -1,7 +1,7 @@
 ---
 id: git-canvas-tjjx3
 title: A local tracking branch created by checking out <name> (DWIM) takes the colour of origin/<name> instead of the next palette colour
-status: todo
+status: doing
 type: bug
 context: git-canvas
 created: 2026-12-13
