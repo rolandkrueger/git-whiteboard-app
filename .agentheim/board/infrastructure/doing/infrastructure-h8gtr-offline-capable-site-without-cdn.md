@@ -1,7 +1,7 @@
 ---
 id: infrastructure-h8gtr
 title: Make the static site fully offline-capable by bundling Bulma and Font Awesome via npm and dropping Google Fonts from the manual
-status: todo
+status: doing
 type: chore
 context: infrastructure
 created: 2026-12-13

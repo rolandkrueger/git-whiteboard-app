@@ -11,18 +11,18 @@ research touching this BC, and concept synthesis pages.
 
 <!-- task-counts:start -->
 - **Backlog:** 0
-- **Todo:** 1
-- **Doing:** 0
+- **Todo:** 0
+- **Doing:** 1
 - **Done:** 7
 <!-- task-counts:end -->
 
 ### Todo
 <!-- todo-list:start -->
-- **infrastructure-h8gtr** — Make the static site fully offline-capable by bundling Bulma and Font Awesome via npm and dropping Google Fonts from the manual — `todo/infrastructure-h8gtr-offline-capable-site-without-cdn.md`
 <!-- todo-list:end -->
 
 ### Doing
 <!-- doing-list:start -->
+- **infrastructure-h8gtr** — Make the static site fully offline-capable by bundling Bulma and Font Awesome via npm and dropping Google Fonts from the manual (chore) — `doing/infrastructure-h8gtr-offline-capable-site-without-cdn.md`
 <!-- doing-list:end -->
 
 ### Done (most recent first)

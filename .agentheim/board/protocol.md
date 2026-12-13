@@ -5,6 +5,14 @@ Newest entries on top.
 
 ---
 
+## 2026-12-13 10:04 -- Batch started: [infrastructure-h8gtr]
+
+**Type:** Work / Batch start
+**Tasks:** infrastructure-h8gtr - Make the static site fully offline-capable by bundling Bulma and Font Awesome via npm and dropping Google Fonts from the manual
+**Parallel:** no (1 worker; only ready task)
+
+---
+
 ## 2026-12-13 09:20 -- Modeling / Captured: infrastructure-h8gtr - Make the static site fully offline-capable by bundling Bulma and Font Awesome via npm and dropping Google Fonts from the manual
 
 **Type:** Modeling / Capture
