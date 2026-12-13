@@ -5,6 +5,15 @@ Newest entries on top.
 
 ---
 
+## 2026-12-13 11:59 -- Modeling / Captured: git-canvas-nyxqb - A newly created branch gets the first palette colour not used by any live branch on the canvas
+
+**Type:** Modeling / Capture
+**BC:** git-canvas
+**Filed to:** todo
+**Summary:** `BranchColors.nextColor()` restarts at palette slot 0 after a share-link restore, so new branches can reuse main's or another branch's colour; new branches should take the first palette colour not used by any live branch in any repo, falling back to cycling when the palette is exhausted.
+
+---
+
 ## 2026-12-13 11:55 -- Modeling / Captured: git-canvas-tjjx3 - A local tracking branch created by checking out <name> (DWIM) takes the colour of origin/<name> instead of the next palette colour
 
 **Type:** Modeling / Capture
