@@ -1,6 +1,7 @@
 # Project exclude paths
 /fabric
 /.gradle/
+/.kotlin/
 /build/
 /build/classes/kotlin/jvm/main/
 /build/js/packages/vollstapel/kotlin/
