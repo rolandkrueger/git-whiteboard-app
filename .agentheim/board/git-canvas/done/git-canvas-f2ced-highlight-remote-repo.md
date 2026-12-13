@@ -41,7 +41,7 @@ Three combined visual cues, all derived from the existing `remoteRepoId` link (n
 - [ ] Clone of a clone: the middle repo shows both the `REMOTE` badge and its own `origin -> ...` header, with lines to both neighbours.
 - [x] Manual and git-canvas README (ubiquitous language: "Remote repo") describe the new cues.
 - [x] Full verification build passes; no new browser console errors.
-- [ ] On a projector-sized view, the remote repo is identifiable at a glance without reading names. [human-eye]
+- ~~On a projector-sized view, the remote repo is identifiable at a glance without reading names.~~ [human-eye, dropped 2026-12-13: projector check no longer required, high-contrast mode covers projector readability]
 
 ## Notes
 - Each repo has its own Konva `Layer`; a connector spanning two regions does not naturally belong

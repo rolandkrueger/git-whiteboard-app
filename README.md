@@ -6,26 +6,38 @@ This is the app in action. It shows a simple demo Git history which can be used 
 
 ![ScreenShot of the app](docs/img/screenshot1.png)
 
-With the current version, you can demonstrate the following Git features:
- 
-* add commits,
-* amend the HEAD commit,
-* cherry-pick commits,
-* add branches and tags,
-* delete branches and tags,
-* create a detached HEAD and create commits in detached HEAD state,
-* check out individual commits, resulting in a detached HEAD,
-* check out branches,
-* check out tags, resulting in a detached HEAD,
-* merge branches with and without fast-forward merges,
-* rebase one branch onto another,
-* show commits which have been lost in the reflog,
-* perform a garbage collection to remove such lost commits,
-* show/hide lost commits,
-* reset branches (only moving around the branch label is supported; a soft, hard, and mixed reset is not explicitly visualized),
-* work with multiple repositories on a shared canvas (up to 3 repos simultaneously),
-* add repositories dynamically during a session with the "Add Repository" button,
-* share the full session state via a URL (Share button encodes and restores the complete canvas state using URL fragment encoding).
+With the current version (2.0), you can demonstrate the following Git features:
+
+**Commits and history**
+
+* add commits and amend the HEAD commit,
+* cherry-pick and revert commits,
+* check out individual commits, branches and tags, resulting in a detached HEAD where appropriate, and create commits on a detached HEAD,
+* show commits which have been lost, show/hide them, and remove them with a garbage collection,
+* show the HEAD reflog and recover lost commits from a reflog entry,
+* reset branches (only the branch label is moved; soft, hard and mixed resets are not visualized separately).
+
+**Branches, tags and merging**
+
+* add and delete branches and tags; every branch has a short code that prefixes its commit ids (e.g. `m1`, `f2`),
+* merge branches with and without fast-forward,
+* rebase one branch onto another, including an interactive rebase of HEAD~n (pick, squash/fixup, drop, reorder),
+* demonstrate merge and rebase conflicts: the operation pauses until you choose `Continue` or `Abort`.
+
+**Remote repositories**
+
+* work with up to three repositories on one shared canvas,
+* clone a repository; the clone checks out the origin's default branch and gets `origin/<branch>` remote-tracking labels,
+* push (fast-forward, or rejected with a message), fetch, pull and pull with rebase,
+* set the default branch of a repository.
+
+**Presenting and sharing**
+
+* undo and redo every Git command (last 50 actions, `Ctrl+Z` / `Ctrl+Shift+Z`),
+* tidy the layout of a repository into a clean, deterministic commit graph,
+* switch to a high-contrast mode for washed-out projectors and colour-blind viewers,
+* follow every action in a one-line-per-command log in the browser console,
+* save the complete canvas as a link (`Save as link`) and restore it later by opening that link.
 
 This project was initiated as part of the two We-Ship-It-Days at the [Mannheim offices of Trivadis Germany GmbH](https://www.oio.de/).
 

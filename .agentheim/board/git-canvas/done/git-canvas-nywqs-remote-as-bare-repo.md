@@ -36,7 +36,7 @@ stay available on the remote so trainers can still simulate "someone else pushed
 - [x] Commit, checkout, branch, merge, rebase and reset remain available and working on the remote repo (no new restriction or warning).
 - [x] Manual (remote / clone section) and git-canvas README ubiquitous language ("Remote repo", "HEAD") mention that the remote's HEAD is greyed out because a remote is conceptually bare.
 - [x] Full verification build passes (`sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`); no new browser console errors. (build only; console not checked in a browser)
-- [ ] On a projector-sized view, the remote's HEAD reads as secondary compared to the clones' HEADs. [human-eye]
+- ~~On a projector-sized view, the remote's HEAD reads as secondary compared to the clones' HEADs.~~ [human-eye, dropped 2026-12-13: projector check no longer required, high-contrast mode covers projector readability]
 
 ## Notes
 - Rejected for now (builder decision 2026-11-24): blocking or warning on working-tree operations
