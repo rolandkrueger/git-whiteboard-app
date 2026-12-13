@@ -687,7 +687,7 @@ class GitGraph(
                     GitGraph.onCheckoutRefused?.invoke(reason)
                     return reason
                 }
-                createBranchAt(id, remote.commit, BranchColors.nextColor())
+                createBranchAt(id, remote.commit, remote.commitColor)
                 setBranchUpstream(id, remote.id)
                 targetBranch = findBranch(id)
             }

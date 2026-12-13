@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-13 12:05 -- Task verified and completed: git-canvas-tjjx3 - A local tracking branch created by checking out <name> (DWIM) takes the colour of origin/<name> instead of the next palette colour
+
+**Type:** Work / Task completion
+**Task:** git-canvas-tjjx3 - A local tracking branch created by checking out <name> (DWIM) takes the colour of origin/<name> instead of the next palette colour
+**Summary:** tracking branch created by DWIM checkout takes the origin/<name> colour
+**Duration:** ~6m
+**Verification:** PASS (iteration 1)
+**Files changed:** 3
+**Tests added:** 0
+**ADRs written:** none
+
+---
+
 ## 2026-12-13 12:00 -- Batch started: [git-canvas-tjjx3]
 
 **Type:** Work / Batch start

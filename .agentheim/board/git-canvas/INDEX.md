@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 0
 - **Todo:** 1
-- **Doing:** 1
-- **Done:** 60
+- **Doing:** 0
+- **Done:** 61
 <!-- task-counts:end -->
 
 ### Todo
@@ -23,11 +23,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **git-canvas-tjjx3** — A local tracking branch created by checking out <name> (DWIM) takes the colour of origin/<name> instead of the next palette colour (bug) — `doing/git-canvas-tjjx3-tracking-branch-inherits-remote-color.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **git-canvas-tjjx3** — A local tracking branch created by checking out <name> (DWIM) takes the colour of origin/<name> instead of the next palette colour (bug) — `done/git-canvas-tjjx3-tracking-branch-inherits-remote-color.md`
 - **git-canvas-vz9ep** — In high-contrast mode, draw commit IDs on an opaque plate like in standard mode, so long IDs stay readable (feature) — `done/git-canvas-vz9ep-hc-commit-id-plate.md`
 - **git-canvas-dmnkj** — Give every repo an explicit default branch and let a clone check out the origin's default branch instead of whatever is currently checked out in the origin (feature) — `done/git-canvas-dmnkj-clone-checks-out-default-branch.md`
 - **git-canvas-tfgbj** — In high-contrast mode, mark the checked-out branch label with a leading marker symbol ("▶ main") instead of only the *…* asterisks (feature) — `done/git-canvas-tfgbj-hc-checked-out-branch-marker.md`

@@ -1,11 +1,11 @@
 ---
 id: git-canvas-tjjx3
 title: A local tracking branch created by checking out <name> (DWIM) takes the colour of origin/<name> instead of the next palette colour
-status: doing
+status: done
 type: bug
 context: git-canvas
 created: 2026-12-13
-completed:
+completed: 2026-12-13
 depends_on: []
 blocks: []
 tags: [branch-colors, remote-tracking, checkout, clone]
@@ -35,19 +35,19 @@ branch colour from the origin repo.
   initial branch of a new repo.
 
 ## Acceptance criteria
-- [ ] Loading the share link from the builder report (see Notes), checking out `zweig` in
+- [x] Loading the share link from the builder report (see Notes), checking out `zweig` in
       `my-repo-clone` and committing gives a new commit and a `zweig` label in the same colour
       as `z5*` (the colour stored in `origin/zweig`), not main's colour.
-- [ ] The same holds without a share link: in a fresh session, create branch `feature` in
+- [x] The same holds without a share link: in a fresh session, create branch `feature` in
       `my-repo`, commit on it, clone, check out `feature` in the clone, commit. The new
       commit's stored `commitColor` equals the `feature` colour in `my-repo`.
-- [ ] The stored colour is a Standard-palette colour in high-contrast mode too (ADR 0012: the
+- [x] The stored colour is a Standard-palette colour in high-contrast mode too (ADR 0012: the
       style only maps colours at draw time).
-- [ ] Checking out `origin/<name>` (detached HEAD) and creating a branch with the
+- [x] Checking out `origin/<name>` (detached HEAD) and creating a branch with the
       "create branch" command behave as before.
-- [ ] The git-canvas README entry for the DWIM checkout says that the tracking branch takes the
+- [x] The git-canvas README entry for the DWIM checkout says that the tracking branch takes the
       colour of `origin/<name>`.
-- [ ] `sh gradlew allTests jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`
+- [x] `sh gradlew allTests jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`
       succeeds, and `try-it-out/` is refreshed via `sh gradlew updateTryItOut`.
 
 ## Notes
@@ -58,3 +58,19 @@ branch colour from the origin repo.
   0, so a branch created with "create branch" can also get a colour that is already in use (for
   example main's). Picking the first palette colour not used by a live branch would fix that;
   capture separately if wanted.
+
+## Outcome
+Fix: the DWIM branch of `GitGraph.checkout` now calls `createBranchAt(id, remote.commit, remote.commitColor)`
+(`src/jsMain/kotlin/graph/GitGraph.kt`), so the tracking branch takes the stored colour of `origin/<name>`.
+`BranchColors.nextColor()` is untouched. The stored colour is always a Standard-palette colour (ADR 0012).
+README "Checkout DWIM" entry updated. No ADR change needed (ADR 0005 says nothing about colour).
+
+Runtime evidence (headless Chrome, static builds served on 8769 new / 8770 old, share-link state decoded after "Save as link"):
+- Builder share link, checkout `zweig` in `my-repo-clone-2` + commit: OLD build stored `zweig` and new commit `z7` as
+  `#A081EF` (main's purple, the bug); NEW build stores both as `#E39695`, equal to `z5*` / origin's zweig.
+- Fresh session: `feature` created in `my-repo` (`#E39695`), commit, clone, checkout `feature`, commit: clone's
+  `feature` and new commit `f3` are `#E39695`, same as in `my-repo`. Same result with high-contrast checked
+  (stored colours stay Standard-palette).
+- Console: no exceptions; only the expected clipboard-unavailable warning.
+- `sh gradlew allTests jsBrowserProductionWebpack jvmJar asciidoctor` ok; `assembleSite updateTryItOut` run
+  (try-it-out/manual.html timestamp-only change restored). Servers stopped.
