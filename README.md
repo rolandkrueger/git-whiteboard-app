@@ -39,8 +39,6 @@ With the current version (2.0), you can demonstrate the following Git features:
 * follow every action in a one-line-per-command log in the browser console,
 * save the complete canvas as a link (`Save as link`) and restore it later by opening that link.
 
-This project was initiated as part of the two We-Ship-It-Days at the [Mannheim offices of Trivadis Germany GmbH](https://www.oio.de/).
-
 ## Try it out
 
 You can try out the app at [https://git-whiteboard.netlify.app/](https://git-whiteboard.netlify.app/). Alternatively, you can run the pre-built version of the Git Whiteboard App locally in directory `/try-it-out`. Just open the `index.html` file in your browser.
