@@ -5,6 +5,23 @@ Newest entries on top.
 
 ---
 
+## 2026-12-13 12:13 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** ~13m (batch start 12:00 to session end)
+**Completed:** 2 (first-try PASS: 2, re-dispatched: 0, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Dispatches:** git-canvas-tjjx3: 1, git-canvas-nyxqb: 1
+**Commits:** 5 (2 batch starts, 2 task commits, 1 session end)
+**Vision-conformance:** none — batch aligns with vision
+**Batch mix:** 100% product-facing / 0% harness / 0% bookkeeping (2 tasks)
+**Carry-over:** left behind (user WIP, 1 file)
+**Notes:** Run in two sequential waves because both tasks regenerate try-it-out/GitWhiteboardApp.js and touch the same nextColor call sites. 765cbab (bold origin/* labels, builder-requested) touches CanvasStyle.kt governed by ADR 0012; no re-alignment needed.
+
+---
+
 ## 2026-12-13 12:13 -- Task verified and completed: git-canvas-nyxqb - A newly created branch gets the first palette colour not used by any live branch on the canvas, so branches stop sharing colours after a share-link restore
 
 **Type:** Work / Task completion
