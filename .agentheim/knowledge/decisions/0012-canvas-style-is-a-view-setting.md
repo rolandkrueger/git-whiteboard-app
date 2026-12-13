@@ -4,7 +4,7 @@ title: Canvas styling is a view setting held in CanvasStyle
 status: accepted
 date: 2026-12-09
 scope: git-canvas
-related_tasks: [git-canvas-fy2ag, git-canvas-q931w, git-canvas-hjg4q]
+related_tasks: [git-canvas-fy2ag, git-canvas-q931w, git-canvas-hjg4q, git-canvas-vz9ep]
 related_research: []
 ---
 
@@ -70,3 +70,13 @@ high-contrast look needs one place that decides how the canvas is drawn.
   setting and no extra storage.
 - The panel CSS is outside the "no visual literals outside CanvasStyle" rule, which concerns the Konva canvas.
 - Standard mode is untouched: without the class no new rule applies.
+
+## Amendment (git-canvas-vz9ep): the high-contrast style keeps an ID plate
+
+- Supersedes "the ID plate is dropped" and the per-fill ID text colour of the q931w amendment. Reason: long IDs
+  (rebased copies `z3*`, squash range IDs `z3*(z3,z2)`) are wider than the circle, so text drawn straight on the fill
+  ran over the thick border onto the canvas background and was hard to read on fills such as vermillion.
+- `HighContrastStyle` draws the ID on an opaque white plate (`HighContrast.ID_PLATE`) with a 2 px ink border and ink
+  bold text, whatever the circle fill. The plate opacity is the style field `commitIdBoxOpacity` (standard 0.8,
+  high contrast 1.0); `CommitIdLabel` reads it instead of a hard-coded value. `HighContrast.idTextFor` is removed.
+- Standard mode is unchanged. Still a draw-time mapping only: nothing leaks into snapshots or share links.

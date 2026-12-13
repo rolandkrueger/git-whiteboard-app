@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 0
 - **Todo:** 0
-- **Doing:** 1
-- **Done:** 59
+- **Doing:** 0
+- **Done:** 60
 <!-- task-counts:end -->
 
 ### Todo
@@ -22,11 +22,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **git-canvas-vz9ep** — In high-contrast mode, draw commit IDs on an opaque plate like in standard mode, so long IDs stay readable (feature) — `doing/git-canvas-vz9ep-hc-commit-id-plate.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **git-canvas-vz9ep** — In high-contrast mode, draw commit IDs on an opaque plate like in standard mode, so long IDs stay readable (feature) — `done/git-canvas-vz9ep-hc-commit-id-plate.md`
 - **git-canvas-dmnkj** — Give every repo an explicit default branch and let a clone check out the origin's default branch instead of whatever is currently checked out in the origin (feature) — `done/git-canvas-dmnkj-clone-checks-out-default-branch.md`
 - **git-canvas-tfgbj** — In high-contrast mode, mark the checked-out branch label with a leading marker symbol ("▶ main") instead of only the *…* asterisks (feature) — `done/git-canvas-tfgbj-hc-checked-out-branch-marker.md`
 - **git-canvas-t0840** — In high-contrast mode, make disabled filled buttons (e.g. the Add Repository confirm button) look disabled - not a black fill with an invisible dashed border (bug) — `done/git-canvas-t0840-hc-disabled-filled-button.md`

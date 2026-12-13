@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-13 11:42 -- Task verified and completed: git-canvas-vz9ep - In high-contrast mode, draw commit IDs on an opaque plate like in standard mode, so long IDs stay readable
+
+**Type:** Work / Task completion
+**Task:** git-canvas-vz9ep - In high-contrast mode, draw commit IDs on an opaque plate like in standard mode, so long IDs stay readable
+**Summary:** opaque commit-ID plate with ink text in high-contrast mode
+**Duration:** ~5m
+**Verification:** PASS (iteration 1)
+**Files changed:** 7
+**Tests added:** 1
+**ADRs written:** 0012 (amended)
+
+---
+
 ## 2026-12-13 11:38 -- Batch started: [git-canvas-vz9ep]
 
 **Type:** Work / Batch start

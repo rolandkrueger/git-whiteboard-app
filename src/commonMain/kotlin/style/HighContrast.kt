@@ -23,7 +23,10 @@ object HighContrast {
     const val BACKGROUND = "#FFFFFF"
     const val INK = "#000000"
 
-    /** Every entry has a contrast of at least 3:1 against [BACKGROUND] and at least 4.5:1 with its [idTextFor] colour. */
+    /** Fill of the opaque plate behind a commit ID; ink on it reads at AAA contrast whatever the circle colour. */
+    const val ID_PLATE = "#FFFFFF"
+
+    /** Every entry has a contrast of at least 3:1 against [BACKGROUND]. The commit ID sits on a white [ID_PLATE] in [INK], so the fill needs no text contrast. */
     val commitPalette = listOf(
         "#0072B2", // blue
         "#D55E00", // vermillion
@@ -37,8 +40,6 @@ object HighContrast {
 
     /** BLACK RIGHT-POINTING TRIANGLE + text presentation selector, so it is never drawn as a coloured emoji. */
     const val ACTIVE_MARKER = "\u25B6\uFE0E"
-
-    fun idTextFor(fill: String): String = Contrast.bestTextOn(fill)
 
     val labelLooks: Map<LabelKind, LabelLook> = mapOf(
         LabelKind.BRANCH to LabelLook("#14213D", "#FFFFFF", INK, 2, dashed = false, cornerRadius = 5, bold = true),

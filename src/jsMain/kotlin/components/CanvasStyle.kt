@@ -37,6 +37,7 @@ data class CanvasStyle(
     val commitIdBold: Boolean,
     val commitIdBoxFill: String,
     val commitIdBoxBorder: String,
+    val commitIdBoxOpacity: Double,
     val conflictBadgeFill: String,
     val conflictBadgeBorder: String,
     val conflictBadgeMark: String,
@@ -102,6 +103,7 @@ data class CanvasStyle(
             commitIdBold = false,
             commitIdBoxFill = "#FFF",
             commitIdBoxBorder = "black",
+            commitIdBoxOpacity = 0.8,
             conflictBadgeFill = "#E8590C",
             conflictBadgeBorder = "#FFF",
             conflictBadgeMark = "#FFF",
@@ -162,12 +164,13 @@ data class CanvasStyle(
                     val palette = HighContrast.commitPalette
                     if (c == standardHead) HighContrast.INK else if (i >= 0) palette[i % palette.size] else if (c in palette) c else palette[(c.hashCode() and 0x7fffffff) % palette.size]
                 },
-                commitIdTextFor = { HighContrast.idTextFor(it) },
+                // Opaque white plate with ink text: long IDs can overflow the circle and must still read
+                commitIdTextFor = { HighContrast.INK },
                 commitIdBold = true,
-                // The ID is drawn straight on the circle in the per-fill text colour, without the white plate
-                commitIdBoxFill = "transparent",
-                commitIdBoxBorder = "transparent",
-                commitIdBoxBorderWidth = 0,
+                commitIdBoxFill = HighContrast.ID_PLATE,
+                commitIdBoxBorder = HighContrast.INK,
+                commitIdBoxOpacity = 1.0,
+                commitIdBoxBorderWidth = 2,
                 edgeWidth = 5,
                 connectorColor = HighContrast.INK,
                 connectorWidth = 3.0,

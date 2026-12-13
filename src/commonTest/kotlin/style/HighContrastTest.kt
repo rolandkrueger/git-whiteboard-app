@@ -12,10 +12,13 @@ class HighContrastTest {
     }
 
     @Test
-    fun commitFillsReadWithTheirIdTextAndStandOutFromTheBackground() {
+    fun commitIdInkOnItsPlateReachesAaaContrast() {
+        assertTrue(Contrast.ratio(HighContrast.ID_PLATE, HighContrast.INK) >= 7.0)
+    }
+
+    @Test
+    fun commitFillsStandOutFromTheBackground() {
         for (fill in HighContrast.commitPalette) {
-            val text = HighContrast.idTextFor(fill)
-            assertTrue(Contrast.ratio(fill, text) >= 4.5, "$fill vs text $text: ${Contrast.ratio(fill, text)}")
             assertTrue(
                 Contrast.ratio(fill, HighContrast.BACKGROUND) >= 3.0,
                 "$fill vs background: ${Contrast.ratio(fill, HighContrast.BACKGROUND)}"

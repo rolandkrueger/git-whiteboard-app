@@ -30,7 +30,7 @@ class CommitIdLabel(id: String, center: Point, textColor: String) : Renderable {
             fill = CanvasStyle.active.commitIdBoxFill
             stroke = CanvasStyle.active.commitIdBoxBorder
             strokeWidth = CanvasStyle.active.commitIdBoxBorderWidth
-            opacity = 0.8
+            opacity = CanvasStyle.active.commitIdBoxOpacity
             cornerRadius = 5
             listening = true
         }

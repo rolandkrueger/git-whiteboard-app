@@ -1,11 +1,11 @@
 ---
 id: git-canvas-vz9ep
 title: In high-contrast mode, draw commit IDs on an opaque plate like in standard mode, so long IDs stay readable
-status: doing
+status: done
 type: feature
 context: git-canvas
 created: 2026-12-13
-completed:
+completed: 2026-12-13
 depends_on: []
 blocks: []
 tags: [high-contrast, canvas-style, commit-id, readability]
@@ -40,18 +40,18 @@ background, and on fills like vermillion the black text is hard to read (builder
   git-canvas README "Canvas style" entry ("per-fill ID text colour" no longer applies).
 
 ## Acceptance criteria
-- [ ] In high-contrast mode, `CanvasStyle.HighContrastStyle` has `commitIdBoxFill` = `#FFFFFF`,
+- [x] In high-contrast mode, `CanvasStyle.HighContrastStyle` has `commitIdBoxFill` = `#FFFFFF`,
       `commitIdBoxBorder` = `HighContrast.INK`, `commitIdBoxBorderWidth` = 2 and
       `commitIdBoxOpacity` = 1.0. Standard mode keeps `#FFF`, `black`, 1 and 0.8.
-- [ ] `CommitIdLabel` reads the plate opacity from `CanvasStyle.active` (no hard-coded 0.8).
-- [ ] In high-contrast mode the commit-ID text colour is `HighContrast.INK` for every commit
+- [x] `CommitIdLabel` reads the plate opacity from `CanvasStyle.active` (no hard-coded 0.8).
+- [x] In high-contrast mode the commit-ID text colour is `HighContrast.INK` for every commit
       fill, including the HEAD/ink-filled commits and lost commits.
-- [ ] A commonTest asserts that ink on the white plate has a contrast ratio of at least 7:1
+- [x] A commonTest asserts that ink on the white plate has a contrast ratio of at least 7:1
       (WCAG AAA) via `Contrast`.
-- [ ] Standard mode renders pixel-identically to before (screenshot comparison at batch start
+- [x] Standard mode renders pixel-identically to before (screenshot comparison at batch start
       vs. after, same scenario).
-- [ ] ADR 0012 and the git-canvas README "Canvas style" entry describe the HC ID plate.
-- [ ] `sh gradlew allTests jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`
+- [x] ADR 0012 and the git-canvas README "Canvas style" entry describe the HC ID plate.
+- [x] `sh gradlew allTests jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`
       succeeds, and `try-it-out/` is refreshed via `sh gradlew updateTryItOut`.
 - [ ] In high-contrast mode, short IDs (`m1`), rebased copies (`z3*`) and squash range IDs
       (`z3*(z3,z2)`) are clearly readable on every palette colour, also where the plate extends
@@ -64,3 +64,12 @@ background, and on fills like vermillion the black text is hard to read (builder
   is the most recent HC label tweak.
 - Lost commits in HC have a background-coloured fill and a dashed border; ink text on the white
   plate stays readable there too.
+
+## Outcome
+HC commit IDs now sit on an opaque white plate (2 px ink border, ink bold text) via new `CanvasStyle.commitIdBoxOpacity` (standard 0.8, HC 1.0); `CommitIdLabel` reads it. `HighContrast.idTextFor` and its per-fill test were removed; added `HighContrast.ID_PLATE` and a 7:1 contrast test. ADR 0012 amended, README updated. Full build + allTests green; `try-it-out/` refreshed.
+Standard mode: baseline vs after screenshots (rebased and squash scenarios) are byte-identical (`cmp`).
+Screenshots for the [human-eye] check (HC shows m1, `z4*`/`z5*`, lost z4/z5; the HC squash shot shows the squash range ID):
+- /private/tmp/claude-501/s/774186810162/scratchpad/vz9ep/new-rebased-hc.png
+- /private/tmp/claude-501/s/774186810162/scratchpad/vz9ep/new-squash-hc.png
+- before: /private/tmp/claude-501/s/774186810162/scratchpad/vz9ep/base-rebased-hc.png, /private/tmp/claude-501/s/774186810162/scratchpad/vz9ep/base-squash-hc.png
+Key files: src/jsMain/kotlin/components/CanvasStyle.kt, CommitIdLabel.kt, src/commonMain/kotlin/style/HighContrast.kt.
