@@ -5,6 +5,23 @@ Newest entries on top.
 
 ---
 
+## 2026-12-13 10:14 -- Work session ended
+
+**Type:** Work / Session end
+**Duration:** ~10m (batch start 10:04 to session end)
+**Completed:** 1 (first-try PASS: 0, re-dispatched: 1, skipped: 0)
+**Bounced:** 0
+**Failed:** 0
+**Escalated after verification:** 0
+**Dispatches:** infrastructure-h8gtr: 3
+**Commits:** 3 (1 batch start, 1 task commit, 1 session end)
+**Vision-conformance:** none — batch aligns with vision
+**Batch mix:** 0% product-facing / 100% harness / 0% bookkeeping (1 task)
+**Carry-over:** none — working tree clean
+**Notes:** Iteration 1 was functionally complete; iteration 2 added ADR-0013 and an icon-registration test; iteration 3 fixed that test's substring matching (prefix collisions) and added a fas/far pack check. [human-eye] pending: control panel visual parity with Bulma 0.9.0 and the rebase-plan up/down arrows. 16 empty stale directories under .worktrees/ were removed at session start.
+
+---
+
 ## 2026-12-13 10:13 -- Task verified and completed: infrastructure-h8gtr - Make the static site fully offline-capable by bundling Bulma and Font Awesome via npm and dropping Google Fonts from the manual
 
 **Type:** Work / Task completion
