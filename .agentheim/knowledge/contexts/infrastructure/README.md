@@ -19,6 +19,8 @@ generic — build and deployment plumbing; no domain logic lives here.
 - **Layer** — a Konva.js `Layer`; each GitGraph renders into its own layer added to the Stage
 - **batchDraw** — Konva's rendering trigger; replaces Fabric's `renderAll()`; called after every mutation on the relevant Layer
 
+- **Self-contained site** — the static site loads nothing from external hosts: Bulma CSS is inlined into the bundle (webpack `cssSupport`), Font Awesome 5 is a subset SVG library (`ui/Assets.kt`, `library.add` + `dom.watch()`), and the manual is built with `webfonts!`. New icons used in `index.html` or Kotlin must be added to the list in `ui/Assets.kt` (enforced by `IconRegistrationTest`; see ADR-0013, `.agentheim/knowledge/decisions/0013-self-contained-static-site-without-cdn.md`).
+
 ## Aggregates
 None — infrastructure is a pipeline, not a domain model.
 

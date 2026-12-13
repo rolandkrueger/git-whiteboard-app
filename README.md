@@ -63,6 +63,10 @@ sh gradlew assembleSite
 
 This writes the complete static site to `build/site` (`index.html`, `GitWhiteboardApp.js` and `manual.html`). It can be run by just loading `index.html` in a browser. To refresh the pre-built version in `/try-it-out` with the same files, run `sh gradlew updateTryItOut`.
 
+## Third-party notices
+
+The app bundles Bulma 0.9 (MIT License) and Font Awesome Free 5 (icons: CC BY 4.0, fonts: SIL OFL 1.1, code: MIT License) from npm, so the site works fully offline. Konva is bundled as well (MIT License).
+
 ## Deployment
 
 The app needs no server, so the contents of `build/site` can be uploaded to any static web host. Serve it over HTTPS: the "Save as link" button copies the link to the clipboard, which browsers only allow in a secure context.

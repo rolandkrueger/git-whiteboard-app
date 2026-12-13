@@ -5,6 +5,41 @@ Newest entries on top.
 
 ---
 
+## 2026-12-13 10:13 -- Task verified and completed: infrastructure-h8gtr - Make the static site fully offline-capable by bundling Bulma and Font Awesome via npm and dropping Google Fonts from the manual
+
+**Type:** Work / Task completion
+**Task:** infrastructure-h8gtr - Make the static site fully offline-capable by bundling Bulma and Font Awesome via npm and dropping Google Fonts from the manual
+**Summary:** self-contained static site: Bulma and a Font Awesome icon subset bundled from npm, no Google Fonts in the manual
+**Duration:** ~19m
+**Verification:** PASS (iteration 3)
+**Files changed:** 15
+**Tests added:** 5
+**ADRs written:** 0013
+
+---
+
+## 2026-12-13 10:17 -- Verification failed: infrastructure-h8gtr - Make the static site fully offline-capable by bundling Bulma and Font Awesome via npm and dropping Google Fonts from the manual
+
+**Type:** Work / Verification failure
+**Task:** infrastructure-h8gtr - Make the static site fully offline-capable by bundling Bulma and Font Awesome via npm and dropping Google Fonts from the manual
+**Iteration:** 2 of 3
+**Reasons:** IconRegistrationTest uses substring matching against Assets.kt, so prefix-named icons (fa-code, fa-sync, fa-list, ...) pass unregistered; fas/far prefix ignored
+**Iteration hint:** likely-fixable
+**Next:** re-dispatched worker
+
+---
+
+## 2026-12-13 10:10 -- Verification failed: infrastructure-h8gtr - Make the static site fully offline-capable by bundling Bulma and Font Awesome via npm and dropping Google Fonts from the manual
+
+**Type:** Work / Verification failure
+**Task:** infrastructure-h8gtr - Make the static site fully offline-capable by bundling Bulma and Font Awesome via npm and dropping Google Fonts from the manual
+**Iteration:** 1 of 3
+**Reasons:** no ADR for the self-hosted assets / Font Awesome subset / Bulma 0.9 + FA5 pin decision, icon-registration rule in BC README is unenforced and unmarked
+**Iteration hint:** likely-fixable
+**Next:** re-dispatched worker
+
+---
+
 ## 2026-12-13 10:04 -- Batch started: [infrastructure-h8gtr]
 
 **Type:** Work / Batch start

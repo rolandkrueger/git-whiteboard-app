@@ -68,6 +68,7 @@ private fun applyPanelContrast(on: Boolean) {
 }
 
 fun startApp() {
+    ui.installAssets()
     // Reference Konva Core so its side effects (Konva.DD) are bundled before any Stage exists
     check(konvajs.Konva.DD != null) { "Konva.DD missing" }
     document.getElementById("appVersion")?.textContent = "Version ${BuildInfo.VERSION}"

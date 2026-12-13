@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 0
 - **Todo:** 0
-- **Doing:** 1
-- **Done:** 7
+- **Doing:** 0
+- **Done:** 8
 <!-- task-counts:end -->
 
 ### Todo
@@ -22,11 +22,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **infrastructure-h8gtr** — Make the static site fully offline-capable by bundling Bulma and Font Awesome via npm and dropping Google Fonts from the manual (chore) — `doing/infrastructure-h8gtr-offline-capable-site-without-cdn.md`
 <!-- doing-list:end -->
 
 ### Done (most recent first)
 <!-- done-list:start -->
+- **infrastructure-h8gtr** — Make the static site fully offline-capable by bundling Bulma and Font Awesome via npm and dropping Google Fonts from the manual (chore) — `done/infrastructure-h8gtr-offline-capable-site-without-cdn.md`
 - **infrastructure-007** — Update README — multi-repo features, Konva.js migration, agentic development section — `done/infrastructure-007-update-readme.md`
 - **infrastructure-006** — Dynamic graph management — start with one, add up to two more — `done/infrastructure-006-dynamic-graph-management.md`
 - **infrastructure-005** — Canvas drag-to-pan broken after Konva.js migration — `done/infrastructure-005-canvas-pan-broken.md`

@@ -38,6 +38,9 @@ kotlin {
     js(IR) {
         browser {
             binaries.executable()
+            commonWebpackConfig {
+                cssSupport { enabled.set(true) }
+            }
         }
     }
 
@@ -65,6 +68,10 @@ kotlin {
             dependencies {
                 implementation("org.jetbrains.kotlinx:kotlinx-browser:0.5.0")
                 implementation(npm("konva", "10.3.0"))
+                implementation(npm("bulma", "0.9.4"))
+                implementation(npm("@fortawesome/fontawesome-svg-core", "1.2.36"))
+                implementation(npm("@fortawesome/free-solid-svg-icons", "5.15.4"))
+                implementation(npm("@fortawesome/free-regular-svg-icons", "5.15.4"))
             }
         }
     }
@@ -72,6 +79,7 @@ kotlin {
 
 tasks.named<AsciidoctorTask>("asciidoctor") {
     baseDirFollowsSourceDir()
+    attributes(mapOf("webfonts!" to ""))
     outputOptions {
         backends("html5")
         setOutputDir(layout.buildDirectory.dir("distributions"))
@@ -99,7 +107,11 @@ val assembleSite by tasks.registering(Sync::class) {
     description = "Assembles the static site into build/site."
     val webpackTask = tasks.named<KotlinWebpack>("jsBrowserProductionWebpack")
     from(webpackTask.flatMap { it.outputDirectory.file(it.mainOutputFileName) })
-    from(tasks.named<AsciidoctorTask>("asciidoctor")) { include("manual.html") }
+    from(tasks.named<AsciidoctorTask>("asciidoctor")) {
+        include("manual.html")
+        // Asciidoctor's default stylesheet keeps a commented-out Google Fonts @import; drop it so the site has no external reference.
+        filter { line -> if (line.contains("fonts.googleapis.com")) null else line }
+    }
     from("src/commonMain/resources/index.html")
     into(layout.buildDirectory.dir("site"))
 }
