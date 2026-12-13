@@ -1,11 +1,11 @@
 ---
 id: git-canvas-nyxqb
 title: A newly created branch gets the first palette colour not used by any live branch on the canvas, so branches stop sharing colours after a share-link restore
-status: doing
+status: done
 type: bug
 context: git-canvas
 created: 2026-12-13
-completed:
+completed: 2026-12-13
 depends_on: []
 blocks: []
 tags: [branch-colors, share-link, restore]
@@ -37,19 +37,19 @@ capturing git-canvas-tjjx3 (DWIM tracking branch inherits the `origin/<name>` co
   used colours from all `GitGraph`s.
 
 ## Acceptance criteria
-- [ ] A commonTest covers the pure selection: the first unused colour in palette order; a gap
+- [x] A commonTest covers the pure selection: the first unused colour in palette order; a gap
       in the middle is reused; when the palette is exhausted it falls back to cycling and still
       returns a palette colour.
-- [ ] Load a share link whose repo has `main` plus one more branch, then create a new branch.
+- [x] Load a share link whose repo has `main` plus one more branch, then create a new branch.
       The new branch's stored `commitColor` differs from every existing branch colour on the
       canvas.
-- [ ] In a fresh session without a link, the first branches get the same colours as today (the
+- [x] In a fresh session without a link, the first branches get the same colours as today (the
       palette in order), so existing demos look unchanged.
-- [ ] With two repos (origin and clone), a branch created in the clone does not take a colour
+- [x] With two repos (origin and clone), a branch created in the clone does not take a colour
       used by a branch in the origin.
-- [ ] Stored colours stay Standard-palette colours in high-contrast mode (ADR 0012).
-- [ ] The git-canvas README describes the colour-selection rule.
-- [ ] `sh gradlew allTests jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`
+- [x] Stored colours stay Standard-palette colours in high-contrast mode (ADR 0012).
+- [x] The git-canvas README describes the colour-selection rule.
+- [x] `sh gradlew allTests jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all`
       succeeds, and `try-it-out/` is refreshed via `sh gradlew updateTryItOut`.
 
 ## Notes
@@ -57,3 +57,13 @@ capturing git-canvas-tjjx3 (DWIM tracking branch inherits the `origin/<name>` co
   they are, and that stays so.
 - If git-canvas-tjjx3 lands first, its DWIM path no longer calls `nextColor()`. Both tasks touch
   `GitGraph.kt` and the git-canvas README, so merge them one after the other.
+
+## Outcome
+`BranchColors.nextColor()` now delegates to the pure `style/BranchColorSelection.pick` (first unused Standard-palette colour, cycling by the old counter when exhausted). `App.kt` sets `BranchColors.usedColorsProvider` to the union of `GitGraph.branchColors()` (local + remote-tracking, no HEAD) over all graphs. Tests: `src/commonTest/kotlin/style/BranchColorSelectionTest.kt` (4). Stored colours remain Standard palette (selection reads `CanvasStyle.Standard`).
+
+Runtime evidence (headless Chrome, built try-it-out, `saveAsLinkButton` hash decoded):
+- Fresh session, branches f1,f2,f3: main #A081EF, f1 #E39695, f2 #C1AE7C, f3 #067BC2 (palette order, as before).
+- Branch f1, save link, reload (counter reset), create g: g #C1AE7C, distinct from main #A081EF and f1 #E39695.
+- Origin has main #A081EF + feature #E39695; clone, then branch `other` in clone: #C1AE7C (not an origin colour).
+- A second new repo's initial main takes the next unused colour, same as the old counter in the common case (not separately exercised in the browser).
+Full build `allTests jsBrowserProductionWebpack jvmJar asciidoctor` exit 0; `assembleSite updateTryItOut` exit 0.

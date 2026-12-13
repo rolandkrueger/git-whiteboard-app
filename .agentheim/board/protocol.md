@@ -5,6 +5,19 @@ Newest entries on top.
 
 ---
 
+## 2026-12-13 12:13 -- Task verified and completed: git-canvas-nyxqb - A newly created branch gets the first palette colour not used by any live branch on the canvas, so branches stop sharing colours after a share-link restore
+
+**Type:** Work / Task completion
+**Task:** git-canvas-nyxqb - A newly created branch gets the first palette colour not used by any live branch on the canvas, so branches stop sharing colours after a share-link restore
+**Summary:** new branches take the first palette colour not used by any live branch on the canvas
+**Duration:** ~7m
+**Verification:** PASS (iteration 1)
+**Files changed:** 8
+**Tests added:** 4
+**ADRs written:** none
+
+---
+
 ## 2026-12-13 12:05 -- Batch started: [git-canvas-nyxqb]
 
 **Type:** Work / Batch start

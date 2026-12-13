@@ -632,6 +632,10 @@ class GitGraph(
 
     fun getRemoteBranches(): List<RemoteBranch> = remoteBranches
 
+    /** Colours of this repo's local and remote-tracking branches (not HEAD). */
+    fun branchColors(): Set<String> =
+        (branches.filter { it !is Head } + remoteBranches).map { it.commitColor }.toSet()
+
     /** Creates or moves the remote-tracking label `origin/<name>` onto [commit]. */
     fun setRemoteBranch(name: String, commit: Commit) {
         val existing = remoteBranches.find { it.name == name }

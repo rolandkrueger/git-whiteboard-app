@@ -12,8 +12,8 @@ research touching this BC, and concept synthesis pages.
 <!-- task-counts:start -->
 - **Backlog:** 0
 - **Todo:** 0
-- **Doing:** 1
-- **Done:** 61
+- **Doing:** 0
+- **Done:** 62
 <!-- task-counts:end -->
 
 ### Todo
@@ -22,11 +22,11 @@ research touching this BC, and concept synthesis pages.
 
 ### Doing
 <!-- doing-list:start -->
-- **git-canvas-nyxqb** — A newly created branch gets the first palette colour not used by any live branch on the canvas, so branches stop sharing colours after a share-link restore (bug) — `doing/git-canvas-nyxqb-new-branch-avoids-used-colors.md`
 <!-- doing-list:end -->
 
 ### Done (current-month entries live; older months archived verbatim under `done-archive/` — kept for prior-art search, ADR-0039 convention)
 <!-- done-list:start -->
+- **git-canvas-nyxqb** — A newly created branch gets the first palette colour not used by any live branch on the canvas, so branches stop sharing colours after a share-link restore (bug) — `done/git-canvas-nyxqb-new-branch-avoids-used-colors.md`
 - **git-canvas-tjjx3** — A local tracking branch created by checking out <name> (DWIM) takes the colour of origin/<name> instead of the next palette colour (bug) — `done/git-canvas-tjjx3-tracking-branch-inherits-remote-color.md`
 - **git-canvas-vz9ep** — In high-contrast mode, draw commit IDs on an opaque plate like in standard mode, so long IDs stay readable (feature) — `done/git-canvas-vz9ep-hc-commit-id-plate.md`
 - **git-canvas-dmnkj** — Give every repo an explicit default branch and let a clone check out the origin's default branch instead of whatever is currently checked out in the origin (feature) — `done/git-canvas-dmnkj-clone-checks-out-default-branch.md`

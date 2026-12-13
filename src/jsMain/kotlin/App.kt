@@ -1,5 +1,6 @@
 import config.GitGraphConfiguration
 import graph.AbstractBranch
+import graph.BranchColors
 import graph.ActionLog
 import graph.CommitIdAllocator
 import graph.GitGraph
@@ -242,6 +243,7 @@ fun startApp() {
         ActionLog.refused(g.repoName, command, graph.RemoteOps.RESOLVE_FIRST)
         return true
     }
+    BranchColors.usedColorsProvider = { graphs.flatMap { it.branchColors() }.toSet() }
     GitGraph.onCheckoutRefused = { ConfirmationDialog.showMessageDialog("Cannot check out", it) }
     GitGraph.onPendingRefused = { ConfirmationDialog.showMessageDialog("Conflict pending", graph.RemoteOps.RESOLVE_FIRST) }
     fun doWhenGuardedButtonClicked(buttonId: String, command: String, undoable: Boolean = true, handler: () -> Unit) {
