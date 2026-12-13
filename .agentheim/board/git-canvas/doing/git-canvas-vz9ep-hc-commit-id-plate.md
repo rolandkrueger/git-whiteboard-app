@@ -1,7 +1,7 @@
 ---
 id: git-canvas-vz9ep
 title: In high-contrast mode, draw commit IDs on an opaque plate like in standard mode, so long IDs stay readable
-status: todo
+status: doing
 type: feature
 context: git-canvas
 created: 2026-12-13
