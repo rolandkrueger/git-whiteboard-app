@@ -93,6 +93,25 @@ tasks.register("stage") {
     dependsOn(tasks.named("jvmJar"), tasks.named("jsBrowserProductionWebpack"), tasks.named("asciidoctor"))
 }
 
+// Static, server-less site (index.html, GitWhiteboardApp.js, manual.html) for any web host.
+val assembleSite by tasks.registering(Sync::class) {
+    group = "distribution"
+    description = "Assembles the static site into build/site."
+    val webpackTask = tasks.named<KotlinWebpack>("jsBrowserProductionWebpack")
+    from(webpackTask.flatMap { it.outputDirectory.file(it.mainOutputFileName) })
+    from(tasks.named<AsciidoctorTask>("asciidoctor")) { include("manual.html") }
+    from("src/commonMain/resources/index.html")
+    into(layout.buildDirectory.dir("site"))
+}
+
+// Refreshes the checked-in standalone demo in try-it-out/ from the same site build.
+tasks.register<Sync>("updateTryItOut") {
+    group = "distribution"
+    description = "Copies the static site into try-it-out/."
+    from(assembleSite)
+    into(layout.projectDirectory.dir("try-it-out"))
+}
+
 tasks.register<JavaExec>("run") {
     dependsOn(tasks.named("jvmJar"), tasks.named("asciidoctor"))
     classpath(tasks.named<Jar>("jvmJar"), configurations.named("jvmRuntimeClasspath"))

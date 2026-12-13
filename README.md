@@ -43,13 +43,27 @@ sh gradlew run
 
 Then visit `http://localhost:9090` in your browser. You need to have a JDK installed for this.
 
-To build the production version of the app simply run
+To build the standalone production version of the app, run
 
 ```
-sh gradlew
+sh gradlew assembleSite
 ```
 
-This will build the standalone version in `build/distributions` which can be run by just loading `index.html` in a browser.
+This writes the complete static site to `build/site` (`index.html`, `GitWhiteboardApp.js` and `manual.html`). It can be run by just loading `index.html` in a browser. To refresh the pre-built version in `/try-it-out` with the same files, run `sh gradlew updateTryItOut`.
+
+## Deployment
+
+The app needs no server, so the contents of `build/site` can be uploaded to any static web host. Serve it over HTTPS: the "Save as link" button copies the link to the clipboard, which browsers only allow in a secure context.
+
+The live demo on Netlify is deployed manually with the Netlify CLI:
+
+```
+sh gradlew assembleSite
+npx netlify-cli login                              # once; links the CLI to your Netlify account
+npx netlify-cli link                               # once; select the existing site
+npx netlify-cli deploy --dir=build/site            # draft deploy with a preview URL
+npx netlify-cli deploy --dir=build/site --prod     # publish to production
+```
 
 ## Motivation
 One problem that arises with any Git training is that when explaining Git functionality, it is relatively cumbersome for the trainer to adequately illustrate the dynamics of a Git history as it evolves. To date, a trainer has only the following three tools to visually demonstrate the creation of a Git History. Each of these three has its own specific drawbacks:

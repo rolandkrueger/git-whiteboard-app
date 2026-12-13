@@ -8,3 +8,6 @@
 
 # Agentheim runtime (dashboard state)
 /.agentheim/.dashboard/
+
+# Netlify CLI site link (created by `netlify link`)
+/.netlify/
