@@ -68,7 +68,7 @@ Out of scope: Bulma 1.x (class/variable changes) and Font Awesome 6 (icon rename
       panel and the initial canvas (`my-repo`, `m1`, `main`, `HEAD`).
 - [ ] Every icon listed in "What" renders, including the rebase-plan up/down arrows that appear only
       after opening the rebase plan dialog. [human-eye]
-- [ ] The control panel looks the same as before the change (Bulma 0.9.0 -> 0.9.x). [human-eye]
+- [x] The control panel looks the same as before the change (Bulma 0.9.0 -> 0.9.x). [human-eye] (confirmed by builder 2026-12-13)
 - [ ] `sh gradlew jsBrowserProductionWebpack jvmJar asciidoctor --warning-mode all` succeeds and
       `kotlin-js-store/yarn.lock` is updated and committed.
 - [ ] Bulma and Font Awesome license notices are present in the shipped site or README.
